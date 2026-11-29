@@ -14,7 +14,7 @@
 </head>
 <body>
 [[inc: icons.html]]
-<a class="skip" href="#restaurant" data-en="Skip to content">Aller au contenu</a>
+<a class="skip" href="[[skip]]" data-en="Skip to content">Aller au contenu</a>
 
 <header class="bar[[bar-class]]" id="bar">
   <a class="logo" href="#accueil" aria-label="Ocean 82 — accueil">
@@ -22,11 +22,7 @@
     <img class="logo-d" src="[[root]]assets/img/logo-ocean82-chocolat.webp" width="306" height="63" alt="" aria-hidden="true">
   </a>
   <nav class="nav" id="nav" aria-label="Navigation principale" data-en-aria-label="Main navigation">
-    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
-    <a href="#carte" data-en="Menu">La carte</a>
-    <a href="#vins" data-en="Wines">Les vins</a>
-    <a href="#galerie" data-en="Gallery">Galerie</a>
-    <a href="#contact">Contact</a>
+    [[nav-links]]
     <a class="nav-resa" href="#reserver" data-en="Book a table">Réserver une table</a>
     <span class="nav-lang" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">Français</button><button type="button" data-lang="en" aria-pressed="false">English</button></span>
   </nav>

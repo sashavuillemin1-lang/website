@@ -75,6 +75,28 @@ UPSCALED = {'coucher-soleil': 'Tastevin-8.x4.png', 'terrasse-nuit': 'Tastevin-25
             'diner-sunset': 'Screenshot_1.x4.png', 'magret': 'o3.x4.png', 'sphere-chocolat': 'galerie1.x4.png',
             'grenouilles': 'galerie2.x4.png', 'cave-allee-plein': 'cave-allee.x4.png', 'cave-vitrine-plein': 'cave-vitrine.x4.png'}
 
+# retouches : un trait fin à effacer, décrit dans le repère de la photo d'origine (pente, ordonnée à l'origine, hauteur effacée au-dessus
+# et au-dessous). Sur la photo du coucher de soleil, le bord du garde-corps vitré dessine un trait sombre en travers du ciel, à l'endroit du titre.
+RETOUCH = {'coucher-soleil': (-0.01518, 325.03, 2.4, 1.7)}
+
+
+def erase_line(im, slope, intercept, up, down, scale=1.0):
+    """Efface un trait fin presque horizontal. La bande effacée est remplie par les pixels voisins repliés en miroir —
+    ceux du dessus dans sa moitié haute, ceux du dessous dans sa moitié basse — avec un fondu entre les deux : la texture est
+    conservée, et la différence de teinte entre le dessus et le dessous du trait devient un dégradé. scale = taille de l'image / taille d'origine."""
+    a = np.asarray(im).astype(np.float32); h, w, _ = a.shape
+    xs = np.arange(w)
+    top = np.round((slope * (xs / scale) + intercept - up) * scale).astype(int)
+    L = max(2, int(round((up + down) * scale)))                 # hauteur de la bande, en lignes
+    i = np.arange(L)
+    t = i / (L - 1.0); wgt = (t * t * (3 - 2 * t))[:, None]     # 0 en haut (pixels du dessus) → 1 en bas (pixels du dessous)
+    for x in range(w):
+        y0 = top[x]; y1 = y0 + L - 1
+        if y0 - L < 0 or y1 + L >= h: continue
+        a[y0:y1 + 1, x] = a[y0 - 1 - i, x] * (1 - wgt) + a[y1 + 1 + (L - 1 - i), x] * wgt
+    return Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8))
+
+
 # ---------------------------------------------------------------- 360° panoramas
 PANOS = {  # scene id: original file, upscaled file
     'ciel':     ('2020-01_Aerea-Restaurante-fb-Copier.jpg', 'Aerea-Restaurante-fb-Copier.x4.png'),
@@ -204,7 +226,11 @@ def main():
         hi = None
         if args.sr and slug in UPSCALED and os.path.exists(os.path.join(args.sr, UPSCALED[slug])):
             hi = Image.open(os.path.join(args.sr, UPSCALED[slug])).convert('RGB')
+        if slug in RETOUCH:
+            if hi is not None: hi = erase_line(hi, *RETOUCH[slug], scale=hi.width / im.width)
+            else: im = erase_line(im, *RETOUCH[slug])
         entry = {'source': src, 'focal': focal, 'variants': {}}
+        if slug in RETOUCH: entry['retouche'] = 'un trait fin effacé (voir RETOUCH dans images.py)'
         for name, spec in variants.items():
             aw, ah = spec[0], spec[1]; zoom = spec[2] if len(spec) > 2 else 1.0
             box = cover_box(im.width, im.height, aw, ah, focal[0], focal[1], zoom)

@@ -24,6 +24,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 // Sur une photo plein écran elle est transparente, puis devient pleine une fois le défilé passé ; ailleurs elle est pleine d'emblée.
 const barAlways = bar.classList.contains('is-solid');
 const barAfter = el => { if (!barAlways) bar.classList.toggle('is-solid', el.getBoundingClientRect().bottom <= bar.offsetHeight * 1.7); };
+const barBefore = el => { if (!barAlways) bar.classList.toggle('is-solid', el.getBoundingClientRect().top <= bar.offsetHeight * 1.2); };      // pleine dès que ce bloc arrive sous elle
 
 // ------------------------------------------------------------------ défilement : une seule mise à jour par image affichée
 const frames = [];

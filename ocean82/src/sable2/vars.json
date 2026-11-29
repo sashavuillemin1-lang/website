@@ -6,5 +6,7 @@
  "theme-color": "#ffffff",
  "bar-class": "",
  "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
- "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — style 1, trial 2: “Sunset first”\">Maquette — style 1, essai 2 « Le coucher du soleil d’abord »</span>[[#web]] · <span data-en=\"Other trials:\">Les autres essais :</span> <a href=\"../sable/\">1</a> · <a href=\"../sable-2/\">2</a> · <a href=\"../sable-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]"
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — style 1, trial 2: “Sunset first”\">Maquette — style 1, essai 2 « Le coucher du soleil d’abord »</span>[[#web]] · <span data-en=\"Other trials:\">Les autres essais :</span> <a href=\"../sable/\">1</a> · <a href=\"../sable-2/\">2</a> · <a href=\"../sable-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]",
+ "nav-links": "<a href=\"#restaurant\" data-en=\"The restaurant\">Le restaurant</a>\n    <a href=\"#carte\" data-en=\"Menu\">La carte</a>\n    <a href=\"#vins\" data-en=\"Wines\">Les vins</a>\n    <a href=\"#galerie\" data-en=\"Gallery\">Galerie</a>\n    <a href=\"#contact\">Contact</a>",
+ "skip": "#restaurant"
 }

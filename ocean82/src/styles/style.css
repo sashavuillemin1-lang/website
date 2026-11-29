@@ -1,4 +1,4 @@
-/* Page de présentation : les trois essais du style retenu, côte à côte. Volontairement neutre, pour laisser parler les vidéos. */
+/* Page de présentation : les trois propositions en cours, côte à côte. Volontairement neutre, pour laisser parler les vidéos. */
 @font-face { font-family: "Jost"; src: url([[root]]assets/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root { --bg: #faf6ef; --card: #fff; --ink: #33211b; --mute: #6f584d; --line: rgba(72, 48, 38, .16); --gold: #a9773a; --accent: #483026; --pad: clamp(1.1rem, 4vw, 3rem); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -34,6 +34,8 @@ h1 b { display: block; font-weight: 700; color: var(--gold); }
 .suite li { counter-increment: n; display: flex; align-items: baseline; gap: .8rem; padding: .32rem 0; color: var(--mute); }
 .suite li::before { content: counter(n); flex: none; width: 1.5rem; font-weight: 600; font-size: .86rem; color: var(--gold); }
 .suite li:first-child { color: var(--ink); font-weight: 500; }
+.compte { font-size: .92rem; letter-spacing: .04em; color: var(--mute); }
+.compte b { font-weight: 600; font-size: 1.15rem; color: var(--gold); }
 .btn { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .3rem; padding: 0 1.5rem; background: var(--accent); color: #f5dfb9; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
 .btn:hover { background: #2b1b15; transform: translateY(-2px); }
 
@@ -48,7 +50,7 @@ h1 b { display: block; font-weight: 700; color: var(--gold); }
 .manque li::before { content: counter(n); position: absolute; left: 0; top: .05rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-weight: 600; font-size: .85rem; }
 .manque strong { color: var(--ink); font-weight: 600; }
 .autres > p { margin-top: .5rem; color: var(--mute); }
-.autres ul { margin-top: 1.3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); gap: 1.2rem; }
+.autres ul { margin-top: 1.3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.2rem; }
 .autres a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .6rem; background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .25s; }
 .autres a:hover { border-color: var(--gold); }
 .autres img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }

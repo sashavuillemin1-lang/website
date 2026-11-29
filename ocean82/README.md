@@ -12,10 +12,30 @@ mise en page et sa sélection de photos :
 
 | Dossier | Style | Le défilé | La carte |
 | --- | --- | --- | --- |
-| `site/index.html` | Présentation : les trois essais du style retenu, et un lien vers les deux autres styles | | |
+| `site/index.html` | Présentation : les trois propositions en cours, et un lien vers les étapes précédentes | | |
 | `site/sable/`, `sable-2/`, `sable-3/` | 1 · **Sable** (style retenu, trois essais de photos) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq ou six photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
 | `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
 | `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
+
+### En cours : une photo principale, puis la carte
+
+Dernier retour : l'essai 2 (ouverture au coucher du soleil) plaît, mais il y a trop de photos au défilement. Trois
+propositions partent donc de cet essai avec une seule photo principale, puis la carte tout de suite :
+
+| Dossier | Proposition | En faisant défiler |
+| --- | --- | --- |
+| `site/proposition-1/` | 1 · **Tout de suite la carte** | la photo (qui ne prend pas tout l'écran : le haut de la carte se voit dès l'arrivée), puis la carte |
+| `site/proposition-2/` | 2 · **Une photo de plus** | la photo plein écran, le vivier en fondu, puis la carte |
+| `site/proposition-3/` | 3 · **La carte par-dessus** | la photo plein écran reste en place et la carte glisse dessus ; plus bas, une photo de la cave en bandeau avant les vins |
+
+Dans les trois, l'ordre des sections devient : carte, vins, réservation, restaurant, galerie (le menu du haut suit). La
+rangée d'assiettes et le grand bandeau ont disparu ; la galerie garde huit photos. Le gabarit est
+`src/partials/prop-page.html`, les styles `prop-style.css` ; chaque proposition fournit son ouverture dans
+`src/<proposition>/slots.html`. `site/index.html` présente ces trois propositions, avec une courte vidéo de chacune, et
+renvoie vers les étapes précédentes.
+
+Sur la photo du coucher de soleil, le bord du garde-corps vitré dessinait un fin trait sombre en travers du ciel, à
+l'endroit du titre : il est effacé à la préparation des images (`RETOUCH` dans `src/images.py`). L'original n'est pas modifié.
 
 ### Style 1 retenu : trois essais de photos
 
@@ -28,7 +48,7 @@ gabarit, mêmes textes). Aucun ne commence par le restaurant vu du ciel : il vie
 | `site/sable-2/` | 2 · **Le coucher du soleil d'abord** | les verres au coucher du soleil, les huîtres, l'allée de la cave, les langoustes, le restaurant de face |
 | `site/sable-3/` | 3 · **Le lagon d'abord** | les macarons face au lagon, les cuisses de grenouille, les langoustes, la cave vitrée, la sphère au chocolat, le restaurant et le morne |
 
-`site/index.html` présente les trois essais côte à côte, avec une courte vidéo de chaque défilé. Le gabarit commun est
+Le gabarit commun est
 `src/partials/sable-page.html` ; chaque essai ne fournit que son défilé et ses photos dans `src/<essai>/slots.html`
 (blocs `<!--slot: nom-->`, repris dans le gabarit par la macro `[[slot: nom]]`). Pour changer une photo ou l'ordre des
 scènes, c'est le seul fichier à modifier.
@@ -96,8 +116,8 @@ visite 360° demandent un serveur web.)
 python3 src/build.py --solo sortie/
 ```
 
-écrit `ocean82-essai-1-la-cave.html`, `ocean82-essai-2-le-coucher-de-soleil.html`, `ocean82-essai-3-le-lagon.html` et les
-deux autres styles : images, polices et scripts sont intégrés dans chaque fichier (2 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
+écrit les trois propositions (`ocean82-proposition-1-tout-de-suite-la-carte.html`, …), les trois essais et les deux autres
+styles : images, polices et scripts sont intégrés dans chaque fichier (1 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
 Pour les premières propositions : `python3 src/build.py --solo sortie/ immersion maison lagon`.
 
 ## Modifier
@@ -115,7 +135,7 @@ python3 src/build.py sable      # … ou une seule
 - `assets/js/pano.js` — la visionneuse 360° (WebGL, aucune bibliothèque) ; `assets/js/site.js` — bascule FR/EN, réservation.
 - `assets/img/`, `assets/pano/` — photos déclinées en AVIF/WebP ; `assets/img/manifest.json` indique pour chaque image
   la photo d'origine sur ocean82.fr et le cadrage appliqué.
-- `assets/video/` — courtes vidéos des défilés des trois essais, montrées sur la page de présentation `site/index.html`.
+- `assets/video/` — courtes vidéos des trois propositions en cours, montrées sur la page de présentation `site/index.html`.
 
 ## Photos
 

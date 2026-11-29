@@ -1,0 +1,33 @@
+[[inc: sable-style.css]]
+
+/* ---------- propositions « une photo principale, puis la carte » */
+.suite { position: relative; z-index: 2; background: var(--bg); }
+
+/* 1 · la photo principale seule : rien n'est épinglé, la page continue normalement. La photo n'occupe pas tout à fait l'écran :
+   le haut de la carte se voit dès l'arrivée. Elle glisse un peu moins vite que la page. */
+.simple .scene { min-height: 84vh; min-height: 84svh; }
+.defile-on .simple { height: auto; }
+.defile-on .simple .stage { position: relative; height: 84vh; height: 84svh; }
+.defile-on .simple .scene picture { transform: translate3d(0, calc(var(--p, 0) * 16%), 0) scale(var(--z, 1)); }
+/* … et le titre de la carte tient sur une ligne, pour se lire en entier sous la photo dès l'arrivée */
+.simple + .suite #carte { padding-top: clamp(1.6rem, 3.2vh, 2.4rem); }
+.simple + .suite #carte .title b { display: inline; margin: 0; }
+
+/* 3 · la carte par-dessus : la photo reste en place pendant un écran de défilement, et la suite de la page glisse dessus */
+.defile-on .couvre + .suite { margin-top: -100vh; box-shadow: 0 -30px 70px rgba(20, 12, 8, .34); }
+.defile-on .couvre .scene.is-on .cap { opacity: calc(1 - var(--p, 0) * 1.7); transform: translate3d(0, calc(var(--p, 0) * -36px), 0); transition: none; }
+.defile-on .couvre .cue { opacity: calc(1 - var(--p, 0) * 4); }
+
+/* une photo « en fenêtre » entre deux sections : elle bouge un peu moins vite que la page */
+.fenetre { position: relative; height: min(72vh, 42rem); display: grid; place-items: center; overflow: hidden; isolation: isolate; color: #fff; text-align: center; }
+.fenetre picture { position: absolute; left: 0; right: 0; top: -16%; height: 132%; z-index: -2; transform: translate3d(0, var(--fy, 0%), 0); will-change: transform; }
+.fenetre picture img { width: 100%; height: 100%; object-fit: cover; }
+.fenetre::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(16, 10, 7, .5), rgba(16, 10, 7, .5)); }
+.fenetre-cap { padding: 2rem var(--pad); }
+.fenetre h2 { font-family: var(--font-display); font-weight: var(--hero-w); font-size: clamp(1.7rem, 3.9vw, 3.4rem); line-height: 1.14; letter-spacing: var(--hero-track, 0); text-transform: var(--display-case); text-wrap: balance; text-shadow: 0 2px 34px rgba(0, 0, 0, .4); }
+
+/* la carte arrive tout de suite : sur téléphone, la photo du vivier reste basse pour laisser voir les premiers plats */
+@media (max-width: 860px) {
+  .suite .vivier img { aspect-ratio: 2 / 1; }
+  .suite #carte { padding-top: 2.6rem; }
+}

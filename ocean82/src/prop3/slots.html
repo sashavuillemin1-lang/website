@@ -1,0 +1,30 @@
+<!-- Proposition 3 « La carte par-dessus » : la photo principale reste en place, la carte glisse dessus ; une photo en fenêtre avant les vins.
+     Le gabarit commun est src/partials/prop-page.html. -->
+<!--slot: ouverture-->
+  <!-- une seule photo plein écran, qui reste en place pendant que la suite de la page glisse par-dessus -->
+  <section class="defile couvre" id="accueil" style="--n: 1; --pas: 100vh" aria-label="Ocean 82, face à la baie de Grand Case" data-en-aria-label="Ocean 82, facing the bay of Grand Case">
+    <div class="stage">
+      <article class="scene is-on is-near" data-pos="haut">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
+        <div class="cap">
+          <p class="kicker"><span data-en="Welcome to Ocean 82">Bienvenue chez Ocean 82</span></p>
+          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
+          <p class="lead" data-en="Tastes of the sea, right on the bay. Open every day.">Les saveurs de la mer, directement sur la baie. Ouvert tous les jours.</p>
+          <p class="cta">
+            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
+            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
+          </p>
+        </div>
+      </article>
+      <a class="cue" href="#carte" aria-label="Voir la carte" data-en-aria-label="See the menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+<!--slot: fenetre-->
+  <!-- une photo en fenêtre, entre la carte et les vins -->
+  <section class="fenetre" aria-label="La cave" data-en-aria-label="The cellar">
+    [[hero: cave-allee-plein-16x9 | cave-allee-plein-9x16 | L’allée de la cave à vins : des rayonnages de bouteilles de part et d’autre | The aisle of the wine cellar: shelves of bottles on both sides]]
+    <div class="fenetre-cap">
+      <p class="kicker"><span data-en="The cellar">La cave</span></p>
+      <h2 data-en="Great wines,<br>unique on Saint&nbsp;Martin">De grands crus,<br>uniques à Saint‑Martin</h2>
+    </div>
+  </section>

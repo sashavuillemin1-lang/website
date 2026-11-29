@@ -31,8 +31,13 @@ PAGES = {'hub': ('index.html', ''), 'immersion': ('immersion/index.html', '../')
          'styles': ('site/index.html', '../'), 'sable': ('site/sable/index.html', '../../'),
          # style 1 retenu : trois essais, chacun avec sa sélection de photos (même gabarit, emplacements dans slots.html)
          'sable2': ('site/sable-2/index.html', '../../'), 'sable3': ('site/sable-3/index.html', '../../'),
+         # à partir de l'essai 2 : une photo principale, puis la carte tout de suite — trois propositions
+         'prop1': ('site/proposition-1/index.html', '../../'), 'prop2': ('site/proposition-2/index.html', '../../'),
+         'prop3': ('site/proposition-3/index.html', '../../'),
          'ecume': ('site/ecume/index.html', '../../'), 'classique': ('site/classique/index.html', '../../')}
-SOLO_NAMES = {'sable': 'ocean82-essai-1-la-cave', 'sable2': 'ocean82-essai-2-le-coucher-de-soleil', 'sable3': 'ocean82-essai-3-le-lagon',
+SOLO_NAMES = {'prop1': 'ocean82-proposition-1-tout-de-suite-la-carte', 'prop2': 'ocean82-proposition-2-une-photo-de-plus',
+              'prop3': 'ocean82-proposition-3-la-carte-par-dessus',
+              'sable': 'ocean82-essai-1-la-cave', 'sable2': 'ocean82-essai-2-le-coucher-de-soleil', 'sable3': 'ocean82-essai-3-le-lagon',
               'ecume': 'ocean82-style-2-ecume', 'classique': 'ocean82-style-3-classique'}
 used = set()
 SOLO = False          # version « un seul fichier » : les images deviennent des data: URI

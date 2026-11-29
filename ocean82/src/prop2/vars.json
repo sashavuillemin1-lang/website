@@ -1,0 +1,12 @@
+{
+ "theme": "sable",
+ "theme-name": "Sable",
+ "theme-n": "1",
+ "proposition": "2",
+ "theme-color": "#ffffff",
+ "bar-class": "",
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
+ "nav-links": "<a href=\"#carte\" data-en=\"Menu\">La carte</a>\n    <a href=\"#vins\" data-en=\"Wines\">Les vins</a>\n    <a href=\"#restaurant\" data-en=\"The restaurant\">Le restaurant</a>\n    <a href=\"#galerie\" data-en=\"Gallery\">Galerie</a>\n    <a href=\"#contact\">Contact</a>",
+ "skip": "#carte",
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — proposal 2: “One more photo”\">Maquette — proposition 2 « Une photo de plus »</span>[[#web]] · <span data-en=\"Other proposals:\">Les autres propositions :</span> <a href=\"../proposition-1/\">1</a> · <a href=\"../proposition-2/\">2</a> · <a href=\"../proposition-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]"
+}

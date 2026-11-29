@@ -1,0 +1,34 @@
+<!-- Proposition 2 « Une photo de plus » : la photo principale, puis le vivier en fondu, puis la carte. Le gabarit commun est src/partials/prop-page.html. -->
+<!--slot: ouverture-->
+  <!-- deux photos plein écran qui se fondent l'une dans l'autre au défilement : la vue, puis le vivier ; la carte vient juste après -->
+  <section class="defile" id="accueil" style="--n: 2; --pas: 62vh" aria-label="La vue, puis le vivier" data-en-aria-label="The view, then the lobster tank">
+    <div class="stage">
+      <article class="scene is-on is-near" data-pos="haut">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
+        <div class="cap">
+          <p class="kicker"><span data-en="Welcome to Ocean 82">Bienvenue chez Ocean 82</span></p>
+          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
+          <p class="lead" data-en="Tastes of the sea, right on the bay. Open every day.">Les saveurs de la mer, directement sur la baie. Ouvert tous les jours.</p>
+          <p class="cta">
+            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
+            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
+          </p>
+        </div>
+      </article>
+      <article class="scene" data-pos="bas" data-shade="fort">
+        [[hero: langoustes-vivier-16x9 | langoustes-vivier-4x5 | Langoustes sur leur rocher, dans le vivier du restaurant | Spiny lobsters on their rock, in the restaurant’s tank]]
+        <div class="cap">
+          <p class="kicker"><span data-en="The lobster tank">Le vivier</span></p>
+          <h2 data-en="Your lobster,<br>chosen before your eyes">La langouste,<br>choisie devant vous</h2>
+          <p class="lead"><span data-en="Grilled, thermidor or flambéed">Grillée, thermidor ou flambée</span><span class="sep" aria-hidden="true"> — </span><b class="tarif">41 € <span data-en="per pound">la livre</span> · 90 € <span data-en="per kilo">le kilo</span></b></p>
+          <p class="cta"><a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a></p>
+        </div>
+      </article>
+      <ol class="steps" aria-label="Étapes" data-en-aria-label="Steps">
+        <li><button type="button" data-step="0" aria-current="true"><i></i><span data-en="The view">La vue</span></button></li>
+        <li><button type="button" data-step="1"><i></i><span data-en="The lobster tank">Le vivier</span></button></li>
+      </ol>
+      <a class="cue" href="#carte" aria-label="Voir la carte" data-en-aria-label="See the menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+<!--slot: fenetre-->
