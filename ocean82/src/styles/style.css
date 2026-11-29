@@ -27,6 +27,7 @@ h1 b { font-weight: 700; color: var(--gold); }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .st-txt { padding: clamp(1.2rem, 2vw, 1.8rem); display: grid; gap: .9rem; }
 .num { font-weight: 600; font-size: .74rem; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.choix { margin-left: .5rem; padding: .2rem .6rem; background: var(--accent); color: #f5dfb9; letter-spacing: .14em; }
 .st h2 { margin-top: -.5rem; font-weight: 600; font-size: 1.9rem; line-height: 1.15; letter-spacing: .02em; }
 .tag { font-size: 1.04rem; line-height: 1.5; }
 .st dl { display: grid; gap: .7rem; margin: 0; }

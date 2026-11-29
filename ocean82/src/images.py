@@ -34,7 +34,7 @@ PHOTOS = {
     'macarons':         ('2020-01_galerie4.png',    (0.44, 0.60), {'3x2': (3, 2), '4x5': (4, 5), '1x1': (1, 1)}, 1920),
     'diner-sunset':     ('2020-01_Screenshot_1.jpg', (0.45, 0.50), {'4x3': (4, 3), '1x1': (1, 1)}, 1600),
     # --- la cuisine
-    'magret':           ('2020-01_o3.jpg',          (0.52, 0.48), {'2x1': (2, 1), '4x3': (4, 3), '1x1': (1, 1), '4x5': (4, 5), '3x2': (3, 2)}, 1920),
+    'magret':           ('2020-01_o3.jpg',          (0.52, 0.48), {'2x1': (2, 1), '4x3': (4, 3), '1x1': (1, 1), '4x5': (4, 5), '3x2': (3, 2), '16x9': (16, 9)}, 1920),
     'huitres':          ('2020-01_%s12.jpg' % O,    (0.46, 0.47), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
     'thon-sesame':      ('2020-01_%s24.jpg' % O,    (0.50, 0.58), {'4x5': (4, 5), '1x1': (1, 1)}, 1280),
     'risotto':          ('2020-01_%s18.jpg' % O,    (0.52, 0.64), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
@@ -53,6 +53,7 @@ PHOTOS = {
     'langoustes-vivier': ('2020-01_galerie3.png',   (0.50, 0.55), {'3x2': (3, 2), '16x9': (16, 9), '1x1': (1, 1), '4x5': (4, 5)}, 1920),
     # --- la cave & le bar
     'cave-mur':         ('2020-01_%s17.jpg' % O,    (0.50, 0.48), {'1x1': (1, 1), '16x9': (16, 9), '4x5': (4, 5)}, 1600),
+    'cave-bouteilles':  ('2020-01_%s17.jpg' % O,    (0.50, 0.57), {'16x9': (16, 9), '9x16': (9, 16)}, 2048),   # ouverture du défilé : les casiers, sans les étiquettes du haut
     'cave-allee':       ('2020-01_%s5.jpg' % O,     (0.55, 0.50), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     'cave-vitrine':     ('2020-01_80247262_1515673431914763_778308246527016960_n.jpg', (0.58, 0.44), {'1x1': (1, 1), '16x9': (16, 9), '3x2': (3, 2)}, 960),
     'barmaid':          ('2020-01_%s14.jpg' % O,    (0.50, 0.40), {'4x5': (4, 5), '1x1': (1, 1), '3x4': (3, 4)}, 1280),
@@ -120,6 +121,7 @@ STILLS = {
     'ext-baie':            ('ciel', -118, -6, 70, 1.0, 1200, 1500),      # la baie : eau turquoise, ponton, mornes
     'ext-34':              ('ciel', -2, -12, 86, 1.2, 1200, 1500),       # le pavillon en hauteur : le morne derrière, la plage devant
     'mer-soleil':          ('ciel', 100, -8, 66, 1.0, 1800, 1200),
+    'ext-village':         ('ciel', -26, -13, 88, 1.3, 1920, 1080),      # le pavillon, le village et les mornes : fin du défilé
     'ext-face':            ('ciel', -15, -8, 74, 1.15, 1200, 1500),      # le pavillon de face, en hauteur (écran partagé)
     'baie-large':          ('ciel', -108, -4, 60, 1.0, 2400, 1030),      # la baie en bandeau : ponton, mornes, eau turquoise
 }

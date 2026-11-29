@@ -13,7 +13,7 @@ mise en page et sa sélection de photos :
 | Dossier | Style | Le défilé | La carte |
 | --- | --- | --- | --- |
 | `site/index.html` | Présentation des trois styles, avec une courte vidéo de chaque défilé | | |
-| `site/sable/` | 1 · **Sable** — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : quatre photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
+| `site/sable/` | 1 · **Sable** (style retenu) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq photos plein écran qui se fondent l'une dans l'autre — les bouteilles de la cave d'abord, puis la cuisine, le vivier, la vue, le restaurant vu du ciel | quatre assiettes en photos, puis une feuille à deux colonnes |
 | `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
 | `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
 
