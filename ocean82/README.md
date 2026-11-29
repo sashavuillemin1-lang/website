@@ -1,7 +1,29 @@
 # Ocean 82 — maquettes de refonte
 
-Trois propositions de design pour le site d'Ocean 82 (restaurant français, Grand Case, Saint-Martin), construites à partir
-des contenus de <https://ocean82.fr> : mêmes textes, même carte 2027, mêmes photos — recadrées et allégées.
+Maquettes pour le site d'Ocean 82 (restaurant français, Grand Case, Saint-Martin), construites à partir des contenus de
+<https://ocean82.fr> : mêmes textes, même carte 2027, mêmes photos — recadrées et allégées.
+
+## Version actuelle : le site en trois styles (`site/`)
+
+Cap retenu : pas de 3D, les vraies photos du restaurant, un site simple et professionnel dans l'esprit de celui du Coco
+Beach. En faisant défiler la page, on voit le restaurant de l'extérieur, puis la vue, puis le vivier ; viennent ensuite la
+carte, la cave et les vins, la réservation, la galerie et le contact. Une seule structure, trois habillages :
+
+| Dossier | Style |
+| --- | --- |
+| `site/index.html` | Présentation : les trois styles côte à côte |
+| `site/sable/` | 1 · **Sable** — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) |
+| `site/ecume/` | 2 · **Écume** — blanc et bleu lagon, serif doux, formes arrondies |
+| `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, filets fins |
+
+Le gabarit commun est dans `src/partials/site-page.html`, `site-base.css` et `site-app.js` ; chaque style ne contient que
+ses polices, ses couleurs et quelques retouches (`src/<style>/style.css`, `vars.json`). Le défilé utilise un cadrage large
+et un cadrage vertical de chaque photo (macro `[[hero: …]]`), le second servi aux écrans en hauteur.
+
+À compléter : la carte des vins. Elle n'est pas publiée sur le site actuel ; un encadré en tient la place dans la section
+« La cave & les vins », au-dessus de la sélection des digestifs.
+
+## Premières propositions (non retenues)
 
 | Dossier | Proposition |
 | --- | --- |
@@ -10,10 +32,10 @@ des contenus de <https://ocean82.fr> : mêmes textes, même carte 2027, mêmes p
 | `maison/` | 2 · **La Maison** — claire, éditoriale, aux couleurs de la marque |
 | `lagon/` | 3 · **Lagon** — colorée, moderne : du lagon au coucher du soleil |
 
-## Nouveau cap : pistes « luxe épuré » avec décor 3D (`pistes/`)
+## Pistes « luxe épuré » avec décor 3D (`pistes/`, non retenues)
 
-Les trois premières propositions n'ont pas été retenues. Le cap suivant — luxe épuré, restaurant modélisé en 3D stylisé,
-la carte et le vivier au premier plan, dans l'esprit du site du Rainbow Café — est exploré dans `pistes/` :
+Deuxième essai, lui aussi écarté au profit des vraies photos : luxe épuré, restaurant modélisé en 3D stylisé, la carte et
+le vivier au premier plan, dans l'esprit du site du Rainbow Café.
 
 | Fichier | Piste |
 | --- | --- |
@@ -41,7 +63,7 @@ Ce sont des pages statiques, sans serveur d'application ni dépendance :
 cd ocean82 && python3 -m http.server 8000
 ```
 
-puis ouvrir <http://localhost:8000/>. (Un simple double-clic sur les fichiers ne suffit pas : les modules JavaScript et la
+puis ouvrir <http://localhost:8000/site/> (version actuelle ; la racine montre les premières propositions). (Un simple double-clic sur les fichiers ne suffit pas : les modules JavaScript et la
 visite 360° demandent un serveur web.)
 
 ### Sans serveur : une maquette = un fichier
@@ -50,16 +72,17 @@ visite 360° demandent un serveur web.)
 python3 src/build.py --solo sortie/
 ```
 
-écrit `ocean82-1-immersion.html`, `ocean82-2-maison.html` et `ocean82-3-lagon.html` : images, polices, scripts et panoramas
-sont intégrés dans chaque fichier (2 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
+écrit `ocean82-style-1-sable.html`, `ocean82-style-2-ecume.html` et `ocean82-style-3-classique.html` : images, polices et
+scripts sont intégrés dans chaque fichier (moins de 2 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
+Pour les premières propositions : `python3 src/build.py --solo sortie/ immersion maison lagon`.
 
 ## Modifier
 
 Les pages sont assemblées à partir de `src/` par un petit script Python sans dépendance :
 
 ```bash
-python3 src/build.py            # reconstruit les quatre pages
-python3 src/build.py lagon      # … ou une seule
+python3 src/build.py            # reconstruit toutes les pages
+python3 src/build.py sable      # … ou une seule
 ```
 
 - `src/content.py` — la carte (français / anglais), les digestifs, les coordonnées : une seule source pour les trois maquettes.

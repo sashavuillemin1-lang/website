@@ -103,3 +103,6 @@ td:nth-child(n + 3) { font-weight: 500; color: var(--choc); }
   .ft a { margin: 0 1.2rem 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+.now { margin: 0; background: #483026; color: #f5dfb9; text-align: center; font-size: .9rem; letter-spacing: .04em; }
+.now a { display: block; padding: .7rem 1rem; color: inherit; text-decoration: none; }
+.now a:hover { text-decoration: underline; text-underline-offset: .25em; }

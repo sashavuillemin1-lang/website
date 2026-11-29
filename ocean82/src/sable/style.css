@@ -1,0 +1,19 @@
+/* Style 1 « Sable » — blanc, sable et chocolat ; lettres géométriques comme celles du logo. Le plus proche de l'esprit Coco Beach. */
+@font-face { font-family: "Jost"; src: url([[root]]assets/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --bg: #ffffff; --alt: #faf3ea; --card: #ffffff; --ink: #3a2620; --mute: #7b6257; --line: rgba(72, 48, 38, .16);
+  --accent: #483026; --on-accent: #f5dfb9; --accent-h: #2b1b15; --gold: #b5843f;
+  --font-display: "Jost", Futura, "Century Gothic", system-ui, sans-serif; --font-text: "Jost", Futura, "Century Gothic", system-ui, sans-serif;
+  --display-w: 300; --display-b: 700; --display-case: uppercase; --display-track: .1em; --hero-w: 700; --hero-track: .035em;
+  --btn-r: 0; --radius: 0; --kicker-bg: #483026; --kicker-ink: #f5dfb9;
+  --sec-w: 700; --sec-track: .08em; --box-b: 1.5px dashed #c9a36a;
+  --foot-bg: #faf3ea; --foot-ink: #3a2620; --resa-bg: #faf3ea;
+}
+[[inc: site-base.css]]
+
+/* titres en deux temps : une ligne fine, une ligne forte en sable */
+.title b { display: block; margin-top: .12em; letter-spacing: .05em; }
+.scene h1, .scene h2 { font-size: clamp(1.7rem, 3.9vw, 3.4rem); line-height: 1.14; }
+.big { font-weight: 300; }
+.sheet { box-shadow: 0 30px 70px rgba(72, 48, 38, .09); }
+.foot { border-top: 1px solid var(--line); }

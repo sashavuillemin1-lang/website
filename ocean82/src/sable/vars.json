@@ -1,0 +1,7 @@
+{
+ "theme": "sable",
+ "theme-name": "Sable",
+ "theme-n": "1",
+ "theme-color": "#ffffff",
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>"
+}

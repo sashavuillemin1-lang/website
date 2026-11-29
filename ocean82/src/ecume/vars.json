@@ -1,0 +1,7 @@
+{
+ "theme": "ecume",
+ "theme-name": "Écume",
+ "theme-n": "2",
+ "theme-color": "#ffffff",
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/fraunces.woff2\" crossorigin>\n<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>"
+}

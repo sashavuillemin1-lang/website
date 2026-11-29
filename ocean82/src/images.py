@@ -49,6 +49,7 @@ PHOTOS = {
     'part-rouge':       ('2020-01_80060353_1515673178581455_6561330351648538624_n.jpg', (0.56, 0.60), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     # --- le vivier
     'langouste':        ('2020-01_%s15.jpg' % O,    (0.56, 0.52), {'4x3': (4, 3), '21x9': (21, 9), '16x9': (16, 9), '1x1': (1, 1), '4x5': (4, 5)}, 1920),
+    'vivier-langouste': ('2020-01_%s15.jpg' % O,    (0.45, 0.30), {'16x9': (16, 9), '4x5': (4, 5)}, 1920),   # défilé : fond calme en haut pour le texte
     'langoustes-vivier': ('2020-01_galerie3.png',   (0.50, 0.55), {'3x2': (3, 2), '16x9': (16, 9), '1x1': (1, 1)}, 1024),
     # --- la cave & le bar
     'cave-mur':         ('2020-01_%s17.jpg' % O,    (0.50, 0.48), {'1x1': (1, 1), '16x9': (16, 9), '4x5': (4, 5)}, 1600),
@@ -77,6 +78,8 @@ PANOS = {  # scene id: original file, upscaled file
 }
 # slug: (scene, yaw°, pitch°, vertical fov°, lens n (1 = rectilinear, 2 = stereographic), width, height)
 STILLS = {
+    'exterieur':         ('ciel', -15, -19, 64, 1.0, 1920, 1080),     # le pavillon en haut, la plage dessous : la place du titre
+    'exterieur-tall':    ('ciel', -12.5, -34, 124, 1.4, 1080, 1920),   # téléphones : tout le pavillon tient dans la largeur, la mer en bas
     'vue-ciel':          ('ciel', -15, -7, 54, 1.0, 1920, 1080),
     'vue-ciel-large':    ('ciel', -15, -10, 62, 1.1, 2400, 1030),
     'vue-ciel-tall':     ('ciel', -15, -6, 74, 1.1, 1200, 1500),
@@ -87,6 +90,7 @@ STILLS = {
     'vue-entree':        ('entree', -5, 2, 88, 1.15, 1920, 1080),
     'vue-vivier':        ('entree', 38, 2, 62, 1.0, 1920, 1080),
     'vue-vivier-tall':   ('entree', 36, 0, 78, 1.1, 1200, 1500),
+    'vivier-bac':        ('entree', 44, 4, 50, 1.0, 1280, 960),       # le vivier seul, cadré serré
     'vue-cave':          ('entree', -48, 6, 62, 1.0, 1920, 1080),
     'vue-cave-tall':     ('entree', -48, 3, 76, 1.1, 1200, 1500),
     'vue-salle':         ('salle', -25, -4, 80, 1.1, 1920, 1080),

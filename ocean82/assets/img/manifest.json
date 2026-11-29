@@ -870,6 +870,70 @@
    }
   }
  },
+ "exterieur": {
+  "source": "2020-01_Aerea-Restaurante-fb-Copier.jpg",
+  "still": {
+   "fov": 64,
+   "n": 1.0,
+   "pitch": -19,
+   "scene": "ciel",
+   "yaw": -15
+  },
+  "variants": {
+   "": {
+    "sizes": [
+     [
+      480,
+      270
+     ],
+     [
+      800,
+      450
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ]
+    ]
+   }
+  }
+ },
+ "exterieur-tall": {
+  "source": "2020-01_Aerea-Restaurante-fb-Copier.jpg",
+  "still": {
+   "fov": 124,
+   "n": 1.4,
+   "pitch": -34,
+   "scene": "ciel",
+   "yaw": -12.5
+  },
+  "variants": {
+   "": {
+    "sizes": [
+     [
+      360,
+      640
+     ],
+     [
+      480,
+      853
+     ],
+     [
+      640,
+      1138
+     ],
+     [
+      1080,
+      1920
+     ]
+    ]
+   }
+  }
+ },
  "franck-romain": {
   "focal": [
    0.36,
@@ -2090,6 +2154,38 @@
    }
   }
  },
+ "vivier-bac": {
+  "source": "2020-01_lobster_fb-Copier.jpg",
+  "still": {
+   "fov": 50,
+   "n": 1.0,
+   "pitch": 4,
+   "scene": "entree",
+   "yaw": 44
+  },
+  "variants": {
+   "": {
+    "sizes": [
+     [
+      360,
+      270
+     ],
+     [
+      640,
+      480
+     ],
+     [
+      800,
+      600
+     ],
+     [
+      1280,
+      960
+     ]
+    ]
+   }
+  }
+ },
  "vivier-couple": {
   "focal": [
    0.48,
@@ -2146,6 +2242,67 @@
      [
       1600,
       1200
+     ]
+    ]
+   }
+  }
+ },
+ "vivier-langouste": {
+  "focal": [
+   0.45,
+   0.3
+  ],
+  "source": "2020-01_OCEAN-82-GRAND-CASE-RESTAURANT-15.jpg",
+  "variants": {
+   "16x9": {
+    "crop": [
+     0,
+     0,
+     2048,
+     1152
+    ],
+    "sizes": [
+     [
+      480,
+      270
+     ],
+     [
+      800,
+      450
+     ],
+     [
+      1280,
+      720
+     ],
+     [
+      1920,
+      1080
+     ]
+    ]
+   },
+   "4x5": {
+    "crop": [
+     307,
+     0,
+     1536,
+     1536
+    ],
+    "sizes": [
+     [
+      360,
+      450
+     ],
+     [
+      480,
+      600
+     ],
+     [
+      800,
+      1000
+     ],
+     [
+      1229,
+      1536
      ]
     ]
    }
