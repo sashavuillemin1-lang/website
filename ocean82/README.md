@@ -25,6 +25,9 @@ la carte et le vivier au premier plan, dans l'esprit du site du Rainbow Café �
 Ce sont des écrans d'accueil, pas des sites complets. Les images 3D (`assets/3d/`) sortent d'un modèle Blender décrit par
 un script, sans interface : `src/3d/scene.py` (voir l'en-tête du fichier pour les ambiances et les vues disponibles).
 
+Pour les partager sans serveur, `python3 src/pistes_solo.py sortie/` écrit chaque page en un seul fichier (polices et images
+intégrées).
+
 ```bash
 pip install bpy            # Blender en module Python (≈ 430 Mo)
 python src/3d/scene.py bleue face sortie.png 2000 1250 64
