@@ -120,7 +120,7 @@ STILLS = {
     'ext-baie':            ('ciel', -118, -6, 70, 1.0, 1200, 1500),      # la baie : eau turquoise, ponton, mornes
     'ext-34':              ('ciel', -2, -12, 86, 1.2, 1200, 1500),       # le pavillon en hauteur : le morne derrière, la plage devant
     'mer-soleil':          ('ciel', 100, -8, 66, 1.0, 1800, 1200),
-    'ext-face':            ('ciel', -15, -13, 88, 1.2, 1200, 1500),      # le pavillon de face, en hauteur (écran partagé)
+    'ext-face':            ('ciel', -15, -8, 74, 1.15, 1200, 1500),      # le pavillon de face, en hauteur (écran partagé)
     'baie-large':          ('ciel', -108, -4, 60, 1.0, 2400, 1030),      # la baie en bandeau : ponton, mornes, eau turquoise
 }
 

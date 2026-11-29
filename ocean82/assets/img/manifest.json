@@ -1067,9 +1067,9 @@
  "ext-face": {
   "source": "2020-01_Aerea-Restaurante-fb-Copier.jpg",
   "still": {
-   "fov": 88,
-   "n": 1.2,
-   "pitch": -13,
+   "fov": 74,
+   "n": 1.15,
+   "pitch": -8,
    "scene": "ciel",
    "yaw": -15
   },
