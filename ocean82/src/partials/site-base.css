@@ -73,7 +73,11 @@ ul, ol { padding: 0; list-style: none; }
 .scene[data-pos="haut"]::after { background: var(--shade-haut); }
 /* le texte se place là où la photo est calme : en bas (plage, sol) ou en haut (ciel), jamais sur le sujet */
 .cap { align-self: end; justify-self: var(--cap-x, center); text-align: var(--cap-t, center); width: min(100%, 68rem); padding: calc(var(--bar-h) + 1.5rem) var(--pad) clamp(5rem, 11vh, 7rem); }
-.scene[data-pos="haut"] .cap { align-self: start; padding-top: calc(var(--bar-h) + clamp(1.5rem, 7vh, 4.5rem)); }
+.scene[data-pos="haut"] .cap { align-self: start; padding-top: calc(var(--bar-h) + clamp(1.2rem, 4.2vh, 3rem)); }
+/* grand écran : le texte d'une scène peut se ranger à droite, là où la photo est calme (le vivier : la langouste reste dégagée) */
+@media (min-width: 861px) and (min-aspect-ratio: 4/5) {
+  .scene[data-side="droite"] .cap { justify-self: end; width: min(60%, 50rem); padding-left: 0; }
+}
 /* écrans en hauteur (téléphones) : une scène peut placer son texte ailleurs que sur grand écran */
 @media (max-aspect-ratio: 4/5) {
   .scene[data-pos-m="bas"]::after { background: var(--shade-bas); }
@@ -100,8 +104,8 @@ ul, ol { padding: 0; list-style: none; }
 .defile-on .cap { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .7s var(--ease); }
 .defile-on .scene.is-on { pointer-events: auto; }
 .defile-on .scene.is-on .cap { opacity: 1; transform: none; transition-delay: .12s; }
-.defile-on .steps { position: absolute; z-index: 3; right: var(--pad); top: 50%; transform: translateY(-50%); display: grid; gap: 1.1rem; color: #fff; }
-.steps button { display: flex; flex-direction: row-reverse; align-items: center; gap: .8rem; font: 500 .7rem/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); opacity: .75; transition: opacity .3s; }
+.defile-on .steps { position: absolute; z-index: 3; right: var(--pad); bottom: 2.05rem; display: flex; gap: 1.7rem; color: #fff; }
+.steps button { display: flex; align-items: center; gap: .65rem; font: 500 .7rem/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); opacity: .75; transition: opacity .3s; }
 .steps i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .3s, transform .3s; }
 .steps button[aria-current="true"] { opacity: 1; }
 .steps button[aria-current="true"] i { background: currentColor; transform: scale(1.25); }
@@ -254,9 +258,9 @@ ul, ol { padding: 0; list-style: none; }
   .cap { padding-bottom: 5.4rem; }
   .kicker span { font-size: .74rem; padding: .5rem .85rem; }
   .cap .cta .btn { flex: 1 1 100%; }
-  /* téléphones : les repères du défilé deviennent trois points en bas à droite, sans libellé visible */
-  .defile-on .steps { top: auto; bottom: .7rem; right: .5rem; transform: none; gap: 0; }
-  .steps button { padding: .4rem .55rem; }
+  /* téléphones : les repères du défilé se réduisent à trois points, sans libellé visible */
+  .defile-on .steps { bottom: 1.35rem; right: .7rem; gap: 0; }
+  .steps button { padding: .5rem .45rem; }
   .steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .steps i { width: 8px; height: 8px; }
   .cap .lead .sep { display: none; }
