@@ -28,6 +28,9 @@ propositions partent donc de cet essai avec une seule photo principale, puis la 
 | `site/proposition-2/` | 2 · **Une photo de plus** | la photo plein écran, le vivier en fondu, puis la carte |
 | `site/proposition-3/` | 3 · **La carte par-dessus** | la photo plein écran reste en place et la carte glisse dessus ; plus bas, une photo de la cave en bandeau avant les vins |
 
+**La proposition 3 est retenue.** Le bloc « Nous sommes de retour » (le texte sur le cyclone Irma et la signature) a été
+retiré des trois propositions, à la demande du restaurant.
+
 Dans les trois, l'ordre des sections devient : carte, vins, réservation, restaurant, galerie (le menu du haut suit). La
 rangée d'assiettes et le grand bandeau ont disparu ; la galerie garde huit photos. Le gabarit est
 `src/partials/prop-page.html`, les styles `prop-style.css` ; chaque proposition fournit son ouverture dans

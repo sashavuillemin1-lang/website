@@ -83,7 +83,11 @@ function initCarte(mode = 'ancres') {
 if ('IntersectionObserver' in window) {
   const navLinks = $$('#nav a[href^="#"]');
   const ioNav = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) for (const a of navLinks) a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id);
+    for (const e of es) {
+      const link = navLinks.find(a => a.getAttribute('href') === '#' + e.target.id);
+      if (e.isIntersecting) for (const a of navLinks) a.classList.toggle('is-on', a === link);
+      else if (link) link.classList.remove('is-on');      // on a quitté la section (retour sur la photo d'ouverture, par exemple) : plus rien de souligné
+    }
   }, { rootMargin: '-45% 0px -50% 0px' });
   for (const id of ['restaurant', 'carte', 'vins', 'reserver', 'galerie', 'contact']) { const el = document.getElementById(id); if (el) ioNav.observe(el); }
 }
