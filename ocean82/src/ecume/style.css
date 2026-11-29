@@ -1,4 +1,5 @@
-/* Style 2 « Écume » — blanc et bleu lagon ; titres en serif doux, formes arrondies. */
+/* Style 2 « Écume » — blanc et bleu lagon ; titres en serif doux, formes arrondies, page claire du début à la fin.
+   Défilé : la « promenade », une rangée de photos qui glisse de droite à gauche quand on fait défiler. */
 @font-face { font-family: "Fraunces"; src: url([[root]]assets/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jost"; src: url([[root]]assets/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root {
@@ -6,26 +7,90 @@
   --accent: #14808c; --on-accent: #ffffff; --accent-h: #0e5f68; --gold: #14808c; --focus: #14808c; --ring: rgba(20, 128, 140, .18);
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif; --font-text: "Jost", Futura, "Century Gothic", system-ui, sans-serif;
   --display-w: 400; --display-b: 400; --display-case: none; --display-track: -.015em; --hero-w: 400; --hero-track: -.02em;
-  --btn-r: 99px; --radius: 22px; --img-r: 16px; --banner-r: 22px; --seal-r: 16px; --field-r: 12px; --field-bg: #f6fbfb;
-  --kicker-bg: rgba(255, 255, 255, .94); --kicker-ink: #14353d; --kicker-r: 99px;
-  --cap-x: start; --cap-t: left; --cap-m: 0; --cap-j: flex-start; --split-a: flex-start; --split-t: left;
-  --cards-gap: 1.1rem; --card-b: 0; --card-pad: 0; --card-ml: 0; --grid-gap: .9rem; --mosaic-gap: .9rem;
+  --btn-r: 99px; --radius: 22px; --seal-r: 16px; --field-r: 12px; --field-bg: #f6fbfb;
+  --kicker-bg: #dcf0ef; --kicker-ink: #0e5f68; --kicker-r: 99px;
   --sec-w: 500; --sec-track: 0; --sec-c: #14353d; --box-b: 0; --box-r: 18px; --box-ir: 12px; --chip-r: 99px;
-  --sheet-s: 0 30px 80px rgba(20, 53, 61, .1);
+  --sheet-s: 0 30px 80px rgba(20, 53, 61, .1); --todo-bg: #eef7f6;
   --foot-bg: #14353d; --foot-ink: #e8f3f2; --foot-gold: #8fd6d8; --foot-line: rgba(232, 243, 242, .2);
-  --resa-bg: #14353d; --resa-ink: #f2f8f8; --resa-mute: rgba(242, 248, 248, .8); --resa-gold: #8fd6d8; --resa-line: rgba(242, 248, 248, .2);
+  --resa-bg: #14353d; --resa-ink: #f2f8f8; --resa-mute: rgba(242, 248, 248, .84); --resa-gold: #8fd6d8; --resa-line: rgba(242, 248, 248, .24);
 }
-[[inc: site-base.css]]
+[[inc: site-core.css]]
+[[inc: defile-promenade.css]]
 
 .title b { font-style: normal; }
-.scene h1, .scene h2 { font-size: clamp(2.2rem, 4.9vw, 4.3rem); line-height: 1.05; }
-.banner { padding-inline: var(--pad); max-width: calc(var(--max) + 6rem); margin-inline: auto; }
-.cards figure { background: none; }
-.cards figcaption { padding-top: .8rem; letter-spacing: .04em; text-transform: none; font: 500 1.05rem/1.3 var(--font-display); }
-.vivier { background: var(--alt); }
-.todo { background: var(--alt); }
-.vivier-price b { color: var(--accent); }
 .eyebrow { letter-spacing: .22em; }
-.band-resa .title b { color: #8fd6d8; }
-.band-resa .eyebrow { color: #8fd6d8; }
 .foot-brand img { border-radius: 16px; }
+.band-resa .title b, .band-resa .eyebrow { color: #8fd6d8; }
+
+/* ---------- le restaurant : texte à gauche, deux photos qui se chevauchent à droite */
+.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.duo-txt p:not(.eyebrow) { margin-top: 1.1rem; color: var(--mute); }
+.sign { margin-top: 1.8rem !important; }
+.duo-img { position: relative; padding-bottom: 11%; }
+.duo-img .grand img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.duo-img .petit { position: absolute; left: -7%; bottom: 0; width: 33%; overflow: hidden; border: 8px solid var(--bg); border-radius: calc(var(--radius) + 6px); box-shadow: 0 24px 50px rgba(20, 53, 61, .18); }
+.duo-img .petit img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---------- les lieux : mosaïque à grandes cases, le nom posé sur la photo */
+.lieux, .cuisine { margin-top: clamp(3rem, 7vw, 6rem); }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.1rem; }
+.b-7 { grid-column: span 7; }
+.b-5 { grid-column: span 5; }
+.bento figure { position: relative; height: clamp(14rem, 26vw, 23rem); overflow: hidden; border-radius: var(--radius); }
+.bento picture, .bento img { width: 100%; height: 100%; }
+.bento img { object-fit: cover; transition: transform .8s var(--ease); }
+.bento figure:hover img { transform: scale(1.04); }
+.bento figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .6rem 1.15rem; background: rgba(255, 255, 255, .95); color: var(--ink); border-radius: 99px; font: 500 .76rem/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase; }
+.cuisine { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.cuisine-img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.cuisine-txt p:not(.eyebrow) { margin-top: 1rem; color: var(--mute); }
+.cuisine-txt .cta { margin-top: 1.6rem; }
+
+/* ---------- la carte en onglets : une rubrique à la fois, une photo à côté */
+#carte .chips { margin-bottom: 1.6rem; }
+.onglets { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; max-width: 70rem; margin-inline: auto; }
+.onglets-liste { padding: clamp(1.2rem, 3vw, 2.8rem); background: var(--card); border-radius: var(--radius); box-shadow: var(--sheet-s); }
+.carte-onglets .onglets-liste { min-height: 31rem; }
+.carte-onglets .carte-sec:not(.is-active) { display: none; }
+.carte-onglets .carte-sec { padding-bottom: .4rem; animation: onglet .45s var(--ease); }
+@keyframes onglet { from { opacity: 0; transform: translateY(10px); } }
+.onglets-cote { position: sticky; top: calc(var(--bar-h) + 1.2rem); display: grid; gap: 1.1rem; }
+.pile { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--alt); }
+.pile figure { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.pile figure.is-on { opacity: 1; }
+.pile picture, .pile img { width: 100%; height: 100%; }
+.pile img { object-fit: cover; }
+.vivier { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 1.3rem 1.5rem; background: var(--card); box-shadow: var(--sheet-s); }
+.vivier-price b { color: var(--accent); }
+
+/* ---------- les vins */
+.vins { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.vins-txt .big { margin-top: 1.5rem; }
+.vins-photos { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.vins-photos picture:first-child { grid-column: 1 / -1; }
+.vins-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.vins-photos picture:first-child img { aspect-ratio: 5 / 4; }
+
+/* ---------- réserver : la terrasse à l'heure bleue en fond */
+.band-resa { position: relative; isolation: isolate; overflow: hidden; }
+.resa-fond { position: absolute; inset: 0; z-index: -1; }
+.resa-fond picture, .resa-fond img { width: 100%; height: 100%; }
+.resa-fond img { object-fit: cover; }
+.resa-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8, 38, 46, .92), rgba(8, 38, 46, .6)); }
+
+/* ---------- galerie : un mur d'images en colonnes, formats mêlés */
+.mur { columns: 4; column-gap: .9rem; }
+.mur li { break-inside: avoid; margin-bottom: .9rem; overflow: hidden; border-radius: 16px; }
+.mur img { width: 100%; transition: transform .6s var(--ease); }
+.mur li:hover img { transform: scale(1.04); }
+
+@media (max-width: 860px) {
+  .duo, .cuisine, .vins, .onglets { grid-template-columns: minmax(0, 1fr); }
+  .duo-img { margin-left: 7%; }
+  .b-7, .b-5 { grid-column: span 12; }
+  .bento figure { height: 58vw; }
+  .onglets-cote { position: static; order: -1; }
+  .pile { aspect-ratio: 16 / 10; }
+  .carte-onglets .onglets-liste { min-height: 0; }
+  .mur { columns: 2; }
+}

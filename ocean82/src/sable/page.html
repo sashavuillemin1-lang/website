@@ -1,1 +1,175 @@
-[[inc: site-page.html]]
+[[inc: site-head.html]]
+
+<main>
+  <!-- Style 1 « Sable » — le défilé plein écran : quatre vraies photos qui se fondent l'une dans l'autre au défilement -->
+  <section class="defile" id="accueil" style="--n: 4" aria-label="Le restaurant, la vue, la terrasse, le vivier" data-en-aria-label="The restaurant, the view, the terrace, the lobster tank">
+    <div class="stage">
+      <article class="scene is-on" data-pos="bas" data-anchor-m="haut">
+        [[hero: exterieur | exterieur-tall | Le restaurant Ocean 82 vu du ciel : le pavillon sur pilotis posé sur la plage de Grand Case | Ocean 82 seen from the air: the pavilion on stilts, right on the beach of Grand Case | eager]]
+        <div class="cap">
+          <p class="kicker"><span data-en="Welcome to Ocean 82">Bienvenue chez Ocean 82</span></p>
+          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
+          <p class="lead" data-en="Tastes of the sea, right on the bay. Open every day.">Les saveurs de la mer, directement sur la baie. Ouvert tous les jours.</p>
+          <p class="cta">
+            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
+            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
+          </p>
+        </div>
+      </article>
+      <article class="scene" data-pos="haut">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Table dressée face au coucher du soleil sur la baie de Grand Case | Table set facing the sunset over the bay of Grand Case]]
+        <div class="cap">
+          <p class="kicker"><span data-en="The view">La vue</span></p>
+          <h2 data-en="The bay of Grand Case,<br>from your table">La baie de Grand Case,<br>depuis votre table</h2>
+          <p class="lead" data-en="Amazing views on two sides: the bustling boulevard of Grand Case, and the stunning bay.">Une vue imprenable : d’un côté le boulevard animé de Grand Case, de l’autre la magnifique baie.</p>
+        </div>
+      </article>
+      <article class="scene" data-pos="milieu" data-side="droite" data-pos-m="bas">
+        [[hero: terrasse-table | terrasse-table-tall | Une table dressée contre le garde-corps vitré de la terrasse, la baie à l’heure bleue | A table set against the glass railing of the terrace, the bay at blue hour]]
+        <div class="cap">
+          <p class="kicker"><span data-en="The terrace">La terrasse</span></p>
+          <h2 data-en="On stilts,<br>facing the bay">Sur pilotis,<br>face à la baie</h2>
+          <p class="lead" data-en="Tables line the glass railing: nothing between you and the bay.">Les tables longent le garde-corps vitré : rien entre vous et la baie.</p>
+        </div>
+      </article>
+      <article class="scene" data-pos="bas" data-shade="fort">
+        [[hero: langoustes-vivier-16x9 | langoustes-vivier-4x5 | Langoustes sur leur rocher, dans le vivier du restaurant | Spiny lobsters on their rock, in the restaurant’s tank]]
+        <div class="cap">
+          <p class="kicker"><span data-en="The lobster tank">Le vivier</span></p>
+          <h2 data-en="Your lobster,<br>chosen before your eyes">La langouste,<br>choisie devant vous</h2>
+          <p class="lead"><span data-en="Grilled, thermidor or flambéed">Grillée, thermidor ou flambée</span><span class="sep" aria-hidden="true"> — </span><b class="tarif">41 € <span data-en="per pound">la livre</span> · 90 € <span data-en="per kilo">le kilo</span></b></p>
+          <p class="cta"><a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a></p>
+        </div>
+      </article>
+      <ol class="steps" aria-label="Étapes" data-en-aria-label="Steps">
+        <li><button type="button" data-step="0" aria-current="true"><i></i><span data-en="Outside">L’extérieur</span></button></li>
+        <li><button type="button" data-step="1"><i></i><span data-en="The view">La vue</span></button></li>
+        <li><button type="button" data-step="2"><i></i><span data-en="The terrace">La terrasse</span></button></li>
+        <li><button type="button" data-step="3"><i></i><span data-en="The lobster tank">Le vivier</span></button></li>
+      </ol>
+      <a class="cue" href="#restaurant" aria-label="Continuer" data-en-aria-label="Continue"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Le restaurant -->
+  <section class="band" id="restaurant">
+    <div class="wrap intro" data-reveal>
+      <p class="eyebrow" data-en="New beginnings">Nouveau départ</p>
+      <h2 class="title"><span data-en="We are">Nous sommes</span> <b data-en="back">de retour</b></h2>
+      <p data-en="After two long years of absence, after the terrible hurricane Irma hit the island of Saint Martin in September 2017, the whole Ocean 82 team is happy to welcome you again to a fully renovated restaurant.">Après deux longues années d’absence, suite au terrible cyclone Irma qui a frappé l’île de Saint-Martin en septembre 2017, toute l’équipe d’Ocean 82 est heureuse de vous accueillir à nouveau dans un établissement entièrement rénové.</p>
+      <p data-en="A new décor, but the same passion: sharing a delightful culinary moment with you, whether you are with family or friends, on vacation or living on the island.">Une nouvelle décoration, mais la même passion : partager avec vous un moment culinaire d’exception, que vous soyez en famille ou entre amis, en vacances ou résidents de l’île.</p>
+      <p class="sign"><span class="sign-name" role="img" aria-label="Franck &amp; Romain"></span></p>
+    </div>
+    <figure class="banner" data-reveal>
+      [[pic: salle-table | 100vw | La salle : une grande table ronde dressée, la terrasse et la baie au fond | The dining room: a large round table set, the terrace and the bay beyond]]
+    </figure>
+    <div class="wrap split" data-reveal>
+      <div class="split-img">[[pic: magret-4x3 | (min-width: 900px) 46vw, 92vw | Éventail de magret de canard, foie gras poêlé et légumes | Sliced duck breast, pan-seared foie gras and vegetables | w=1280]]</div>
+      <div class="split-txt">
+        <img class="seal" src="[[root]]assets/img/logo-ocean82.webp" width="120" height="120" alt="" loading="lazy" decoding="async">
+        <p class="eyebrow" data-en="Fine dining">Une cuisine raffinée</p>
+        <h2 class="title"><span data-en="French cuisine,">Cuisine française,</span> <b data-en="tastes of the sea">saveurs de la mer</b></h2>
+        <p data-en="Blending simplicity with chic design, Ocean 82 is a French restaurant mixed with tastes of the sea. Right on the bay of Grand Case, the cuisine of chef Franck Vuillemin and his team will make you want to come back again and again.">Alliant simplicité et design chic, Ocean 82 est un restaurant français aux saveurs de la mer. Directement sur la baie de Grand Case, la cuisine du chef Franck Vuillemin et de son équipe va vous donner envie de revenir encore et encore.</p>
+        <p class="cta"><a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a></p>
+      </div>
+    </div>
+    <div class="wrap places" data-reveal>
+      <ul class="cards">
+        <li><figure>[[pic: vue-enfilade-tall | (min-width: 900px) 22vw, 46vw | La terrasse couverte et ses tables, au-dessus de la baie | The covered terrace and its tables, above the bay | w=800]]<figcaption data-en="The terrace">La terrasse</figcaption></figure></li>
+        <li><figure>[[pic: vue-salle-tall | (min-width: 900px) 22vw, 46vw | La salle du restaurant, ouverte sur la terrasse | The dining room, open onto the terrace | w=800]]<figcaption data-en="The dining room">La salle</figcaption></figure></li>
+        <li><figure>[[pic: vue-bar-tall | (min-width: 900px) 22vw, 46vw | Le bar du restaurant | The restaurant’s bar | w=800]]<figcaption data-en="The bar">Le bar</figcaption></figure></li>
+        <li><figure>[[pic: cave-mur-4x5 | (min-width: 900px) 22vw, 46vw | Casiers de la cave à vins | Racks of the wine cellar | w=960]]<figcaption data-en="The wine cellar">La cave à vins</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- La carte -->
+  <section class="band band-alt" id="carte">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow" data-en="Menu 2027">Carte 2027</p>
+        <h2 class="title"><span data-en="The">La</span> <b data-en="menu">carte</b></h2>
+      </header>
+      <ul class="plats" data-reveal>
+        <li><figure>[[pic: grenouilles-1x1 | (min-width: 900px) 17vw, 46vw | Cuisses de grenouille en beignets, dressées sur une crème d’herbes | Frog legs, plated on a herb cream | w=800]]<figcaption data-en="Frog legs">Cuisses de grenouille</figcaption></figure></li>
+        <li><figure>[[pic: thon-sesame-1x1 | (min-width: 900px) 17vw, 46vw | Thon local en croûte de sésame, salsa de mangue | Local tuna in a sesame crust, mango salsa | w=800]]<figcaption data-en="Sesame-crusted tuna">Thon en croûte de sésame</figcaption></figure></li>
+        <li><figure>[[pic: magret-1x1 | (min-width: 900px) 17vw, 46vw | Éventail de magret de canard et foie gras poêlé | Sliced duck breast and pan-seared foie gras | w=800]]<figcaption data-en="Sliced duck breast">Éventail de magret de canard</figcaption></figure></li>
+        <li><figure>[[pic: citron-1x1 | (min-width: 900px) 17vw, 46vw | Dessert en trompe-l’œil en forme de citron | Trompe-l’œil dessert shaped like a lemon | w=800]]<figcaption data-en="Trompe-l’œil fruit">Le fruit en trompe-l’œil</figcaption></figure></li>
+      </ul>
+      <div class="sheet">
+        <nav class="chips" id="chips" aria-label="Rubriques de la carte" data-en-aria-label="Menu sections"></nav>
+        <aside class="vivier" id="vivier">
+          [[pic: vivier-bac | (min-width: 900px) 300px, 92vw | Le vivier à langoustes, à l’entrée du restaurant | The lobster tank, at the entrance of the restaurant | w=800]]
+          <div>
+            <p class="eyebrow" data-en="From the tank">Du vivier</p>
+            <h3 data-en="Lobster, prepared your way: grilled, thermidor or flambéed">Langouste, préparée selon votre choix : grillée, thermidor ou flambée</h3>
+            <p class="vivier-price"><b>41 €</b> <span data-en="per pound">la livre</span> · <b>90 €</b> <span data-en="per kilo">le kilo</span></p>
+          </div>
+        </aside>
+        <div class="cols">
+          [[menu]]
+        </div>
+        <p class="tax">[[tax]]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Les vins -->
+  <section class="band" id="vins">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow" data-en="Wine list">Carte des vins</p>
+        <h2 class="title"><span data-en="The cellar">La cave</span> <b data-en="&amp; the wines">&amp; les vins</b></h2>
+      </header>
+      <div class="vins" data-reveal>
+        <div class="vins-photos">
+          [[pic: cave-bar | (min-width: 900px) 28vw, 92vw | Le comptoir et la cave à vins vitrée, à l’entrée du restaurant | The counter and the glass-fronted wine cellar, at the entrance | w=1280]]
+          [[pic: cave-mur-1x1 | (min-width: 900px) 14vw, 46vw | Casiers à bouteilles et rhums arrangés de la cave | Bottle racks and house rums in the cellar | w=640]]
+          [[pic: cave-allee-1x1 | (min-width: 900px) 14vw, 46vw | Allée de la cave à vins | Aisle of the wine cellar | w=640]]
+        </div>
+        <div class="vins-txt">
+          [[inc: site-vins-txt.html]]
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réserver -->
+  <section class="band band-resa" id="reserver">
+    <div class="wrap resa" data-reveal>
+      <div class="resa-info">
+        [[inc: site-resa-info.html]]
+      </div>
+      <div class="resa-card">
+        [[inc: reservation.html]]
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section class="band" id="galerie">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <p class="eyebrow" data-en="In pictures">En images</p>
+        <h2 class="title"><span data-en="The">La</span> <b data-en="gallery">galerie</b></h2>
+      </header>
+      <ul class="grid" data-reveal>
+        <li>[[pic: terrasse-nuit-1x1 | (min-width: 900px) 24vw, 46vw | Table dressée sur la terrasse, de nuit, face à la mer | Table set on the terrace at night, facing the sea | w=960]]</li>
+        <li>[[pic: huitres-1x1 | (min-width: 900px) 24vw, 46vw | Plateau d’huîtres sur glace | Oysters on ice | w=800]]</li>
+        <li>[[pic: macarons-1x1 | (min-width: 900px) 24vw, 46vw | Macarons et verres face au lagon | Macarons and glasses facing the lagoon | w=800]]</li>
+        <li>[[pic: sphere-chocolat-1x1 | (min-width: 900px) 24vw, 46vw | Sphère au chocolat et framboises | Chocolate sphere with raspberries | w=800]]</li>
+        <li>[[pic: cocktail-1x1 | (min-width: 900px) 24vw, 46vw | Cocktail au fruit de la passion servi au bar | Passion fruit cocktail served at the bar]]</li>
+        <li>[[pic: entremets-exotique-1x1 | (min-width: 900px) 24vw, 46vw | Entremets exotique, décor en sucre, face à la mer | Exotic entremets with sugar décor, facing the sea | w=800]]</li>
+        <li>[[pic: risotto-1x1 | (min-width: 900px) 24vw, 46vw | Risotto servi en cocotte | Risotto served in a casserole | w=800]]</li>
+        <li>[[pic: table-amis-1x1 | (min-width: 900px) 24vw, 46vw | Une grande tablée, le soir, sur la terrasse | A large party at dinner on the terrace | w=960]]</li>
+        <li>[[pic: trio-desserts-1x1 | (min-width: 900px) 24vw, 46vw | Assiette de desserts | Dessert plate | w=800]]</li>
+        <li>[[pic: barmaid-1x1 | (min-width: 900px) 24vw, 46vw | Au bar : une bouteille d’armagnac grand format | At the bar: a large-format bottle of armagnac | w=800]]</li>
+        <li>[[pic: entremets-rouge-1x1 | (min-width: 900px) 24vw, 46vw | Entremets rouge décoré de feuilles d’or | Red entremets decorated with gold leaves | w=800]]</li>
+        <li>[[pic: coucher-soleil-1x1 | (min-width: 900px) 24vw, 46vw | Verres sur une table, au coucher du soleil | Glasses on a table at sunset | w=960]]</li>
+      </ul>
+      <p class="more"><a class="btn btn-line" href="[[info.instagram]]" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-instagram"/></svg>@ocean82sxm</a></p>
+    </div>
+  </section>
+</main>
+
+[[inc: site-foot.html]]

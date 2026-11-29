@@ -3,5 +3,6 @@
  "theme-name": "Sable",
  "theme-n": "1",
  "theme-color": "#ffffff",
+ "bar-class": "",
  "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>"
 }

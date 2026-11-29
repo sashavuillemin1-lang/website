@@ -3,22 +3,28 @@
 Maquettes pour le site d'Ocean 82 (restaurant français, Grand Case, Saint-Martin), construites à partir des contenus de
 <https://ocean82.fr> : mêmes textes, même carte 2027, mêmes photos — recadrées et allégées.
 
-## Version actuelle : le site en trois styles (`site/`)
+## Version actuelle : trois styles, trois défilés (`site/`)
 
 Cap retenu : pas de 3D, les vraies photos du restaurant, un site simple et professionnel dans l'esprit de celui du Coco
-Beach. En faisant défiler la page, on voit le restaurant de l'extérieur, puis la vue, puis le vivier ; viennent ensuite la
-carte, la cave et les vins, la réservation, la galerie et le contact. Une seule structure, trois habillages :
+Beach. Dans les trois styles on voit le restaurant de l'extérieur, la vue et le vivier en faisant défiler la page, puis la
+carte, la cave et les vins, la réservation, la galerie et le contact. Chaque style a sa propre animation de défilement, sa
+mise en page et sa sélection de photos :
 
-| Dossier | Style |
-| --- | --- |
-| `site/index.html` | Présentation : les trois styles côte à côte |
-| `site/sable/` | 1 · **Sable** — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) |
-| `site/ecume/` | 2 · **Écume** — blanc et bleu lagon, serif doux, formes arrondies |
-| `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, filets fins |
+| Dossier | Style | Le défilé | La carte |
+| --- | --- | --- | --- |
+| `site/index.html` | Présentation des trois styles, avec une courte vidéo de chaque défilé | | |
+| `site/sable/` | 1 · **Sable** — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : quatre photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
+| `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
+| `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
 
-Le gabarit commun est dans `src/partials/site-page.html`, `site-base.css` et `site-app.js` ; chaque style ne contient que
-ses polices, ses couleurs et quelques retouches (`src/<style>/style.css`, `vars.json`). Le défilé utilise un cadrage large
-et un cadrage vertical de chaque photo (macro `[[hero: …]]`), le second servi aux écrans en hauteur.
+Ce qui est commun vit dans `src/partials/` : `site-head.html` et `site-foot.html` (en-tête, pied de page), `site-core.css`
+et `site-core.js` (barre du haut, boutons, lignes de la carte, réservation, langues), et les blocs de texte partagés
+(`site-vins-txt.html`, `site-resa-info.html`, `reservation.html`). Chaque défilé a sa feuille de style
+(`defile-fondu.css`, `defile-promenade.css`, `defile-rideau.css`) ; son script, la mise en page des sections et le choix
+des photos sont dans `src/<style>/` (`page.html`, `style.css`, `app.js`).
+
+Sans animation (réglage « réduire les animations ») ou sans JavaScript, rien n'est épinglé : les scènes se suivent
+simplement, la rangée du style 2 se fait glisser à la main, et la carte en onglets redevient une liste complète.
 
 À compléter : la carte des vins. Elle n'est pas publiée sur le site actuel ; un encadré en tient la place dans la section
 « La cave & les vins », au-dessus de la sélection des digestifs.
@@ -87,16 +93,18 @@ python3 src/build.py sable      # … ou une seule
 
 - `src/content.py` — la carte (français / anglais), les digestifs, les coordonnées : une seule source pour les trois maquettes.
 - `src/<page>/page.html`, `style.css`, `app.js` — gabarit, styles (intégrés dans la page à la construction) et script de chaque maquette.
-- `src/partials/` — icônes et formulaire de réservation partagés.
+- `src/partials/` — ce que les pages partagent : icônes, en-tête, pied de page, réservation, socle de styles et de scripts.
 - `assets/js/pano.js` — la visionneuse 360° (WebGL, aucune bibliothèque) ; `assets/js/site.js` — bascule FR/EN, réservation.
 - `assets/img/`, `assets/pano/` — photos déclinées en AVIF/WebP ; `assets/img/manifest.json` indique pour chaque image
   la photo d'origine sur ocean82.fr et le cadrage appliqué.
+- `assets/video/` — courtes vidéos des trois défilés, montrées sur la page de présentation `site/index.html`.
 
 ## Photos
 
-Toutes les images proviennent du site actuel. `src/images.py` les recadre autour d'un point d'intérêt, redresse des vues
+Toutes les images proviennent du site actuel (27 photos sont utilisées par les trois styles). `src/images.py` les recadre autour d'un point d'intérêt, redresse des vues
 « à plat » à partir des quatre panoramas 360°, et exporte chaque déclinaison en plusieurs largeurs. Les panoramas publiés sur
-le site ne font que 1 920 px de large : ils ont été agrandis (Real-ESRGAN) avant redimensionnement. Avec les fichiers d'origine
+le site ne font que 1 920 px de large : ils ont été agrandis (Real-ESRGAN) avant redimensionnement, comme les quelques photos
+trop petites pour être montrées en grand (langoustes du vivier, macarons, magret, coucher de soleil…). Avec les fichiers d'origine
 du photographe, il suffit de relancer le script pour obtenir une visite plus fine.
 
 ## Limites d'une maquette

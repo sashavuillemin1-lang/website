@@ -1,0 +1,79 @@
+/* ---------- défilé « fondu » : de vraies photos plein écran qui se fondent l'une dans l'autre au défilement.
+   Sans script ou sans animation, les scènes se suivent simplement, une par écran. */
+:root {
+  /* voile sur les photos : léger là où se trouve le sujet, plus dense là où se trouve le texte */
+  --shade-bas: linear-gradient(to bottom, rgba(0, 0, 0, .42), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, .72));
+  --shade-fort: linear-gradient(to bottom, rgba(0, 0, 0, .5), rgba(0, 0, 0, .08) 26%, rgba(0, 0, 0, .12) 42%, rgba(0, 0, 0, .86));
+  --shade-haut: linear-gradient(to bottom, rgba(0, 0, 0, .62), rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .3));
+  --shade-milieu: linear-gradient(to left, rgba(0, 0, 0, .5), rgba(0, 0, 0, .18) 44%, rgba(0, 0, 0, 0) 66%), linear-gradient(to bottom, rgba(0, 0, 0, .42), rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, .3));
+}
+.defile { position: relative; background: #17110e; }
+.scene { position: relative; min-height: 100vh; min-height: 100svh; display: grid; color: #fff; isolation: isolate; overflow: hidden; }
+.scene picture, .scene picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene picture { z-index: -2; transform: scale(var(--z, 1)); will-change: transform, opacity; }
+.scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade-bas); }
+.scene[data-shade="fort"]::after { background: var(--shade-fort); }
+.scene[data-pos="haut"]::after { background: var(--shade-haut); }
+.scene[data-pos="milieu"]::after { background: var(--shade-milieu); }
+/* le texte se place là où la photo est calme (plage, ciel, mer), jamais sur le sujet */
+.cap { align-self: end; justify-self: var(--cap-x, center); text-align: var(--cap-t, center); width: min(100%, 68rem); padding: calc(var(--bar-h) + 1.5rem) var(--pad) clamp(5rem, 11vh, 7rem); }
+.scene[data-pos="haut"] .cap { align-self: start; padding-top: calc(var(--bar-h) + clamp(1.2rem, 4.2vh, 3rem)); }
+.scene[data-pos="milieu"] .cap { align-self: center; padding-block: calc(var(--bar-h) + 1rem) 4.5rem; }
+@media (min-width: 861px) and (min-aspect-ratio: 4/5) {
+  .scene[data-side="droite"] .cap { justify-self: end; width: min(54%, 46rem); padding-left: 0; }
+}
+/* écrans en hauteur (téléphones) : une scène peut placer son texte ailleurs que sur grand écran */
+@media (max-aspect-ratio: 4/5) {
+  .scene[data-pos-m="bas"]::after { background: var(--shade-fort); }
+  .scene[data-pos-m="bas"] .cap { align-self: end; padding-block: calc(var(--bar-h) + 1.5rem) 5.4rem; }
+  .scene[data-anchor-m="haut"] picture img { object-position: 50% 0; }
+}
+.kicker { margin-bottom: 1.1rem; }
+.scene h1, .scene h2 { font-family: var(--font-display); font-weight: var(--hero-w); font-size: clamp(2.1rem, 5vw, 4.2rem); line-height: 1.07; letter-spacing: var(--hero-track, 0); text-transform: var(--display-case); text-wrap: balance; text-shadow: 0 2px 34px rgba(0, 0, 0, .4); }
+.lead { margin-top: 1.1rem; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.55; text-shadow: 0 1px 16px rgba(0, 0, 0, .5); }
+.cap .lead { max-width: 38rem; margin-inline: var(--cap-m, auto); }
+.cap .cta { margin-top: 1.8rem; justify-content: var(--cap-j, center); }
+.scene .btn-solid { background: #fff; border-color: #fff; color: #2a1c16; }
+.scene .btn-solid:hover { background: var(--kicker-bg); border-color: var(--kicker-bg); color: var(--kicker-ink); }
+.scene .btn-line:hover { background: #fff; border-color: #fff; color: #2a1c16; }
+.steps, .cue { display: none; }
+
+/* mode « défilé » (script actif, animations autorisées) : la scène reste à l'écran et les photos se succèdent */
+.defile-on .defile { height: calc(100vh + var(--n, 3) * 88vh); }
+.defile-on .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.defile-on .scene { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
+.defile-on .scene picture, .defile-on .scene::after { opacity: var(--o, 0); }
+.defile-on .scene:first-child picture, .defile-on .scene:first-child::after { opacity: 1; }
+.defile-on .cap { opacity: 0; transform: translateY(20px); transition: opacity .22s ease, transform .22s ease; }      /* le texte sortant s'efface vite… */
+.defile-on .scene.is-on { pointer-events: auto; }
+.defile-on .scene.is-on .cap { opacity: 1; transform: none; transition: opacity .5s ease .24s, transform .7s var(--ease) .24s; }      /* … le suivant arrive ensuite */
+.defile-on .steps { position: absolute; z-index: 3; right: var(--pad); bottom: 2.05rem; display: flex; gap: 1.5rem; color: #fff; }
+.steps button { display: flex; align-items: center; gap: .65rem; font: 500 .7rem/1 var(--font-text); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); opacity: .75; transition: opacity .3s; }
+.steps i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .3s, transform .3s; }
+.steps button[aria-current="true"] { opacity: 1; }
+.steps button[aria-current="true"] i { background: currentColor; transform: scale(1.25); }
+.defile-on .cue { position: absolute; z-index: 3; left: 50%; bottom: 1.4rem; width: 2.8rem; height: 2.8rem; margin-left: -1.4rem; display: grid; place-items: center; color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 50%; animation: bob 2.2s var(--ease) infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+@media (max-width: 1180px) {      /* les libellés des repères ne tiennent plus : on garde les points */
+  .steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .defile-on .steps { gap: .2rem; }
+  .steps button { padding: .5rem .45rem; }
+}
+@media (max-width: 860px) {
+  .cap { padding-bottom: 5.4rem; }
+  .cap .cta .btn { flex: 1 1 100%; }
+  .defile-on .steps { bottom: 1.35rem; right: .7rem; }
+  .steps i { width: 8px; height: 8px; }
+  .cap .lead .sep { display: none; }
+  .cap .lead .tarif { display: block; }
+  .defile-on .cue { bottom: .9rem; width: 2.4rem; height: 2.4rem; margin-left: -1.2rem; }
+}
+/* écrans larges mais très bas (téléphone tenu à l'horizontale) : texte resserré */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .cap, .scene[data-pos="milieu"] .cap { padding-bottom: 3.6rem; }
+  .kicker { margin-bottom: .6rem; }
+  .scene h1, .scene h2 { font-size: clamp(1.3rem, 3.4vw, 2rem); }
+  .cap .lead { display: none; }
+  .cap .cta { margin-top: 1rem; }
+  .cap .cta .btn { flex: 0 1 auto; min-height: 2.6rem; }
+}

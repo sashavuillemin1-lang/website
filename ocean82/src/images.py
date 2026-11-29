@@ -31,26 +31,26 @@ PHOTOS = {
     # --- le lieu
     'coucher-soleil':   ('2020-01_Tastevin-8.jpg',  (0.37, 0.52), {'3x2': (3, 2), '16x9': (16, 9), '4x5': (4, 5), '1x1': (1, 1)}, 2400),
     'terrasse-nuit':    ('2020-01_Tastevin-25.jpg', (0.55, 0.58), {'3x2': (3, 2), '16x9': (16, 9), '4x5': (4, 5), '1x1': (1, 1)}, 2400),
-    'macarons':         ('2020-01_galerie4.png',    (0.44, 0.60), {'3x2': (3, 2), '4x5': (4, 5), '1x1': (1, 1)}, 1024),
-    'diner-sunset':     ('2020-01_Screenshot_1.jpg', (0.45, 0.50), {'4x3': (4, 3)}, 598),
+    'macarons':         ('2020-01_galerie4.png',    (0.44, 0.60), {'3x2': (3, 2), '4x5': (4, 5), '1x1': (1, 1)}, 1920),
+    'diner-sunset':     ('2020-01_Screenshot_1.jpg', (0.45, 0.50), {'4x3': (4, 3), '1x1': (1, 1)}, 1600),
     # --- la cuisine
-    'magret':           ('2020-01_o3.jpg',          (0.52, 0.48), {'2x1': (2, 1), '4x3': (4, 3), '1x1': (1, 1), '4x5': (4, 5)}, 1200),
+    'magret':           ('2020-01_o3.jpg',          (0.52, 0.48), {'2x1': (2, 1), '4x3': (4, 3), '1x1': (1, 1), '4x5': (4, 5), '3x2': (3, 2)}, 1920),
     'huitres':          ('2020-01_%s12.jpg' % O,    (0.46, 0.47), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
     'thon-sesame':      ('2020-01_%s24.jpg' % O,    (0.50, 0.58), {'4x5': (4, 5), '1x1': (1, 1)}, 1280),
     'risotto':          ('2020-01_%s18.jpg' % O,    (0.52, 0.64), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
     'plat-sauce':       ('2020-01_%s19.jpg' % O,    (0.48, 0.45), {'1x1': (1, 1)}, 1280),
-    'grenouilles':      ('2020-01_galerie2.png',    (0.60, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1024),
+    'grenouilles':      ('2020-01_galerie2.png',    (0.60, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1600),
     # --- les desserts
-    'sphere-chocolat':  ('2020-01_galerie1.png',    (0.55, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1024),
+    'sphere-chocolat':  ('2020-01_galerie1.png',    (0.55, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1600),
     'citron':           ('2020-01_%s21.jpg' % O,    (0.48, 0.58), {'4x5': (4, 5), '1x1': (1, 1), '3x4': (3, 4)}, 1280),
-    'trio-desserts':    ('2020-01_%s16.jpg' % O,    (0.52, 0.47), {'4x5': (4, 5), '3x4': (3, 4)}, 1280),
+    'trio-desserts':    ('2020-01_%s16.jpg' % O,    (0.52, 0.47), {'4x5': (4, 5), '3x4': (3, 4), '1x1': (1, 1)}, 1280),
     'entremets-rouge':  ('2020-01_79539131_1515673118581461_5720307993392709632_n.jpg', (0.48, 0.58), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     'entremets-exotique': ('2020-01_79681570_1515673055248134_6132528406023110656_n.jpg', (0.50, 0.58), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     'part-rouge':       ('2020-01_80060353_1515673178581455_6561330351648538624_n.jpg', (0.56, 0.60), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     # --- le vivier
     'langouste':        ('2020-01_%s15.jpg' % O,    (0.56, 0.52), {'4x3': (4, 3), '21x9': (21, 9), '16x9': (16, 9), '1x1': (1, 1), '4x5': (4, 5)}, 1920),
     'vivier-langouste': ('2020-01_%s15.jpg' % O,    (0.45, 0.30), {'16x9': (16, 9), '4x5': (4, 5)}, 1920),   # défilé : fond calme en haut pour le texte
-    'langoustes-vivier': ('2020-01_galerie3.png',   (0.50, 0.55), {'3x2': (3, 2), '16x9': (16, 9), '1x1': (1, 1)}, 1024),
+    'langoustes-vivier': ('2020-01_galerie3.png',   (0.50, 0.55), {'3x2': (3, 2), '16x9': (16, 9), '1x1': (1, 1), '4x5': (4, 5)}, 1920),
     # --- la cave & le bar
     'cave-mur':         ('2020-01_%s17.jpg' % O,    (0.50, 0.48), {'1x1': (1, 1), '16x9': (16, 9), '4x5': (4, 5)}, 1600),
     'cave-allee':       ('2020-01_%s5.jpg' % O,     (0.55, 0.50), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
@@ -58,8 +58,8 @@ PHOTOS = {
     'barmaid':          ('2020-01_%s14.jpg' % O,    (0.50, 0.40), {'4x5': (4, 5), '1x1': (1, 1), '3x4': (3, 4)}, 1280),
     'cocktail':         ('2020-01_80373057_1515673238581449_8791977631789613056_n.jpg', (0.50, 0.52), {'4x5': (4, 5), '1x1': (1, 1)}, 768),
     # --- l'équipe & les instants
-    'franck-romain':    ('2019-12_Screenshot_2.jpg', (0.36, 0.45), {'3x2': (3, 2), '4x3': (4, 3, 1.0)}, 595),
-    'table-amis':       ('2020-01_%s11.jpg' % O,    (0.46, 0.56), {'4x3': (4, 3), '16x9': (16, 9)}, 1600),
+    'franck-romain':    ('2019-12_Screenshot_2.jpg', (0.36, 0.45), {'3x2': (3, 2), '4x3': (4, 3, 1.0)}, 1600),
+    'table-amis':       ('2020-01_%s11.jpg' % O,    (0.46, 0.56), {'4x3': (4, 3), '16x9': (16, 9), '1x1': (1, 1)}, 1600),
     'plage':            ('2020-01_%s22.jpg' % O,    (0.55, 0.50), {'4x5': (4, 5), '3x4': (3, 4)}, 1280),
     'amis-mer':         ('2020-01_%s9.jpg' % O,     (0.50, 0.45), {'4x5': (4, 5)}, 768),
     'accueil':          ('2020-01_%s20.jpg' % O,    (0.50, 0.48), {'3x4': (3, 4), '4x5': (4, 5)}, 1280),
@@ -67,7 +67,10 @@ PHOTOS = {
     'amies-cave':       ('2020-01_%s8.jpg' % O,     (0.50, 0.45), {'4x3': (4, 3)}, 1024),
 }
 # photos for which an x4 upscaled source exists (name of the PNG in --sr): gives full-bleed heroes enough pixels
-UPSCALED = {'coucher-soleil': 'Tastevin-8.x4.png', 'terrasse-nuit': 'Tastevin-25.x4.png'}
+UPSCALED = {'coucher-soleil': 'Tastevin-8.x4.png', 'terrasse-nuit': 'Tastevin-25.x4.png',
+            'langoustes-vivier': 'galerie3.x4.png', 'macarons': 'galerie4.x4.png', 'franck-romain': 'Screenshot_2.x4.png',
+            'diner-sunset': 'Screenshot_1.x4.png', 'magret': 'o3.x4.png', 'sphere-chocolat': 'galerie1.x4.png',
+            'grenouilles': 'galerie2.x4.png'}
 
 # ---------------------------------------------------------------- 360° panoramas
 PANOS = {  # scene id: original file, upscaled file
@@ -103,6 +106,22 @@ STILLS = {
     'vue-terrasse-large': ('terrasse', -72, -6, 66, 1.1, 2400, 1030),
     'vue-enfilade':      ('terrasse', 5, -6, 78, 1.0, 1920, 1080),
     'vue-enfilade-tall': ('terrasse', 8, -8, 92, 1.2, 1200, 1500),
+    # --- cadrages de la version « trois styles distincts » : chaque style a ses propres vues
+    'terrasse-table':      ('terrasse', -95, -4, 70, 1.0, 1920, 1080),   # une table contre le garde-corps, la baie à l'heure bleue
+    'terrasse-table-tall': ('terrasse', -48, -8, 86, 1.1, 1200, 1500),
+    'terrasse-angle':      ('terrasse', -150, -5, 80, 1.1, 1200, 1500),  # l'angle de la terrasse, les îlets au loin
+    'salle-table':         ('salle', -30, -6, 70, 1.1, 2400, 1030),      # la grande table ronde, la terrasse au fond
+    'salle-ronde':         ('salle', -30, -6, 78, 1.0, 1600, 1200),
+    'salle-tableaux-tall': ('salle', -118, -2, 86, 1.1, 1200, 1500),
+    'cave-bar':            ('entree', -55, 3, 70, 1.0, 1800, 1200),      # le comptoir et la cave vitrée
+    'cave-bar-tall':       ('entree', -55, 2, 84, 1.1, 1200, 1500),
+    'vivier-face':         ('entree', 44, 0, 64, 1.1, 1200, 1500),       # le vivier de face, sous le mur d'ardoise
+    'ext-postale':         ('ciel', -42, -9, 86, 1.3, 1800, 1200),       # le pavillon, la plage et le village
+    'ext-baie':            ('ciel', -118, -6, 70, 1.0, 1200, 1500),      # la baie : eau turquoise, ponton, mornes
+    'ext-34':              ('ciel', -2, -12, 86, 1.2, 1200, 1500),       # le pavillon en hauteur : le morne derrière, la plage devant
+    'mer-soleil':          ('ciel', 100, -8, 66, 1.0, 1800, 1200),
+    'ext-face':            ('ciel', -15, -13, 88, 1.2, 1200, 1500),      # le pavillon de face, en hauteur (écran partagé)
+    'baie-large':          ('ciel', -108, -4, 60, 1.0, 2400, 1030),      # la baie en bandeau : ponton, mornes, eau turquoise
 }
 
 

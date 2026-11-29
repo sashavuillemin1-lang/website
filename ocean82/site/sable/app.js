@@ -1,5 +1,5 @@
-/* Ocean 82 — script commun aux trois styles : défilé des photos (extérieur → vue → vivier), barre du haut,
-   menu sur téléphone, rubriques de la carte. Sans script, la page reste complète : les trois photos se suivent simplement. */
+/* Ocean 82 — socle commun aux trois styles : langue, réservation, menu sur téléphone, barre du haut, rubriques de la
+   carte. Chaque style ajoute ensuite son propre défilé. Sans script, la page reste complète. */
 import { initLang, initReservation, reveal, getLang } from '../../assets/js/site.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,19 +20,84 @@ burger.addEventListener('click', () => burger.setAttribute('aria-expanded', Stri
 for (const a of $$('#nav a')) a.addEventListener('click', closeMenu);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-// ------------------------------------------------------------------ le défilé
+// ------------------------------------------------------------------ barre du haut
+// Sur une photo plein écran elle est transparente, puis devient pleine une fois le défilé passé ; ailleurs elle est pleine d'emblée.
+const barAlways = bar.classList.contains('is-solid');
+const barAfter = el => { if (!barAlways) bar.classList.toggle('is-solid', el.getBoundingClientRect().bottom <= bar.offsetHeight * 1.7); };
+
+// ------------------------------------------------------------------ défilement : une seule mise à jour par image affichée
+const frames = [];
+let ticking = false;
+const tick = () => { ticking = false; for (const f of frames) f(); };
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+const onFrame = f => { frames.push(f); f(); };
+// progression 0 → 1 d'une section « épinglée » : 0 quand son haut touche le haut de l'écran, 1 quand son bas touche le bas
+const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
+const scrollToProgress = (el, p) => scrollTo({ top: el.getBoundingClientRect().top + scrollY + p * (el.offsetHeight - innerHeight), behavior: 'smooth' });
+
+// ------------------------------------------------------------------ la carte : rubriques en ancres ou en onglets, photo associée
+function initCarte(mode = 'ancres') {
+  const chips = $('#chips'), secs = $$('.carte-sec'), photos = $$('[data-carte-photo]');
+  if (!chips || !secs.length) return;
+  const label = s => (getLang() === 'en' ? s.dataset.titleEn : s.dataset.title).replace(/^(Les |The )/, '');
+  let current = secs[0].id;
+  const show = id => {
+    current = id;
+    const key = id.replace('carte-', '');
+    for (const c of chips.children) {
+      const on = c.dataset.id === id; c.classList.toggle('is-on', on);
+      if (mode === 'onglets') { c.setAttribute('aria-selected', String(on)); c.tabIndex = on ? 0 : -1; }
+    }
+    for (const p of photos) p.classList.toggle('is-on', p.dataset.cartePhoto.split(' ').includes(key));
+    if (mode === 'onglets') for (const s of secs) s.classList.toggle('is-active', s.id === id);
+  };
+  const paint = () => {
+    chips.innerHTML = secs.map(s => mode === 'onglets'
+      ? `<button type="button" role="tab" data-id="${s.id}" aria-controls="${s.id}">${label(s)}</button>`
+      : `<a href="#${s.id}" data-id="${s.id}">${label(s)}</a>`).join('');
+    show(current);
+  };
+  if (mode === 'onglets') {
+    html.classList.add('carte-onglets');
+    chips.setAttribute('role', 'tablist');
+    chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.id); });
+    chips.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const list = [...chips.children], i = (list.findIndex(c => c.dataset.id === current) + d + list.length) % list.length;
+      show(list[i].dataset.id); chips.children[i].focus(); e.preventDefault();
+    });
+    // un lien vers une rubrique (ex. « Du vivier ») ouvre son onglet
+    for (const a of $$('a[href^="#carte-"]')) a.addEventListener('click', () => show(a.getAttribute('href').slice(1)));
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) show(e.target.id); }, { rootMargin: '-25% 0px -65% 0px' });
+    secs.forEach(s => io.observe(s));
+  }
+  paint();
+  document.addEventListener('langchange', paint);
+}
+
+// ------------------------------------------------------------------ section en cours, surlignée dans le menu
+if ('IntersectionObserver' in window) {
+  const navLinks = $$('#nav a[href^="#"]');
+  const ioNav = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) for (const a of navLinks) a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id);
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const id of ['restaurant', 'carte', 'vins', 'reserver', 'galerie', 'contact']) { const el = document.getElementById(id); if (el) ioNav.observe(el); }
+}
+
+
+// ------------------------------------------------------------------ le défilé « fondu » : photos plein écran, fondu et zoom lent
 const defile = $('.defile'), scenes = $$('.scene', defile), steps = $$('.steps button', defile), n = scenes.length;
-const pinned = !reduced;                       // animations réduites : les trois photos se suivent, sans épinglage
+const pinned = !reduced;                       // animations réduites : les photos se suivent, sans épinglage
 if (pinned) html.classList.add('defile-on');
 const FADE = 0.22;                             // demi-largeur du fondu autour de chaque passage, en fraction d'étape
-let active = -1, ticking = false;
-
-function frame() {
-  ticking = false;
-  const r = defile.getBoundingClientRect();
-  bar.classList.toggle('is-solid', r.bottom <= bar.offsetHeight * 1.7);
+let active = -1;
+onFrame(() => {
+  barAfter(defile);
   if (!pinned) return;
-  const x = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * n;            // 0 … n : position dans le défilé
+  const x = progress(defile) * n;              // 0 … n : position dans le défilé
   scenes.forEach((s, i) => {
     s.style.setProperty('--o', i ? smooth(clamp((x - (i - FADE)) / (2 * FADE), 0, 1)).toFixed(3) : '1');
     s.style.setProperty('--z', (1 + 0.06 * clamp((x - i + FADE) / (1 + FADE), 0, 1)).toFixed(4));      // zoom très lent
@@ -43,30 +108,7 @@ function frame() {
     scenes.forEach((s, i) => s.classList.toggle('is-on', i === idx));
     steps.forEach((b, i) => b.setAttribute('aria-current', String(i === idx)));
   }
-}
-const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
-frame();
-steps.forEach((b, i) => b.addEventListener('click', () => {
-  const top = defile.getBoundingClientRect().top + scrollY, total = defile.offsetHeight - innerHeight;
-  scrollTo({ top: top + (i + 0.45) / n * total, behavior: 'smooth' });
-}));
+});
+steps.forEach((b, i) => b.addEventListener('click', () => scrollToProgress(defile, (i + 0.45) / n)));
 
-// ------------------------------------------------------------------ la carte : rubriques
-const chips = $('#chips'), secs = $$('.carte-sec');
-const label = s => (getLang() === 'en' ? s.dataset.titleEn : s.dataset.title).replace(/^(Les |The )/, '');
-const paint = () => { chips.innerHTML = secs.map(s => `<a href="#${s.id}">${label(s)}</a>`).join(''); };
-paint();
-document.addEventListener('langchange', paint);
-
-// rubrique et section en cours : surlignées dans les pastilles et dans le menu
-if ('IntersectionObserver' in window) {
-  const mark = (links, id) => { for (const a of links) a.classList.toggle('is-on', a.getAttribute('href') === '#' + id); };
-  const ioCarte = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) mark(chips.children, e.target.id); }, { rootMargin: '-25% 0px -65% 0px' });
-  secs.forEach(s => ioCarte.observe(s));
-  const navLinks = $$('#nav a[href^="#"]');
-  const ioNav = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) mark(navLinks, e.target.id); }, { rootMargin: '-45% 0px -50% 0px' });
-  for (const id of ['restaurant', 'carte', 'vins', 'reserver', 'galerie', 'contact']) { const el = document.getElementById(id); if (el) ioNav.observe(el); }
-}
-
+initCarte('ancres');

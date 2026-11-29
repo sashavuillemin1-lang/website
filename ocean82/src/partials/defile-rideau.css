@@ -1,0 +1,70 @@
+/* ---------- défilé « rideau » : écran partagé. Le texte tient la moitié gauche ; à droite, chaque photo se lève
+   sur la précédente comme un rideau. Sans script ou sans animation, les scènes se suivent, texte et photo côte à côte. */
+.rideau { position: relative; background: var(--bg); }
+.rideau .stage { position: relative; padding-top: var(--bar-h); }
+.rd-scene { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); min-height: calc(100vh - var(--bar-h)); min-height: calc(100svh - var(--bar-h)); }
+.rd-txt { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.6rem, 3vw, 3rem) clamp(1.2rem, 2.6vw, 3rem) clamp(4.2rem, 9vh, 6rem) var(--pad); }
+.rd-num { position: absolute; right: clamp(1rem, 3vw, 2.6rem); top: clamp(.6rem, 4vh, 2.6rem); font: italic 400 clamp(4.5rem, 10vw, 9.5rem)/1 var(--font-display); color: var(--gold); opacity: .2; }
+.rd-txt .kicker { margin-bottom: 1.3rem; }
+.rd-txt h1, .rd-txt h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3.45vw, 3.5rem); line-height: 1.1; letter-spacing: -.012em; }
+.rd-txt :is(h1, h2) em { font-style: italic; color: var(--gold); }
+.rd-txt .lead { margin-top: 1.3rem; max-width: 28rem; font-size: clamp(1.04rem, 1.35vw, 1.2rem); line-height: 1.6; color: var(--mute); }
+.rd-txt .cta { margin-top: 1.9rem; }
+.rd-prix { margin-top: 1.1rem; color: var(--mute); }
+.rd-prix b { font: 400 1.9rem/1 var(--font-display); color: var(--ink); }
+.rd-prix i { margin-inline: .5rem; font-style: normal; color: var(--gold); }
+.rd-photo { position: relative; overflow: hidden; }
+.rd-photo picture, .rd-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rd-photo img { object-fit: cover; }
+.rd-steps, .rd-jauge { display: none; }
+
+/* mode « défilé » : la scène reste à l'écran ; les textes se relaient, les photos se lèvent l'une sur l'autre */
+.defile-on .rideau { height: calc(100vh + var(--n, 4) * 82vh); }
+.defile-on .rideau .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.defile-on .rd-scene { position: absolute; inset: var(--bar-h) 0 0 0; min-height: 0; pointer-events: none; }
+.defile-on .rd-scene.is-on { pointer-events: auto; }
+.defile-on .rd-txt > * { opacity: 0; transform: translateY(18px); transition: opacity .2s ease, transform .2s ease; }      /* le texte sortant s'efface vite… */
+.defile-on .rd-scene.is-on .rd-txt > * { opacity: 1; transform: none; transition: opacity .5s ease .24s, transform .7s var(--ease) .24s; }      /* … le suivant arrive ensuite */
+.defile-on .rd-scene.is-on .rd-txt > .rd-num { opacity: .2; }
+.defile-on .rd-scene.is-on .rd-txt > :nth-child(3) { transition-delay: .3s; }
+.defile-on .rd-scene.is-on .rd-txt > :nth-child(4) { transition-delay: .36s; }
+.defile-on .rd-scene.is-on .rd-txt > :nth-child(n + 5) { transition-delay: .42s; }
+.defile-on .rd-photo { clip-path: inset(var(--clip, 100%) 0 0 0); will-change: clip-path; }
+.defile-on .rd-scene:first-child .rd-photo { clip-path: none; }
+.defile-on .rd-photo img { transform: translate3d(0, var(--ty, 0%), 0) scale(1.1); will-change: transform; }
+.defile-on .rd-steps { position: absolute; z-index: 3; left: var(--pad); bottom: clamp(1.2rem, 3.4vh, 2.2rem); display: flex; gap: clamp(.9rem, 2vw, 1.8rem); }
+.rd-steps button { display: flex; align-items: baseline; gap: .55rem; padding: .35rem 0; font: 500 .7rem/1 var(--font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
+.rd-steps b { font: italic 400 1.05rem/1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--gold); }
+.rd-steps button[aria-current="true"] { color: var(--ink); border-color: var(--gold); }
+/* filet doré le long de la séparation : il se remplit au fil du défilé */
+.defile-on .rd-jauge { display: block; position: absolute; z-index: 3; left: 44%; top: var(--bar-h); bottom: 0; width: 3px; margin-left: -1.5px; background: var(--gold); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+
+@media (max-width: 1180px) {
+  .rd-steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* écrans en hauteur : la photo en haut, le texte dessous */
+@media (max-width: 620px), (max-aspect-ratio: 1/1) {
+  .rd-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52vh auto; grid-template-rows: 52svh auto; min-height: 0; }
+  .rd-photo { order: -1; }
+  .rd-txt { justify-content: flex-start; padding: 1.5rem var(--pad) 4rem; }
+  .rd-num { top: .7rem; font-size: 4.2rem; }
+  .rd-txt .kicker { margin-bottom: .9rem; }
+  .rd-txt h1, .rd-txt h2 { font-size: clamp(1.75rem, 7vw, 2.6rem); }
+  .rd-txt .lead { margin-top: .8rem; font-size: 1rem; line-height: 1.5; }
+  .rd-txt .cta { margin-top: 1.1rem; }
+  .rd-txt .cta { gap: .6rem; }
+  .rd-txt .cta .btn { flex: 1 1 auto; min-height: 2.8rem; padding: 0 .8rem; font-size: .7rem; letter-spacing: .1em; white-space: nowrap; }
+  .defile-on .rd-scene { grid-template-rows: 50% minmax(0, 1fr); }
+  .defile-on .rd-steps { left: auto; right: var(--pad); bottom: .9rem; gap: 1rem; }
+  .defile-on .rd-jauge { left: 0; top: calc(var(--bar-h) + (100% - var(--bar-h)) * .5); bottom: auto; width: 100%; height: 3px; margin: -1.5px 0 0; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+}
+/* écrans larges mais très bas (téléphone tenu à l'horizontale) : on garde l'écran partagé, en plus compact */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .rd-txt { padding-bottom: 3.2rem; }
+  .rd-txt .kicker { margin-bottom: .6rem; }
+  .rd-txt h1, .rd-txt h2 { font-size: clamp(1.3rem, 3.2vw, 2rem); }
+  .rd-txt .lead { margin-top: .6rem; font-size: .92rem; line-height: 1.45; }
+  .rd-txt .cta { margin-top: .9rem; }
+  .rd-txt .cta .btn { min-height: 2.5rem; padding: 0 .9rem; font-size: .68rem; }
+  .rd-num { display: none; }
+}
