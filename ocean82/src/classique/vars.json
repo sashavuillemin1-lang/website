@@ -4,5 +4,6 @@
  "theme-n": "3",
  "theme-color": "#f8f3ea",
  "bar-class": " is-solid",
- "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/bodoni.woff2\" crossorigin>\n<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>"
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/bodoni.woff2\" crossorigin>\n<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — style 3 “Classique”\">Maquette — style 3 « Classique »</span> · <a href=\"../index.html\" data-en=\"Back to the overview\">Retour à la présentation</a>"
 }

@@ -1,10 +1,10 @@
-/* Page de présentation : les trois styles côte à côte. Volontairement neutre, pour laisser parler les captures. */
+/* Page de présentation : les trois essais du style retenu, côte à côte. Volontairement neutre, pour laisser parler les vidéos. */
 @font-face { font-family: "Jost"; src: url([[root]]assets/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root { --bg: #faf6ef; --card: #fff; --ink: #33211b; --mute: #6f584d; --line: rgba(72, 48, 38, .16); --gold: #a9773a; --accent: #483026; --pad: clamp(1.1rem, 4vw, 3rem); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.02rem/1.6 "Jost", Futura, "Century Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -16,8 +16,8 @@ a { color: inherit; }
 
 .intro { max-width: 58rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) var(--pad) clamp(1.5rem, 4vw, 3rem); text-align: center; }
 .eyebrow { font-weight: 600; font-size: .78rem; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-h1 { margin-top: .9rem; font-weight: 300; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.12; letter-spacing: .06em; text-transform: uppercase; text-wrap: balance; }
-h1 b { font-weight: 700; color: var(--gold); }
+h1 { margin-top: .9rem; font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.12; letter-spacing: .06em; text-transform: uppercase; text-wrap: balance; }
+h1 b { display: block; font-weight: 700; color: var(--gold); }
 .lead { margin-top: 1.4rem; color: var(--mute); font-size: 1.08rem; text-wrap: pretty; }
 .lead strong { color: var(--ink); font-weight: 600; }
 
@@ -27,31 +27,33 @@ h1 b { font-weight: 700; color: var(--gold); }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .st-txt { padding: clamp(1.2rem, 2vw, 1.8rem); display: grid; gap: .9rem; }
 .num { font-weight: 600; font-size: .74rem; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-.choix { margin-left: .5rem; padding: .2rem .6rem; background: var(--accent); color: #f5dfb9; letter-spacing: .14em; }
-.st h2 { margin-top: -.5rem; font-weight: 600; font-size: 1.9rem; line-height: 1.15; letter-spacing: .02em; }
+.st h2 { margin-top: -.5rem; font-weight: 600; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; letter-spacing: .01em; text-wrap: balance; }
 .tag { font-size: 1.04rem; line-height: 1.5; }
-.st dl { display: grid; gap: .7rem; margin: 0; }
-.st dt { font-weight: 600; font-size: .7rem; line-height: 1.3; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.st dd { margin: .15rem 0 0; color: var(--mute); font-size: .95rem; line-height: 1.5; }
-.sw { display: flex; align-items: center; gap: .35rem; font-size: .84rem; color: var(--mute); }
-.sw i { width: 1.5rem; height: 1.5rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
-.sw span { margin-left: .5rem; letter-spacing: .04em; }
-.vues { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); gap: .7rem; align-items: stretch; }
-.vues img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border: 1px solid var(--line); }
-.vues .tel { border-radius: 8px; }
-.btn { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 1.5rem; background: var(--accent); color: #f5dfb9; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
+/* la suite des photos du défilé, numérotée */
+.suite { display: grid; gap: .1rem; counter-reset: n; padding-top: .7rem; border-top: 1px solid var(--line); }
+.suite li { counter-increment: n; display: flex; align-items: baseline; gap: .8rem; padding: .32rem 0; color: var(--mute); }
+.suite li::before { content: counter(n); flex: none; width: 1.5rem; font-weight: 600; font-size: .86rem; color: var(--gold); }
+.suite li:first-child { color: var(--ink); font-weight: 500; }
+.btn { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .3rem; padding: 0 1.5rem; background: var(--accent); color: #f5dfb9; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
 .btn:hover { background: #2b1b15; transform: translateY(-2px); }
 
-.commun, .manque { max-width: 84rem; margin: 0 auto; padding: clamp(2.6rem, 6vw, 5rem) var(--pad) 0; }
-.commun h2, .manque h2 { font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: .1em; text-transform: uppercase; }
+.commun, .manque, .autres { max-width: 84rem; margin: 0 auto; padding: clamp(2.6rem, 6vw, 5rem) var(--pad) 0; }
+.commun h2, .manque h2, .autres h2 { font-weight: 300; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: .1em; text-transform: uppercase; }
 .commun ul { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .commun li { background: var(--bg); padding: 1.4rem 1.5rem 1.6rem; }
 .commun h3 { font-weight: 600; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .commun p { margin-top: .5rem; color: var(--mute); font-size: .98rem; }
-.manque ol { margin-top: 1.4rem; display: grid; gap: .8rem; max-width: 56rem; counter-reset: n; }
+.manque ol { margin-top: 1.4rem; display: grid; gap: .8rem; max-width: 60rem; counter-reset: n; }
 .manque li { counter-increment: n; position: relative; padding-left: 2.6rem; color: var(--mute); }
 .manque li::before { content: counter(n); position: absolute; left: 0; top: .05rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-weight: 600; font-size: .85rem; }
 .manque strong { color: var(--ink); font-weight: 600; }
+.autres > p { margin-top: .5rem; color: var(--mute); }
+.autres ul { margin-top: 1.3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); gap: 1.2rem; }
+.autres a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .6rem; background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .25s; }
+.autres a:hover { border-color: var(--gold); }
+.autres img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.autres span { color: var(--mute); font-size: .95rem; line-height: 1.4; }
+.autres b { display: block; color: var(--ink); font-weight: 600; }
 .ft { max-width: 84rem; margin: clamp(2.6rem, 6vw, 5rem) auto 0; padding: 1.4rem var(--pad) 2.4rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--mute); }
 
 @media (max-width: 1000px) {
@@ -59,7 +61,7 @@ h1 b { font-weight: 700; color: var(--gold); }
   .commun ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .commun ul { grid-template-columns: minmax(0, 1fr); }
+  .commun ul, .autres ul { grid-template-columns: minmax(0, 1fr); }
   .hd p { font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

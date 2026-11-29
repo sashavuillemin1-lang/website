@@ -31,17 +31,17 @@ PHOTOS = {
     # --- le lieu
     'coucher-soleil':   ('2020-01_Tastevin-8.jpg',  (0.37, 0.52), {'3x2': (3, 2), '16x9': (16, 9), '4x5': (4, 5), '1x1': (1, 1)}, 2400),
     'terrasse-nuit':    ('2020-01_Tastevin-25.jpg', (0.55, 0.58), {'3x2': (3, 2), '16x9': (16, 9), '4x5': (4, 5), '1x1': (1, 1)}, 2400),
-    'macarons':         ('2020-01_galerie4.png',    (0.44, 0.60), {'3x2': (3, 2), '4x5': (4, 5), '1x1': (1, 1)}, 1920),
+    'macarons':         ('2020-01_galerie4.png',    (0.44, 0.60), {'3x2': (3, 2), '4x5': (4, 5), '1x1': (1, 1), '16x9': (16, 9)}, 1920),
     'diner-sunset':     ('2020-01_Screenshot_1.jpg', (0.45, 0.50), {'4x3': (4, 3), '1x1': (1, 1)}, 1600),
     # --- la cuisine
     'magret':           ('2020-01_o3.jpg',          (0.52, 0.48), {'2x1': (2, 1), '4x3': (4, 3), '1x1': (1, 1), '4x5': (4, 5), '3x2': (3, 2), '16x9': (16, 9)}, 1920),
-    'huitres':          ('2020-01_%s12.jpg' % O,    (0.46, 0.47), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
+    'huitres':          ('2020-01_%s12.jpg' % O,    (0.46, 0.47), {'1x1': (1, 1), '4x5': (4, 5), '16x9': (16, 9)}, 1280),
     'thon-sesame':      ('2020-01_%s24.jpg' % O,    (0.50, 0.58), {'4x5': (4, 5), '1x1': (1, 1)}, 1280),
     'risotto':          ('2020-01_%s18.jpg' % O,    (0.52, 0.64), {'1x1': (1, 1), '4x5': (4, 5)}, 1280),
     'plat-sauce':       ('2020-01_%s19.jpg' % O,    (0.48, 0.45), {'1x1': (1, 1)}, 1280),
-    'grenouilles':      ('2020-01_galerie2.png',    (0.60, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1600),
+    'grenouilles':      ('2020-01_galerie2.png',    (0.60, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5), '16x9': (16, 9)}, 1600),
     # --- les desserts
-    'sphere-chocolat':  ('2020-01_galerie1.png',    (0.55, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5)}, 1600),
+    'sphere-chocolat':  ('2020-01_galerie1.png',    (0.55, 0.55), {'3x2': (3, 2), '1x1': (1, 1), '4x5': (4, 5), '16x9': (16, 9)}, 1600),
     'citron':           ('2020-01_%s21.jpg' % O,    (0.48, 0.58), {'4x5': (4, 5), '1x1': (1, 1), '3x4': (3, 4)}, 1280),
     'trio-desserts':    ('2020-01_%s16.jpg' % O,    (0.52, 0.47), {'4x5': (4, 5), '3x4': (3, 4), '1x1': (1, 1)}, 1280),
     'entremets-rouge':  ('2020-01_79539131_1515673118581461_5720307993392709632_n.jpg', (0.48, 0.58), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
@@ -54,6 +54,8 @@ PHOTOS = {
     # --- la cave & le bar
     'cave-mur':         ('2020-01_%s17.jpg' % O,    (0.50, 0.48), {'1x1': (1, 1), '16x9': (16, 9), '4x5': (4, 5)}, 1600),
     'cave-bouteilles':  ('2020-01_%s17.jpg' % O,    (0.50, 0.57), {'16x9': (16, 9), '9x16': (9, 16)}, 2048),   # ouverture du défilé : les casiers, sans les étiquettes du haut
+    'cave-allee-plein': ('2020-01_%s5.jpg' % O,     (0.55, 0.50), {'16x9': (16, 9), '9x16': (9, 16)}, 1920),   # essai 2 : l'allée de la cave en plein écran (photo agrandie)
+    'cave-vitrine-plein': ('2020-01_80247262_1515673431914763_778308246527016960_n.jpg', (0.58, 0.44), {'16x9': (16, 9), '9x16': (9, 16)}, 1920),   # essai 3
     'cave-allee':       ('2020-01_%s5.jpg' % O,     (0.55, 0.50), {'1x1': (1, 1), '4x5': (4, 5)}, 960),
     'cave-vitrine':     ('2020-01_80247262_1515673431914763_778308246527016960_n.jpg', (0.58, 0.44), {'1x1': (1, 1), '16x9': (16, 9), '3x2': (3, 2)}, 960),
     'barmaid':          ('2020-01_%s14.jpg' % O,    (0.50, 0.40), {'4x5': (4, 5), '1x1': (1, 1), '3x4': (3, 4)}, 1280),
@@ -71,7 +73,7 @@ PHOTOS = {
 UPSCALED = {'coucher-soleil': 'Tastevin-8.x4.png', 'terrasse-nuit': 'Tastevin-25.x4.png',
             'langoustes-vivier': 'galerie3.x4.png', 'macarons': 'galerie4.x4.png', 'franck-romain': 'Screenshot_2.x4.png',
             'diner-sunset': 'Screenshot_1.x4.png', 'magret': 'o3.x4.png', 'sphere-chocolat': 'galerie1.x4.png',
-            'grenouilles': 'galerie2.x4.png'}
+            'grenouilles': 'galerie2.x4.png', 'cave-allee-plein': 'cave-allee.x4.png', 'cave-vitrine-plein': 'cave-vitrine.x4.png'}
 
 # ---------------------------------------------------------------- 360° panoramas
 PANOS = {  # scene id: original file, upscaled file
@@ -121,6 +123,7 @@ STILLS = {
     'ext-baie':            ('ciel', -118, -6, 70, 1.0, 1200, 1500),      # la baie : eau turquoise, ponton, mornes
     'ext-34':              ('ciel', -2, -12, 86, 1.2, 1200, 1500),       # le pavillon en hauteur : le morne derrière, la plage devant
     'mer-soleil':          ('ciel', 100, -8, 66, 1.0, 1800, 1200),
+    'ext-morne':           ('ciel', -2, -12, 78, 1.2, 1920, 1080),       # le pavillon et le grand morne derrière lui (essai 3)
     'ext-village':         ('ciel', -26, -13, 88, 1.3, 1920, 1080),      # le pavillon, le village et les mornes : fin du défilé
     'ext-face':            ('ciel', -15, -8, 74, 1.15, 1200, 1500),      # le pavillon de face, en hauteur (écran partagé)
     'baie-large':          ('ciel', -108, -4, 60, 1.0, 2400, 1030),      # la baie en bandeau : ponton, mornes, eau turquoise

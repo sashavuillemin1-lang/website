@@ -92,6 +92,7 @@ if ('IntersectionObserver' in window) {
 const defile = $('.defile'), scenes = $$('.scene', defile), steps = $$('.steps button', defile), n = scenes.length;
 const pinned = !reduced;                       // animations réduites : les photos se suivent, sans épinglage
 if (pinned) html.classList.add('defile-on');
+else scenes.forEach(s => s.classList.add('is-near'));      // scènes empilées : le chargement différé du navigateur suffit
 const FADE = 0.22;                             // demi-largeur du fondu autour de chaque passage, en fraction d'étape
 let active = -1;
 onFrame(() => {
@@ -106,9 +107,11 @@ onFrame(() => {
   if (idx !== active) {
     active = idx;
     scenes.forEach((s, i) => s.classList.toggle('is-on', i === idx));
+    scenes.forEach((s, i) => { if (i <= idx + 1) s.classList.add('is-near'); });      // la photo suivante se charge une scène à l'avance
     steps.forEach((b, i) => b.setAttribute('aria-current', String(i === idx)));
   }
 });
-steps.forEach((b, i) => b.addEventListener('click', () => scrollToProgress(defile, (i + 0.45) / n)));
+steps.forEach((b, i) => b.addEventListener('click', () => { scenes[i].classList.add('is-near'); scrollToProgress(defile, (i + 0.45) / n); }));
 
 initCarte('ancres');
+

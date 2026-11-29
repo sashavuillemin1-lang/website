@@ -2,7 +2,9 @@
  "theme": "sable",
  "theme-name": "Sable",
  "theme-n": "1",
+ "essai": "1",
  "theme-color": "#ffffff",
  "bar-class": "",
- "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>"
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — style 1, trial 1: “The cellar first”\">Maquette — style 1, essai 1 « La cave d’abord »</span>[[#web]] · <span data-en=\"Other trials:\">Les autres essais :</span> <a href=\"../sable/\">1</a> · <a href=\"../sable-2/\">2</a> · <a href=\"../sable-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]"
 }

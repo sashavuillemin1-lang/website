@@ -12,10 +12,28 @@ mise en page et sa sélection de photos :
 
 | Dossier | Style | Le défilé | La carte |
 | --- | --- | --- | --- |
-| `site/index.html` | Présentation des trois styles, avec une courte vidéo de chaque défilé | | |
-| `site/sable/` | 1 · **Sable** (style retenu) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq photos plein écran qui se fondent l'une dans l'autre — les bouteilles de la cave d'abord, puis la cuisine, le vivier, la vue, le restaurant vu du ciel | quatre assiettes en photos, puis une feuille à deux colonnes |
+| `site/index.html` | Présentation : les trois essais du style retenu, et un lien vers les deux autres styles | | |
+| `site/sable/`, `sable-2/`, `sable-3/` | 1 · **Sable** (style retenu, trois essais de photos) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq ou six photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
 | `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
 | `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
+
+### Style 1 retenu : trois essais de photos
+
+Le style 1 est retenu. Il est décliné en trois essais qui ne diffèrent que par le choix et l'ordre des photos (même
+gabarit, mêmes textes). Aucun ne commence par le restaurant vu du ciel : il vient en dernier.
+
+| Dossier | Essai | Le défilé, dans l'ordre |
+| --- | --- | --- |
+| `site/sable/` | 1 · **La cave d'abord** | les bouteilles de la cave, le magret, les langoustes, la terrasse à l'heure bleue, le restaurant et le village |
+| `site/sable-2/` | 2 · **Le coucher du soleil d'abord** | les verres au coucher du soleil, les huîtres, l'allée de la cave, les langoustes, le restaurant de face |
+| `site/sable-3/` | 3 · **Le lagon d'abord** | les macarons face au lagon, les cuisses de grenouille, les langoustes, la cave vitrée, la sphère au chocolat, le restaurant et le morne |
+
+`site/index.html` présente les trois essais côte à côte, avec une courte vidéo de chaque défilé. Le gabarit commun est
+`src/partials/sable-page.html` ; chaque essai ne fournit que son défilé et ses photos dans `src/<essai>/slots.html`
+(blocs `<!--slot: nom-->`, repris dans le gabarit par la macro `[[slot: nom]]`). Pour changer une photo ou l'ordre des
+scènes, c'est le seul fichier à modifier.
+
+Les photos du défilé ne sont demandées au réseau qu'une scène à l'avance : le premier écran pèse 0,3 à 0,5 Mo.
 
 Ce qui est commun vit dans `src/partials/` : `site-head.html` et `site-foot.html` (en-tête, pied de page), `site-core.css`
 et `site-core.js` (barre du haut, boutons, lignes de la carte, réservation, langues), et les blocs de texte partagés
@@ -78,8 +96,8 @@ visite 360° demandent un serveur web.)
 python3 src/build.py --solo sortie/
 ```
 
-écrit `ocean82-style-1-sable.html`, `ocean82-style-2-ecume.html` et `ocean82-style-3-classique.html` : images, polices et
-scripts sont intégrés dans chaque fichier (moins de 2 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
+écrit `ocean82-essai-1-la-cave.html`, `ocean82-essai-2-le-coucher-de-soleil.html`, `ocean82-essai-3-le-lagon.html` et les
+deux autres styles : images, polices et scripts sont intégrés dans chaque fichier (2 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
 Pour les premières propositions : `python3 src/build.py --solo sortie/ immersion maison lagon`.
 
 ## Modifier
@@ -97,7 +115,7 @@ python3 src/build.py sable      # … ou une seule
 - `assets/js/pano.js` — la visionneuse 360° (WebGL, aucune bibliothèque) ; `assets/js/site.js` — bascule FR/EN, réservation.
 - `assets/img/`, `assets/pano/` — photos déclinées en AVIF/WebP ; `assets/img/manifest.json` indique pour chaque image
   la photo d'origine sur ocean82.fr et le cadrage appliqué.
-- `assets/video/` — courtes vidéos des trois défilés, montrées sur la page de présentation `site/index.html`.
+- `assets/video/` — courtes vidéos des défilés des trois essais, montrées sur la page de présentation `site/index.html`.
 
 ## Photos
 

@@ -5,7 +5,7 @@
     python3 build.py sable      # … ou une seule page
     python3 build.py --prune    # … et supprime de assets/img les déclinaisons qu'aucune page n'utilise
     python3 build.py --solo DIR [pages…]   # version « un seul fichier » (images, polices, scripts intégrés) : s'ouvre
-                                           #   d'un double-clic, sans serveur. Par défaut : les trois styles actuels.
+                                           #   d'un double-clic, sans serveur. Par défaut : les essais et styles actuels.
 
 Macros disponibles dans page.html, style.css et app.js :
     [[pic: clé | sizes | alt fr | alt en | options]]   <picture> AVIF + WebP, dimensions et chargement différé
@@ -13,6 +13,7 @@ Macros disponibles dans page.html, style.css et app.js :
     [[url: clé | largeur | ext]]                        URL d'une déclinaison (webp par défaut, la plus grande si largeur omise)
     [[hero: clé large | clé haute | alt fr | alt en | eager]]   image plein écran : cadrage large, ou haut sur écran vertical
     [[inc: fichier]]                                    inclusion depuis src/partials/
+    [[slot: nom]]                                       emplacement propre à la page (src/<page>/slots.html)
     [[css]]  [[menu]]  [[digestifs]]  [[info.xxx]]      styles en ligne, carte, digestifs, coordonnées
     [[clé]]                                             valeur lue dans src/<page>/vars.json (chiffres mesurés, textes)
     [[#web]]…[[/web]]  [[#solo]]…[[/solo]]              bloc réservé à la version en ligne / à la version « un seul fichier »
@@ -28,8 +29,11 @@ PAGES = {'hub': ('index.html', ''), 'immersion': ('immersion/index.html', '../')
          'maison': ('maison/index.html', '../'), 'lagon': ('lagon/index.html', '../'),
          # version actuelle : vraies photos, défilé extérieur → vue → vivier, carte, vins, réservation
          'styles': ('site/index.html', '../'), 'sable': ('site/sable/index.html', '../../'),
+         # style 1 retenu : trois essais, chacun avec sa sélection de photos (même gabarit, emplacements dans slots.html)
+         'sable2': ('site/sable-2/index.html', '../../'), 'sable3': ('site/sable-3/index.html', '../../'),
          'ecume': ('site/ecume/index.html', '../../'), 'classique': ('site/classique/index.html', '../../')}
-SOLO_NAMES = {'sable': 'ocean82-style-1-sable', 'ecume': 'ocean82-style-2-ecume', 'classique': 'ocean82-style-3-classique'}
+SOLO_NAMES = {'sable': 'ocean82-essai-1-la-cave', 'sable2': 'ocean82-essai-2-le-coucher-de-soleil', 'sable3': 'ocean82-essai-3-le-lagon',
+              'ecume': 'ocean82-style-2-ecume', 'classique': 'ocean82-style-3-classique'}
 used = set()
 SOLO = False          # version « un seul fichier » : les images deviennent des data: URI
 MIME = {'webp': 'image/webp', 'avif': 'image/avif', 'png': 'image/png', 'woff2': 'font/woff2'}
@@ -88,6 +92,7 @@ def pic(prefix, key, sizes='100vw', alt_fr='', alt_en='', options=''):
 def hero(prefix, wide, tall, alt_fr='', alt_en='', options=''):
     """Image plein écran : un cadrage large pour les écrans horizontaux, un cadrage haut pour les téléphones."""
     ws, ts = sizes_of(wide), sizes_of(tall)
+    ts = [x for x in ts if x[0] <= 1280] or ts[:1]         # écrans en hauteur (téléphones) : 1 280 px de large suffisent
     W, H = ws[-1]
     en = ' data-en-alt="%s"' % esc(alt_en) if alt_en else ''
     if SOLO:
@@ -152,6 +157,15 @@ def minify_css(s):
     return s.replace(';}', '}').strip()
 
 
+_slots = {}
+def page_slots(page):
+    """Les emplacements d'une page : src/<page>/slots.html, découpé sur les lignes « <!--slot: nom--> »."""
+    if page not in _slots:
+        parts = re.split(r'^<!--slot: ([\w-]+)-->[ \t]*\n', open(os.path.join(HERE, page, 'slots.html'), encoding='utf-8').read(), flags=re.M)
+        _slots[page] = {parts[i]: parts[i + 1].rstrip('\n') for i in range(1, len(parts), 2)}
+    return _slots[page]
+
+
 def expand(text, page, prefix):
     src = os.path.join(HERE, page)
     vpath = os.path.join(src, 'vars.json')        # textes et chiffres propres à une page : [[clé]]
@@ -189,8 +203,10 @@ def expand(text, page, prefix):
             return '%s <span lang="en">%s</span>' % (esc(TAX[0]), esc(TAX[1]))
         if name == 'root':
             return prefix
-        if name in page_vars:
-            return page_vars[name]
+        if name == 'slot':         # emplacement propre à la page : bloc « <!--slot: nom--> » de src/<page>/slots.html
+            return expand(page_slots(page)[args[0]], page, prefix)
+        if name in page_vars:      # la valeur peut elle-même contenir des macros et des blocs [[#web]] / [[#solo]]
+            return expand(page_vars[name], page, prefix)
         raise SystemExit('macro inconnue dans %s : [[%s]]' % (page, body))
 
     return re.sub(r'\[\[(.+?)\]\]', macro, text, flags=re.S)
