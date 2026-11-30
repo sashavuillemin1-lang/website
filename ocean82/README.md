@@ -12,14 +12,42 @@ mise en page et sa sélection de photos :
 
 | Dossier | Style | Le défilé | La carte |
 | --- | --- | --- | --- |
-| `site/index.html` | Présentation : les trois agencements en cours, et un lien vers les étapes précédentes | | |
+| `site/index.html` | Présentation : les trois versions en cours, et un lien vers les étapes précédentes | | |
 | `site/sable/`, `sable-2/`, `sable-3/` | 1 · **Sable** (style retenu, trois essais de photos) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq ou six photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
 | `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
 | `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
 
-### En cours : des menus, plus de longue page
+### En cours : les volets, trois manières de faire défiler le menu
 
-Dernier retour : le style de la proposition 3 plaît et son ouverture est gardée (la table et les verres au coucher du
+Dernier retour : l'agencement 2 (les volets) plaît, mais la photo d'ouverture sans aucun texte ne plaît pas non plus, et
+le restaurant demande plusieurs versions avec d'autres manières de faire défiler le menu. Trois versions partent donc
+des volets. La carte y tient en une seule ligne, « Les plats », **ouverte dès l'arrivée** : après la photo, on fait
+défiler le menu sans rien avoir à cliquer. Les autres lignes (carte des vins, digestifs, réserver, le lieu, la galerie)
+se déplient d'un clic, une seule à la fois ; refermées, les six lignes tiennent sur un écran.
+
+| Dossier | Version | Comment le menu défile | Sur la photo d'ouverture |
+| --- | --- | --- | --- |
+| `site/version-1/` | 1 · **Le menu défile de côté** | la carte est une bande de colonnes ; sur un écran large et assez haut elle reste accrochée et le défilement de la page fait passer les colonnes de droite à gauche ; sur téléphone on la fait glisser du doigt ; ruban de rubriques, flèches, jauge | le titre et les deux boutons en bas à gauche |
+| `site/version-2/` | 2 · **Le menu s'empile** | chaque rubrique est une feuille ; la suivante monte et recouvre la précédente, comme la carte recouvre la photo ; une feuille plus haute que l'écran se lit d'abord jusqu'en bas ; la ligne du volet dit où l'on en est (« Les pâtes · 2 / 5 ») | une ligne fine en haut, les deux boutons en bas |
+| `site/version-3/` | 3 · **Le sommaire suit** | la carte défile d'un seul tenant ; ses rubriques restent accrochées à côté (en ruban sur téléphone) et celle qu'on lit s'allume | le titre en bas, au centre, au-dessus de la flèche |
+
+Dans les trois, la photo porte de nouveau quelques mots, sans le bandeau « Bienvenue chez Ocean 82 » et jamais au milieu
+de l'image. La manière de faire défiler et la façon d'écrire sur la photo se choisissent séparément.
+
+- Base commune : `src/partials/vol-page.html` (gabarit), `vol-liste.html` (la liste de volets), `vol-style.css`,
+  `vol-app.js` ; chaque version fournit son ouverture et sa carte dans `src/versN/slots.html`, sa mécanique dans
+  `style.css` et `app.js`.
+- Un volet n'est rogné que pendant son mouvement : au repos, la carte ouverte peut garder des éléments accrochés à
+  l'écran (`position: sticky`) pendant qu'on la fait défiler.
+- Version 1 : si l'écran est trop bas pour que la bande tienne en hauteur (fenêtre de moins de 700 px environ), ou avec
+  les animations réduites, la bande n'est pas accrochée — on la fait glisser, comme sur téléphone.
+- Une adresse comme `…/version-2/#r-poissons` ouvre la carte sur une rubrique ; `…#vins` déplie une ligne.
+- Dans la carte, un prix très long (la langouste : « 41 € / livre · 90 € / kg ») porte la classe `dish-long` et passe
+  sous le nom du plat dans les colonnes étroites.
+
+### Des menus, plus de longue page
+
+Retour précédent : le style de la proposition 3 plaît et son ouverture est gardée (la table et les verres au coucher du
 soleil), avec deux demandes : une photo de meilleure qualité, et des menus qui se déroulent pour atteindre la carte, la
 cave, etc., au lieu de faire défiler tout le site sur une longue page. Trois agencements partent donc de la proposition 3 :
 même ouverture, puis **une seule rubrique à l'écran à la fois**.
@@ -34,7 +62,8 @@ même ouverture, puis **une seule rubrique à l'écran à la fois**.
 d'ouverture est retiré (le bandeau « Bienvenue chez Ocean 82 », le titre, la phrase et les deux boutons) : la photo
 s'affiche seule, avec la barre du haut et une flèche pour descendre. Son voile sombre, qui servait à lire ce texte, est
 presque supprimé. Le titre de la page reste dans le code, sans s'afficher, pour les lecteurs d'écran et les moteurs de
-recherche (`src/partials/nav-ouverture.html`, commun aux trois agencements).
+recherche (`src/partials/nav-ouverture.html`, commun aux trois agencements). Cette ouverture sans texte n'a finalement
+pas plu non plus : les versions en cours (ci-dessus) y remettent quelques mots.
 
 Les dix rubriques sont les mêmes partout : les entrées, les pâtes, poissons & vivier, viandes & volailles, fromages &
 desserts (la carte) ; la carte des vins, les digestifs (la cave) ; réserver, le restaurant, la galerie. La carte 2027 ne
@@ -73,8 +102,8 @@ retiré des trois propositions, à la demande du restaurant.
 Dans les trois, l'ordre des sections devient : carte, vins, réservation, restaurant, galerie (le menu du haut suit). La
 rangée d'assiettes et le grand bandeau ont disparu ; la galerie garde huit photos. Le gabarit est
 `src/partials/prop-page.html`, les styles `prop-style.css` ; chaque proposition fournit son ouverture dans
-`src/<proposition>/slots.html`. `site/index.html` présente maintenant les trois agencements, avec une courte vidéo de
-chacun, et renvoie vers ces propositions et les étapes précédentes.
+`src/<proposition>/slots.html`. `site/index.html` présente maintenant les trois versions en cours, avec une courte vidéo de
+chacune, et renvoie vers ces propositions et les étapes précédentes.
 
 Sur la photo du coucher de soleil, le bord du garde-corps vitré dessinait un fin trait sombre en travers du ciel, à
 l'endroit du titre : il est effacé à la préparation des images (`RETOUCH` dans `src/images.py`). L'original n'est pas modifié.
@@ -158,7 +187,7 @@ visite 360° demandent un serveur web.)
 python3 src/build.py --solo sortie/
 ```
 
-écrit les trois agencements (`ocean82-agencement-1-menus-deroulants.html`, …), les trois propositions, les trois essais et
+écrit les trois versions (`ocean82-version-1-le-menu-defile-de-cote.html`, …), les trois agencements, les trois propositions, les trois essais et
 les deux autres styles : images, polices et scripts sont intégrés dans chaque fichier (1 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
 Pour les premières propositions : `python3 src/build.py --solo sortie/ immersion maison lagon`.
 
@@ -177,7 +206,7 @@ python3 src/build.py sable      # … ou une seule
 - `assets/js/pano.js` — la visionneuse 360° (WebGL, aucune bibliothèque) ; `assets/js/site.js` — bascule FR/EN, réservation.
 - `assets/img/`, `assets/pano/` — photos déclinées en AVIF/WebP ; `assets/img/manifest.json` indique pour chaque image
   la photo d'origine sur ocean82.fr et le cadrage appliqué.
-- `assets/video/` — courtes vidéos des trois agencements en cours, montrées sur la page de présentation `site/index.html`
+- `assets/video/` — courtes vidéos des trois versions en cours, montrées sur la page de présentation `site/index.html`
   (et celles des trois propositions de l'étape précédente).
 
 ## Photos

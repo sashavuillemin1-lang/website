@@ -15,7 +15,7 @@
 .suivi .cols-une .carte-list { columns: 1; }
 .suivi .carte-sec { padding-bottom: 1.3rem; }
 .suivi .carte-sec:last-child { padding-bottom: .6rem; }
-.suivi .vivier { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+@media (min-width: 861px) { .suivi .vivier { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); } }
 
 @media (max-width: 860px) {
   .suivi { grid-template-columns: minmax(0, 1fr); }
