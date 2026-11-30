@@ -1,0 +1,71 @@
+[[inc: vol-style.css]]
+
+/* ---------- version 1 « Le menu défile de côté » : la carte est une bande de colonnes, comme un dépliant.
+   Elle prend toute la largeur : le titre du groupe passe au-dessus, et la ligne du volet ne reste pas accrochée (la hauteur de
+   l'écran est gardée pour les colonnes). */
+.groupe-carte { grid-template-columns: minmax(0, 1fr); }
+.groupe-carte .groupe-nom { position: static; display: flex; align-items: baseline; gap: 1.1rem; padding: .4rem 0 .9rem; }
+.groupe-carte .groupe-nom .eyebrow { order: 2; margin: 0; }
+.groupe-carte .groupe-nom .title b { display: inline; margin: 0; }
+.js #carte.is-open > .volet-tete { position: static; box-shadow: none; }
+.rive { --lc: min(25rem, 44vw); --gc: clamp(1.8rem, 3vw, 3rem); }
+.rive-tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.ruban { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 0; }
+.ruban a { flex: none; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 99px; font: 500 .72rem/1.2 var(--font-text); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.ruban a.is-cur { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+@media (hover: hover) { .ruban a:hover:not(.is-cur) { border-color: var(--accent); } }
+.rive-fl { display: none; flex: none; gap: .5rem; }
+.js .rive-fl { display: flex; }
+.fl { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 50%; font-size: 1rem; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.fl .chev { transform: translateX(.12em) rotate(135deg); }
+.fl-suiv .chev { transform: translateX(-.12em) rotate(-45deg); }
+@media (hover: hover) { .fl:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } }
+.fl:disabled { opacity: .3; cursor: default; }
+.bande-in { position: relative; display: flex; align-items: flex-start; gap: var(--gc); }
+.col { flex: 0 0 var(--lc); min-width: 0; scroll-margin-top: calc(var(--bar-h) + 1rem); }
+.col .carte-sec { padding-bottom: 1.1rem; }
+.col .carte-sec:last-child { padding-bottom: 0; }
+.col .dish { padding-block: .5rem; }
+.col .carte-sides { margin-top: .5rem; }
+/* une rubrique longue occupe deux colonnes de plats */
+.col-2 { flex-basis: calc(2 * var(--lc) + var(--gc)); }
+.col-2 .carte-list { columns: 2; column-gap: var(--gc); }
+.col-2 .dish { break-inside: avoid; }
+.col-vivier .vivier { grid-template-columns: minmax(0, 1fr); gap: .9rem; margin: 0; }
+.col-vivier .vivier img { aspect-ratio: 16 / 9; }
+.rive-pied { display: flex; align-items: center; gap: 1.5rem; margin-top: .9rem; }
+.jauge { flex: 1; height: 2px; background: var(--line); }
+.jauge i { display: block; width: max(2.5rem, calc(var(--j, 0) * 100%)); height: 100%; background: var(--gold); }
+.rive-pied .tax { flex: none; margin: 0; padding: 0; border: 0; text-align: right; }
+.rive-pied .tax span { display: inline; }
+/* sans script : les colonnes passent simplement à la ligne */
+html:not(.js) .bande-in { flex-wrap: wrap; }
+html:not(.js) .jauge { display: none; }
+/* script actif : la bande se fait glisser du doigt (ou avec les flèches et le ruban) ; la colonne suivante s'estompe au bord droit */
+.js .bande { height: var(--hb, auto); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent); }
+.js .bande::-webkit-scrollbar { display: none; }
+.js .col { scroll-snap-align: start; }
+.js .col:last-child { scroll-snap-align: end; }
+.js .rive.au-bout .bande { -webkit-mask-image: none; mask-image: none; }
+/* écran large et assez haut : la bande reste accrochée sous la barre, et c'est le défilement de la page qui la fait passer */
+.rive.est-fixe { height: calc(var(--hf) + var(--course)); }
+.rive.est-fixe .rive-fixe { position: sticky; top: var(--haut); }
+.js .rive.est-fixe .bande { height: auto; overflow: hidden; scroll-snap-type: none; }
+.rive.est-fixe .bande-in { transform: translate3d(calc(var(--x, 0) * -1px), 0, 0); will-change: transform; }
+
+@media (max-width: 860px) {
+  .rive { --lc: 84%; --gc: 1.1rem; }
+  .rive-tete { margin: 0 calc(-1 * var(--pad)) .9rem; }
+  .ruban { flex-wrap: nowrap; padding: .1rem var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .ruban::-webkit-scrollbar { display: none; }
+  .js .rive-fl { display: none; }
+  .js .bande { -webkit-mask-image: none; mask-image: none; }
+  .col-2 { flex-basis: var(--lc); }
+  .col-2 .carte-list { columns: 1; }
+  .col .dish { padding-block: .62rem; }
+  .col-vivier .vivier img { aspect-ratio: 4 / 3; }
+  .rive-pied { display: block; }
+  .rive-pied .tax { margin-top: .9rem; text-align: center; }
+  .rive-pied .tax span { display: block; }
+}

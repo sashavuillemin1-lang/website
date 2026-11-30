@@ -39,8 +39,13 @@ PAGES = {'hub': ('index.html', ''), 'immersion': ('immersion/index.html', '../')
          # proposition 3 retenue : la suite du site sans longue page à faire défiler — trois agencements à menus déroulants
          'agenc1': ('site/agencement-1/index.html', '../../'), 'agenc2': ('site/agencement-2/index.html', '../../'),
          'agenc3': ('site/agencement-3/index.html', '../../'),
+         # agencement 2 (volets) retenu : trois versions qui font défiler la carte autrement, avec quelques mots sur la photo
+         'vers1': ('site/version-1/index.html', '../../'), 'vers2': ('site/version-2/index.html', '../../'),
+         'vers3': ('site/version-3/index.html', '../../'),
          'ecume': ('site/ecume/index.html', '../../'), 'classique': ('site/classique/index.html', '../../')}
-SOLO_NAMES = {'agenc1': 'ocean82-agencement-1-menus-deroulants', 'agenc2': 'ocean82-agencement-2-volets',
+SOLO_NAMES = {'vers1': 'ocean82-version-1-le-menu-defile-de-cote', 'vers2': 'ocean82-version-2-le-menu-s-empile',
+              'vers3': 'ocean82-version-3-le-sommaire-suit',
+              'agenc1': 'ocean82-agencement-1-menus-deroulants', 'agenc2': 'ocean82-agencement-2-volets',
               'agenc3': 'ocean82-agencement-3-pages-qui-coulissent',
               'prop1': 'ocean82-proposition-1-tout-de-suite-la-carte', 'prop2': 'ocean82-proposition-2-une-photo-de-plus',
               'prop3': 'ocean82-proposition-3-la-carte-par-dessus',
@@ -141,9 +146,9 @@ def render_menu(wrap='section', only=None):
                 opts = '<ul class="dish-opts">%s</ul>' % ''.join(
                     '<li><span class="dish-name">%s <i lang="en">%s</i></span><span class="dots" aria-hidden="true"></span>'
                     '<span class="dish-price">%s</span></li>' % (esc(a), esc(b), price(c)) for a, b, c in it[3])
-            rows.append('<li class="dish"><div class="dish-row"><span class="dish-name">%s</span>'
+            rows.append('<li class="dish%s"><div class="dish-row"><span class="dish-name">%s</span>'
                         '<span class="dots" aria-hidden="true"></span><span class="dish-price">%s</span></div>'
-                        '<p class="dish-en" lang="en">%s</p>%s</li>' % (esc(fr), price(pr), esc(en), opts))
+                        '<p class="dish-en" lang="en">%s</p>%s</li>' % (' dish-long' if len(price(pr)) > 12 else '', esc(fr), price(pr), esc(en), opts))        # dish-long : prix très long (la langouste)
         sides = '<p class="carte-sides">%s <span lang="en">%s</span></p>' % (esc(SIDES[0]), esc(SIDES[1])) if sec.get('sides') else ''
         head = '<span class="carte-fr">%s</span> <span class="carte-en" lang="en">%s</span>' % (esc(sec['fr']), esc(sec['en']))
         body = '<ul class="carte-list">%s</ul>%s' % (''.join(rows), sides)

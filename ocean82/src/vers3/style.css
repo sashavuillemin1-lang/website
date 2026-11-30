@@ -1,0 +1,26 @@
+[[inc: vol-style.css]]
+
+/* ---------- version 3 « Le sommaire suit » : la carte défile d'un seul tenant ; ses rubriques restent accrochées à côté
+   (en ruban sur téléphone) et celle qu'on lit s'allume */
+.suivi { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 0 clamp(1.4rem, 3vw, 3rem); align-items: start; }
+.som { position: sticky; top: calc(var(--hc, 9rem) + 1.2rem); display: grid; padding-top: .4rem; }
+.som a { position: relative; padding: .62rem 0 .62rem 1.05rem; border-left: 1.5px solid var(--line); font: 500 .76rem/1.35 var(--font-text); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--mute); transition: color .2s, border-color .2s; }
+.som a:hover { color: var(--ink); }
+.som a.is-cur { border-left-color: var(--gold); color: var(--ink); font-weight: 700; }
+.rub { padding-block: clamp(1.3rem, 2.4vw, 2rem) .6rem; scroll-margin-top: calc(var(--hc, 9rem) + .6rem); }
+.rub + .rub { border-top: 1px solid var(--line); }
+.rub:first-child { padding-top: .5rem; }
+.rub-tete { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.1rem; }
+.suivi .cols { columns: 1; }
+.suivi .cols-une .carte-list { columns: 1; }
+.suivi .carte-sec { padding-bottom: 1.3rem; }
+.suivi .carte-sec:last-child { padding-bottom: .6rem; }
+.suivi .vivier { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+
+@media (max-width: 860px) {
+  .suivi { grid-template-columns: minmax(0, 1fr); }
+  .som { z-index: 5; top: var(--hc, 7.6rem); display: flex; gap: .45rem; margin: 0 calc(-1 * var(--pad)) .6rem; padding: .55rem var(--pad); overflow-x: auto; scrollbar-width: none; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+  .som::-webkit-scrollbar { display: none; }
+  .som a { flex: none; padding: .5rem .95rem; border: 1px solid var(--line); border-radius: 99px; font-size: .7rem; letter-spacing: .1em; white-space: nowrap; }
+  .som a.is-cur { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 500; }
+}

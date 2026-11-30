@@ -1,0 +1,55 @@
+<!--slot: nav-->
+<a href="#carte" data-en="The menu">La carte</a>
+    <a href="#vins" data-en="The cellar">La cave</a>
+    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+    <a href="#galerie" data-en="Gallery">Galerie</a>
+    <a href="#contact">Contact</a>
+<!--slot: ouverture-->
+  <!-- L'ouverture : la photo plein écran ; le titre en bas, au centre, au-dessus de la flèche — rien au milieu de l'image -->
+  <section class="defile couvre" id="accueil" style="--n: 1; --pas: 100vh" aria-label="Ocean 82, face à la baie de Grand Case" data-en-aria-label="Ocean 82, facing the bay of Grand Case">
+    <div class="stage">
+      <article class="scene is-on is-near" data-texte="bas-centre">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
+        <div class="cap">
+          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
+          <p class="lead" data-en="Tastes of the sea, right on the bay. Open every day.">Les saveurs de la mer, directement sur la baie. Ouvert tous les jours.</p>
+        </div>
+      </article>
+      <a class="cue" href="#suite" aria-label="Voir la carte" data-en-aria-label="See the menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+<!--slot: carte-->
+                <!-- Version 3 « Le sommaire suit » : on fait défiler la carte d'un seul tenant ; ses rubriques restent accrochées
+                     à côté (en ruban sur téléphone) et celle qu'on lit s'allume -->
+                <div class="suivi" id="suivi">
+                  <nav class="som" id="som" aria-label="Rubriques de la carte" data-en-aria-label="Menu sections">
+                    <a href="#r-entrees" data-en="Starters">Les entrées</a>
+                    <a href="#r-pates" data-en="Pasta">Les pâtes</a>
+                    <a href="#r-poissons" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</a>
+                    <a href="#r-viandes" data-en="Meat &amp; poultry">Viandes &amp; volailles</a>
+                    <a href="#r-desserts" data-en="Cheese &amp; desserts">Fromages &amp; desserts</a>
+                  </nav>
+                  <div class="suivi-corps">
+                    <section class="rub" id="r-entrees" data-rub data-nom="Les entrées" data-nom-en="Starters">
+                      <header class="rub-tete"><p class="rub-n">1 / 5</p><h4 class="rub-t" data-en="Starters">Les entrées</h4></header>
+                      [[inc: nav-carte-entrees.html]]
+                    </section>
+                    <section class="rub" id="r-pates" data-rub data-nom="Les pâtes" data-nom-en="Pasta">
+                      <header class="rub-tete"><p class="rub-n">2 / 5</p><h4 class="rub-t" data-en="Pasta">Les pâtes</h4></header>
+                      [[inc: nav-carte-pates.html]]
+                    </section>
+                    <section class="rub" id="r-poissons" data-rub data-nom="Poissons &amp; vivier" data-nom-en="Fish &amp; lobster tank">
+                      <header class="rub-tete"><p class="rub-n">3 / 5</p><h4 class="rub-t" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</h4></header>
+                      [[inc: nav-carte-poissons.html]]
+                    </section>
+                    <section class="rub" id="r-viandes" data-rub data-nom="Viandes &amp; volailles" data-nom-en="Meat &amp; poultry">
+                      <header class="rub-tete"><p class="rub-n">4 / 5</p><h4 class="rub-t" data-en="Meat &amp; poultry">Viandes &amp; volailles</h4></header>
+                      [[inc: nav-carte-viandes.html]]
+                    </section>
+                    <section class="rub" id="r-desserts" data-rub data-nom="Fromages &amp; desserts" data-nom-en="Cheese &amp; desserts">
+                      <header class="rub-tete"><p class="rub-n">5 / 5</p><h4 class="rub-t" data-en="Cheese &amp; desserts">Fromages &amp; desserts</h4></header>
+                      [[inc: nav-carte-desserts.html]]
+                    </section>
+                    [[inc: nav-taxe.html]]
+                  </div>
+                </div>

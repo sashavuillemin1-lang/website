@@ -1,0 +1,95 @@
+    <!-- La liste de volets (agencement 2). Première ligne : la carte, ouverte dès l'arrivée, que l'on fait défiler ;
+         les autres lignes se déplient d'un clic, une seule à la fois. -->
+    <section class="band rubriques volets" aria-label="La carte, la cave et le restaurant" data-en-aria-label="The menu, the cellar and the restaurant">
+      <div class="wrap">
+
+        <div class="groupe groupe-carte">
+          <header class="groupe-nom">
+            <p class="eyebrow" data-en="Menu 2027">Carte 2027</p>
+            <h2 class="title"><span data-en="The">La</span> <b data-en="menu">carte</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet is-open is-la" id="carte" data-groupe="carte" data-nom="Les plats" data-nom-en="The dishes">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-carte" aria-expanded="true" aria-controls="p-carte">
+                <span class="volet-nom" data-en="The dishes">Les plats</span>
+                <span class="volet-note" id="carte-note" data-en="starters, pasta, fish &amp; lobster tank, meat, cheese &amp; desserts">entrées, pâtes, poissons &amp; vivier, viandes, fromages &amp; desserts</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-carte" role="region" aria-labelledby="b-carte"><div class="volet-in"><div class="volet-pad">
+[[slot: carte]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="groupe">
+          <header class="groupe-nom">
+            <p class="eyebrow" data-en="Wines &amp; spirits">Vins &amp; digestifs</p>
+            <h2 class="title"><span data-en="The">La</span> <b data-en="cellar">cave</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet" id="vins" data-groupe="cave" data-nom="La carte des vins" data-nom-en="Wine list">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-vins" aria-expanded="false" aria-controls="p-vins">
+                <span class="volet-nom" data-en="Wine list">La carte des vins</span>
+                <span class="volet-note" data-en="a range of incredible wines, unique on Saint Martin">une gamme de grands crus, unique à Saint‑Martin</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-vins" role="region" aria-labelledby="b-vins"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-vins.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="digestifs" data-groupe="cave" data-nom="Les digestifs" data-nom-en="Digestifs">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-digestifs" aria-expanded="false" aria-controls="p-digestifs">
+                <span class="volet-nom" data-en="Digestifs">Les digestifs</span>
+                <span class="volet-note" data-en="cognacs, armagnacs, calvados, aged rums…">cognacs, armagnacs, calvados, rhums vieux…</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-digestifs" role="region" aria-labelledby="b-digestifs"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-digestifs.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="groupe">
+          <header class="groupe-nom">
+            <p class="eyebrow">Grand Case, Saint‑Martin</p>
+            <h2 class="title"><span data-en="The">Le</span> <b>restaurant</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet" id="reserver" data-groupe="maison" data-nom="Réserver une table" data-nom-en="Book a table">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-reserver" aria-expanded="false" aria-controls="p-reserver">
+                <span class="volet-nom" data-en="Book a table">Réserver une table</span>
+                <span class="volet-note" data-en="open every day · phone, WhatsApp or form">ouvert tous les jours · téléphone, WhatsApp ou formulaire</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-reserver" role="region" aria-labelledby="b-reserver"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-reserver.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="restaurant" data-groupe="maison" data-nom="Le lieu &amp; la cuisine" data-nom-en="The place &amp; the cuisine">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-restaurant" aria-expanded="false" aria-controls="p-restaurant">
+                <span class="volet-nom" data-en="The place &amp; the cuisine">Le lieu &amp; la cuisine</span>
+                <span class="volet-note" data-en="the terrace, the dining room, the wine cellar">la terrasse, la salle, la cave à vins</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-restaurant" role="region" aria-labelledby="b-restaurant"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-lieu.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="galerie" data-groupe="maison" data-nom="La galerie" data-nom-en="Gallery">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-galerie" aria-expanded="false" aria-controls="p-galerie">
+                <span class="volet-nom" data-en="Gallery">La galerie</span>
+                <span class="volet-note" data-en="eight photos">huit photos</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-galerie" role="region" aria-labelledby="b-galerie"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-galerie.html]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>

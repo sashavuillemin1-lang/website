@@ -1,0 +1,84 @@
+<!--slot: nav-->
+<a href="#carte" data-en="The menu">La carte</a>
+    <a href="#vins" data-en="The cellar">La cave</a>
+    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+    <a href="#galerie" data-en="Gallery">Galerie</a>
+    <a href="#contact">Contact</a>
+<!--slot: ouverture-->
+  <!-- L'ouverture : la photo plein écran ; le titre et les deux boutons en bas à gauche — le ciel, le soleil et les verres restent dégagés -->
+  <section class="defile couvre" id="accueil" style="--n: 1; --pas: 100vh" aria-label="Ocean 82, face à la baie de Grand Case" data-en-aria-label="Ocean 82, facing the bay of Grand Case">
+    <div class="stage">
+      <article class="scene is-on is-near" data-texte="bas-gauche">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
+        <div class="cap">
+          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
+          <p class="cta">
+            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
+            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
+          </p>
+        </div>
+      </article>
+      <a class="cue" href="#suite" aria-label="Voir la carte" data-en-aria-label="See the menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+<!--slot: carte-->
+                <!-- Version 1 « Le menu défile de côté » : la carte est une bande de colonnes, comme un dépliant (les rubriques
+                     longues occupent deux colonnes de plats, pour tenir dans la hauteur de l'écran). Sur ordinateur, la bande
+                     reste accrochée et c'est le défilement de la page qui la fait passer de droite à gauche ; sur téléphone, on
+                     la fait glisser du doigt. Le ruban et les flèches y mènent aussi. -->
+                <div class="rive" id="rive">
+                  <div class="rive-fixe" id="rive-fixe">
+                    <div class="rive-tete">
+                      <nav class="ruban" id="ruban" aria-label="Rubriques de la carte" data-en-aria-label="Menu sections">
+                        <a href="#r-entrees" data-en="Starters">Les entrées</a>
+                        <a href="#r-pates" data-en="Pasta">Les pâtes</a>
+                        <a href="#r-poissons" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</a>
+                        <a href="#r-viandes" data-en="Meat &amp; poultry">Viandes &amp; volailles</a>
+                        <a href="#r-desserts" data-en="Cheese &amp; desserts">Fromages &amp; desserts</a>
+                      </nav>
+                      <p class="rive-fl">
+                        <button type="button" class="fl fl-prec" id="rv-prec" aria-label="Colonne précédente" data-en-aria-label="Previous column"><i class="chev" aria-hidden="true"></i></button>
+                        <button type="button" class="fl fl-suiv" id="rv-suiv" aria-label="Colonne suivante" data-en-aria-label="Next column"><i class="chev" aria-hidden="true"></i></button>
+                      </p>
+                    </div>
+                    <div class="bande" id="bande">
+                      <div class="bande-in" id="bande-in">
+                        <section class="col col-2" id="r-entrees" data-rub data-nom="Les entrées" data-nom-en="Starters">
+                          [[menu: section | froids]]
+                        </section>
+                        <section class="col col-2">
+                          [[menu: section | chauds]]
+                        </section>
+                        <section class="col">
+                          [[menu: section | potages]]
+                        </section>
+                        <section class="col" id="r-pates" data-rub data-nom="Les pâtes" data-nom-en="Pasta">
+                          [[menu: section | pates]]
+                        </section>
+                        <section class="col col-vivier" id="r-poissons" data-rub data-nom="Poissons &amp; vivier" data-nom-en="Fish &amp; lobster tank">
+                          <aside class="vivier" id="vivier">
+                            [[pic: vivier-bac | (min-width: 900px) 368px, 80vw | Le vivier à langoustes, à l’entrée du restaurant | The lobster tank, at the entrance of the restaurant | w=800]]
+                            <div>
+                              <p class="eyebrow" data-en="From the tank">Du vivier</p>
+                              <h3 data-en="Lobster, prepared your way: grilled, thermidor or flambéed">Langouste, préparée selon votre choix : grillée, thermidor ou flambée</h3>
+                              <p class="vivier-price"><b>41 €</b> <span data-en="per pound">la livre</span> · <b>90 €</b> <span data-en="per kilo">le kilo</span></p>
+                            </div>
+                          </aside>
+                        </section>
+                        <section class="col col-2">
+                          [[menu: section | poissons]]
+                        </section>
+                        <section class="col col-2" id="r-viandes" data-rub data-nom="Viandes &amp; volailles" data-nom-en="Meat &amp; poultry">
+                          [[menu: section | viandes]]
+                        </section>
+                        <section class="col col-2" id="r-desserts" data-rub data-nom="Fromages &amp; desserts" data-nom-en="Cheese &amp; desserts">
+                          [[menu: section | fromages desserts]]
+                        </section>
+                      </div>
+                    </div>
+                    <div class="rive-pied">
+                      <p class="jauge" aria-hidden="true"><i></i></p>
+                      [[inc: nav-taxe.html]]
+                    </div>
+                  </div>
+                </div>

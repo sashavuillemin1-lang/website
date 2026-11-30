@@ -1,0 +1,101 @@
+[[inc: nav-style.css]]
+
+/* ---------- versions « volets » (agencement 2 retenu) : la photo d'ouverture porte de nouveau quelques mots — sans le bandeau
+   « Bienvenue », et jamais au milieu de l'image : en bas, ou sur une ligne en haut. Chaque version choisit (data-texte). */
+.couvre .cap { align-self: end; width: min(100%, 46rem); padding: 0 var(--pad) clamp(2rem, 6vh, 3.6rem); }
+.couvre .scene h1 { font-size: clamp(1.2rem, 2.5vw, 2.2rem); line-height: 1.18; }
+.couvre .cap .lead { margin-top: .7rem; font-size: clamp(.98rem, 1.2vw, 1.1rem); }
+.couvre .cap .cta { margin-top: 1.25rem; }
+/* … en bas à gauche : le ciel, le soleil et les verres restent dégagés */
+.couvre .scene[data-texte="bas-gauche"] { --cap-x: start; --cap-t: left; --cap-j: flex-start; --cap-m: 0; }
+.couvre .scene[data-texte="bas-gauche"]::after { background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, .38) 22%, rgba(0, 0, 0, 0) 46%), linear-gradient(to bottom, rgba(0, 0, 0, .24), rgba(0, 0, 0, 0) 20%); }
+/* … une ligne fine en haut, sous la barre, et les deux boutons en bas */
+.couvre .scene[data-texte="haut-bas"] { grid-template-rows: auto minmax(0, 1fr); }
+.couvre .signature { align-self: start; justify-self: center; padding: calc(var(--bar-h) + clamp(.5rem, 2.2vh, 1.5rem)) var(--pad) 0; text-align: center; }
+.couvre .scene h1.signature { font: 500 clamp(.72rem, 1.05vw, .92rem)/1.6 var(--font-text); letter-spacing: .34em; text-transform: uppercase; text-shadow: 0 1px 14px rgba(0, 0, 0, .6); }
+.signature i { font-style: normal; }
+.couvre .scene[data-texte="haut-bas"]::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .42), rgba(0, 0, 0, 0) 24%), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 26%); }
+/* … le titre en bas, au centre, au-dessus de la flèche */
+.couvre .scene[data-texte="bas-centre"] .cap { width: min(100%, 60rem); padding-bottom: 5.6rem; }
+.couvre .scene[data-texte="bas-centre"]::after { background: linear-gradient(to top, rgba(0, 0, 0, .68), rgba(0, 0, 0, .34) 24%, rgba(0, 0, 0, 0) 48%), linear-gradient(to bottom, rgba(0, 0, 0, .24), rgba(0, 0, 0, 0) 20%); }
+/* la flèche ne sert que là où il n'y a pas de bouton « Voir la carte » */
+.couvre .scene:is([data-texte="bas-gauche"], [data-texte="haut-bas"]) ~ .cue { display: none; }
+.defile-on .couvre .scene.is-on .signature { opacity: calc(1 - var(--p, 0) * 1.7); }
+
+/* ---------- la liste de volets (reprise de l'agencement 2) */
+.volets .wrap { max-width: 74rem; }
+.suite > .volets { padding-top: clamp(.6rem, 1.6vw, 1.4rem); }
+.groupe { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); gap: 0 clamp(1.5rem, 4vw, 4.5rem); padding-block: clamp(1.1rem, 2vw, 1.7rem); }
+.groupe-nom { align-self: start; position: sticky; top: calc(var(--bar-h) + 1.2rem); padding-top: 1.15rem; }
+.groupe-nom .eyebrow { margin-bottom: .45rem; }
+.groupe-nom .title { font-size: clamp(1.35rem, 2.1vw, 1.85rem); }
+.volet { border-bottom: 1px solid var(--line); }
+.volet:first-child { border-top: 1px solid var(--line); }
+.volet-btn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .2rem 1.5rem; width: 100%; min-height: 4.05rem; padding: .6rem .2rem; text-align: left; }
+.volet-nom { font: 500 clamp(1rem, 1.4vw, 1.2rem)/1.25 var(--font-display); letter-spacing: .13em; text-transform: uppercase; transition: color .2s; }
+.volet-note { overflow: hidden; font-size: .95rem; line-height: 1.35; color: var(--mute); white-space: nowrap; text-overflow: ellipsis; }
+.plus { position: relative; width: 2.3rem; height: 2.3rem; border: 1px solid var(--line); border-radius: 50%; transition: background .25s, border-color .25s, color .25s; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 1.5px; margin: -.75px 0 0 -6.5px; background: currentColor; transition: transform .4s var(--ease); }
+.plus::after { transform: rotate(90deg); }
+html:not(.js) .plus { display: none; }
+html:not(.js) .volet-btn { cursor: default; }
+.js .volet.is-open .volet-nom { color: var(--gold); }
+@media (hover: hover) {
+  .js .volet-btn:hover .volet-nom { color: var(--gold); }
+  .js .volet-btn:hover .plus { border-color: var(--accent); }
+}
+.js .volet.is-open .plus { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.js .volet.is-open .plus::after { transform: rotate(0deg); }
+/* le contenu d'un volet : replié, il est hors de l'affichage (ses photos ne se chargent qu'à l'ouverture) ; la classe is-la l'y remet,
+   à hauteur nulle, juste avant qu'il se déplie. Il n'est rogné que pendant le mouvement (is-anim) : au repos, la carte ouverte peut
+   ainsi garder des éléments accrochés à l'écran pendant qu'on la fait défiler. */
+.js .volet-corps { display: none; }
+.js .volet.is-la .volet-corps { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.js .volet.is-la.is-open .volet-corps { grid-template-rows: 1fr; }
+.volet-in { min-width: 0; min-height: 0; }
+.js .volet.is-anim .volet-in, .js .volet:not(.is-open) .volet-in { overflow: hidden; }
+.js .volet:not(.is-open) .volet-in { visibility: hidden; transition: visibility 0s .55s; }
+.volet-pad { padding: .9rem .2rem 2.2rem; }
+.js .volet-pad { opacity: 0; transition: opacity .3s; }
+.js .volet.is-open .volet-pad { opacity: 1; transition-delay: .1s; }
+.js .volet.is-net .volet-corps, .js .volet.is-net .volet-in, .js .volet.is-net .volet-pad { transition: none; }
+.js .volet.is-open > .volet-tete { position: sticky; top: var(--bar-h); z-index: 6; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+.volets .resa-card { border: 1px solid var(--line); box-shadow: none; }
+.volets .tax { margin-top: .2rem; }
+.volet-pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.volet-pied :is(a, button) { display: inline-flex; align-items: baseline; gap: .6rem; font: 500 .8rem/1.3 var(--font-text); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: color .2s; }
+.volet-pied small { font-size: .68rem; letter-spacing: .22em; color: var(--mute); }
+.volet-pied .vp-fermer { color: var(--mute); }
+.volet-pied :is(a, button):hover { color: var(--gold); }
+.volet-pied .vp-suiv { margin-left: auto; text-align: right; }
+/* dans la carte : le titre d'une rubrique, et son rang */
+.rub-t { font: 500 clamp(1.25rem, 2vw, 1.7rem)/1.2 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+.rub-n { font: 600 .7rem/1.2 var(--font-text); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .couvre .cap { padding-bottom: 1.5rem; }
+  .couvre .cap .cta { gap: .55rem; margin-top: 1rem; }
+  .couvre .cap .cta .btn { min-height: 2.75rem; padding: 0 .95rem; font-size: .7rem; letter-spacing: .1em; }
+  .couvre .scene[data-texte="bas-centre"] .cap { padding-bottom: 4.7rem; }
+  .signature i { display: none; }
+  .signature span { display: block; }
+  .groupe { grid-template-columns: minmax(0, 1fr); padding-block: .9rem .5rem; }
+  .groupe-nom { position: static; padding: 0 0 .85rem; }
+  .groupe-nom .eyebrow { margin-bottom: .3rem; }
+  .groupe-nom .title { font-size: 1.3rem; }
+  .groupe-nom .title b { display: inline; margin: 0; }
+  .volet-btn { grid-template-columns: minmax(0, 1fr) auto; min-height: 3.55rem; padding: .55rem .1rem; }
+  .volet-note { grid-column: 1; grid-row: 2; font-size: .84rem; }
+  .plus { grid-column: 2; grid-row: 1 / span 2; width: 2.1rem; height: 2.1rem; }
+  .volet-pad { padding: .7rem .1rem 1.8rem; }
+  .volet-pied small { display: none; }
+  /* un prix très long (la langouste) passe sous le nom du plat, au lieu de le réduire à une colonne d'un mot */
+  .volets .dish-long .dish-row { flex-wrap: wrap; }
+  .volets .dish-long .dish-name { flex: 1 1 100%; }
+  .volets .dish-long .dots { display: none; }
+  .volets .dish-long .dish-price { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .volet-note { display: none; }
+  .plus { grid-row: 1; }
+}

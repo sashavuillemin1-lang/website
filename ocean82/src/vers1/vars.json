@@ -1,0 +1,8 @@
+{
+ "theme-color": "#ffffff",
+ "bar-class": "",
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
+ "nav-links": "[[slot: nav]]",
+ "skip": "#suite",
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — version 1: “The menu scrolls sideways”\">Maquette — version 1 « Le menu défile de côté »</span>[[#web]] · <span data-en=\"Other versions:\">Les autres versions :</span> <a href=\"../version-1/\">1</a> · <a href=\"../version-2/\">2</a> · <a href=\"../version-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]"
+}

@@ -1,0 +1,49 @@
+<!--slot: nav-->
+<a href="#carte" data-en="The menu">La carte</a>
+    <a href="#vins" data-en="The cellar">La cave</a>
+    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+    <a href="#galerie" data-en="Gallery">Galerie</a>
+    <a href="#contact">Contact</a>
+<!--slot: ouverture-->
+  <!-- L'ouverture : la photo plein écran ; une ligne fine en haut, sous la barre, et les deux boutons en bas — rien au milieu de l'image -->
+  <section class="defile couvre" id="accueil" style="--n: 1; --pas: 100vh" aria-label="Ocean 82, face à la baie de Grand Case" data-en-aria-label="Ocean 82, facing the bay of Grand Case">
+    <div class="stage">
+      <article class="scene is-on is-near" data-texte="haut-bas">
+        [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
+        <h1 class="signature" data-en="French restaurant<i> · </i><span>Grand Case, Saint&nbsp;Martin</span>">Restaurant français<i> · </i><span>Grand Case, Saint‑Martin</span></h1>
+        <div class="cap">
+          <p class="cta">
+            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
+            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
+          </p>
+        </div>
+      </article>
+      <a class="cue" href="#suite" aria-label="Voir la carte" data-en-aria-label="See the menu"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+<!--slot: carte-->
+                <!-- Version 2 « Le menu s'empile » : chaque rubrique est une feuille ; en faisant défiler, la suivante monte et
+                     recouvre la précédente, comme la carte a recouvert la photo -->
+                <div class="pile" id="pile">
+                  <section class="feuille" id="r-entrees" data-rub data-nom="Les entrées" data-nom-en="Starters">
+                    <header class="rub-tete"><p class="rub-n">1 / 5</p><h4 class="rub-t" data-en="Starters">Les entrées</h4></header>
+                    [[inc: nav-carte-entrees.html]]
+                  </section>
+                  <section class="feuille" id="r-pates" data-rub data-nom="Les pâtes" data-nom-en="Pasta">
+                    <header class="rub-tete"><p class="rub-n">2 / 5</p><h4 class="rub-t" data-en="Pasta">Les pâtes</h4></header>
+                    [[inc: nav-carte-pates.html]]
+                  </section>
+                  <section class="feuille" id="r-poissons" data-rub data-nom="Poissons &amp; vivier" data-nom-en="Fish &amp; lobster tank">
+                    <header class="rub-tete"><p class="rub-n">3 / 5</p><h4 class="rub-t" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</h4></header>
+                    [[inc: nav-carte-poissons.html]]
+                  </section>
+                  <section class="feuille" id="r-viandes" data-rub data-nom="Viandes &amp; volailles" data-nom-en="Meat &amp; poultry">
+                    <header class="rub-tete"><p class="rub-n">4 / 5</p><h4 class="rub-t" data-en="Meat &amp; poultry">Viandes &amp; volailles</h4></header>
+                    [[inc: nav-carte-viandes.html]]
+                  </section>
+                  <section class="feuille" id="r-desserts" data-rub data-nom="Fromages &amp; desserts" data-nom-en="Cheese &amp; desserts">
+                    <header class="rub-tete"><p class="rub-n">5 / 5</p><h4 class="rub-t" data-en="Cheese &amp; desserts">Fromages &amp; desserts</h4></header>
+                    [[inc: nav-carte-desserts.html]]
+                    [[inc: nav-taxe.html]]
+                  </section>
+                </div>
