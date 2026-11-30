@@ -26,8 +26,9 @@ html:not(.js) .volet-btn { cursor: default; }
 .volet.is-open .plus::after { transform: rotate(0deg); }
 
 /* le contenu d'un volet : replié à hauteur nulle, il se déplie en douceur ; la ligne du volet ouvert reste accrochée sous la barre */
-.js .volet-corps { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
-.js .volet.is-open .volet-corps { grid-template-rows: 1fr; }
+.js .volet-corps { display: none; }        /* replié : hors de l'affichage dès le premier rendu, ses photos ne se chargent qu'à l'ouverture */
+.js .volet.is-la .volet-corps { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }        /* is-la : remis dans l'affichage, juste avant de se déplier */
+.js .volet.is-la.is-open .volet-corps { grid-template-rows: 1fr; }
 .volet-in { min-height: 0; overflow: hidden; }
 .js .volet:not(.is-open) .volet-in { visibility: hidden; transition: visibility 0s .55s; }
 .volet-pad { padding: .9rem .2rem 2.2rem; }

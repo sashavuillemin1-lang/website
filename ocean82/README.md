@@ -12,14 +12,47 @@ mise en page et sa sélection de photos :
 
 | Dossier | Style | Le défilé | La carte |
 | --- | --- | --- | --- |
-| `site/index.html` | Présentation : les trois propositions en cours, et un lien vers les étapes précédentes | | |
+| `site/index.html` | Présentation : les trois agencements en cours, et un lien vers les étapes précédentes | | |
 | `site/sable/`, `sable-2/`, `sable-3/` | 1 · **Sable** (style retenu, trois essais de photos) — blanc, sable et chocolat, capitales géométriques (le plus proche du Coco Beach) | « fondu » : cinq ou six photos plein écran qui se fondent l'une dans l'autre | quatre assiettes en photos, puis une feuille à deux colonnes |
 | `site/ecume/` | 2 · **Écume** — page blanche et bleu lagon, serif doux, formes arrondies | « promenade » : neuf photos passent de droite à gauche | en onglets, une rubrique à la fois, avec sa photo |
 | `site/classique/` | 3 · **Classique** — crème et chocolat, serif à l'italique, photos en arche | « rideau » : écran partagé, chaque photo se lève sur la précédente | une colonne, comme une carte imprimée ; la photo change selon la rubrique |
 
-### En cours : une photo principale, puis la carte
+### En cours : des menus, plus de longue page
 
-Dernier retour : l'essai 2 (ouverture au coucher du soleil) plaît, mais il y a trop de photos au défilement. Trois
+Dernier retour : le style de la proposition 3 plaît et son ouverture est gardée (la table et les verres au coucher du
+soleil), avec deux demandes : une photo de meilleure qualité, et des menus qui se déroulent pour atteindre la carte, la
+cave, etc., au lieu de faire défiler tout le site sur une longue page. Trois agencements partent donc de la proposition 3 :
+même ouverture, puis **une seule rubrique à l'écran à la fois**.
+
+| Dossier | Agencement | Comment on change de rubrique |
+| --- | --- | --- |
+| `site/agencement-1/` | 1 · **Menus déroulants** | trois menus qui se déroulent dans la barre du haut (La carte, La cave, Le restaurant) et un menu déroulant dans la page, qui nomme la rubrique affichée et reste accroché sous la barre |
+| `site/agencement-2/` | 2 · **Volets** | tout le site tient en une liste de dix lignes, en trois groupes ; chaque ligne se déplie, une seule à la fois, et la ligne ouverte reste en haut de l'écran |
+| `site/agencement-3/` | 3 · **Pages qui coulissent** | les rubriques sont des feuilles côte à côte : flèches, onglets, glissement du doigt ou clavier ; la feuille voisine dépasse sur le côté |
+
+Les dix rubriques sont les mêmes partout : les entrées, les pâtes, poissons & vivier, viandes & volailles, fromages &
+desserts (la carte) ; la carte des vins, les digestifs (la cave) ; réserver, le restaurant, la galerie. La carte 2027 ne
+contient pas de menu à prix fixe : s'il en existe (dégustation, enfant…), chacun deviendra une rubrique de plus. La carte
+des vins n'est toujours pas publiée : sa rubrique porte une note de maquette.
+
+- Contenus communs : `src/partials/nav-*.html` (un fichier par rubrique), `nav-vues.html` (les dix rubriques des
+  agencements 1 et 3), `nav-ouverture.html` (la photo), `nav-style.css`, `nav-commun.js`. Chaque agencement a sa
+  navigation dans `src/agencN/` (`slots.html`, `style.css`, `app.js`).
+- Les liens internes (`#carte`, `#vins`, `#reserver`…) affichent la rubrique au lieu de faire défiler ; une adresse comme
+  `…/agencement-1/#vins` ouvre directement la carte des vins.
+- Les photos d'une rubrique ne se chargent que lorsqu'on l'ouvre. Sans JavaScript, toutes les rubriques s'affichent à la
+  suite ; avec les animations réduites, rien n'est épinglé.
+- `[[menu: section | froids chauds potages]]` (dans `build.py`) ne rend que les rubriques de la carte demandées.
+
+**La photo d'ouverture.** L'original publié sur le site ne fait que 1 200 px de large. Elle est agrandie (Real-ESRGAN),
+puis déclinée plus large que les autres photos (jusqu'à 3 200 px, 2 000 px pour le cadrage des téléphones), avec un
+encodage plus fin et une légère accentuation (`OUVERTURE` dans `src/images.py`). Les téléphones ne recevaient que la
+version 960 px ; la photo n'est plus agrandie de 1 % au repos et son voile est allégé. Avec le fichier d'origine du
+photographe, elle serait encore plus nette.
+
+### Une photo principale, puis la carte
+
+Retour précédent : l'essai 2 (ouverture au coucher du soleil) plaît, mais il y a trop de photos au défilement. Trois
 propositions partent donc de cet essai avec une seule photo principale, puis la carte tout de suite :
 
 | Dossier | Proposition | En faisant défiler |
@@ -34,8 +67,8 @@ retiré des trois propositions, à la demande du restaurant.
 Dans les trois, l'ordre des sections devient : carte, vins, réservation, restaurant, galerie (le menu du haut suit). La
 rangée d'assiettes et le grand bandeau ont disparu ; la galerie garde huit photos. Le gabarit est
 `src/partials/prop-page.html`, les styles `prop-style.css` ; chaque proposition fournit son ouverture dans
-`src/<proposition>/slots.html`. `site/index.html` présente ces trois propositions, avec une courte vidéo de chacune, et
-renvoie vers les étapes précédentes.
+`src/<proposition>/slots.html`. `site/index.html` présente maintenant les trois agencements, avec une courte vidéo de
+chacun, et renvoie vers ces propositions et les étapes précédentes.
 
 Sur la photo du coucher de soleil, le bord du garde-corps vitré dessinait un fin trait sombre en travers du ciel, à
 l'endroit du titre : il est effacé à la préparation des images (`RETOUCH` dans `src/images.py`). L'original n'est pas modifié.
@@ -119,8 +152,8 @@ visite 360° demandent un serveur web.)
 python3 src/build.py --solo sortie/
 ```
 
-écrit les trois propositions (`ocean82-proposition-1-tout-de-suite-la-carte.html`, …), les trois essais et les deux autres
-styles : images, polices et scripts sont intégrés dans chaque fichier (1 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
+écrit les trois agencements (`ocean82-agencement-1-menus-deroulants.html`, …), les trois propositions, les trois essais et
+les deux autres styles : images, polices et scripts sont intégrés dans chaque fichier (1 à 3 Mo). Ils s'ouvrent d'un double-clic et se partagent en pièce jointe.
 Pour les premières propositions : `python3 src/build.py --solo sortie/ immersion maison lagon`.
 
 ## Modifier
@@ -138,7 +171,8 @@ python3 src/build.py sable      # … ou une seule
 - `assets/js/pano.js` — la visionneuse 360° (WebGL, aucune bibliothèque) ; `assets/js/site.js` — bascule FR/EN, réservation.
 - `assets/img/`, `assets/pano/` — photos déclinées en AVIF/WebP ; `assets/img/manifest.json` indique pour chaque image
   la photo d'origine sur ocean82.fr et le cadrage appliqué.
-- `assets/video/` — courtes vidéos des trois propositions en cours, montrées sur la page de présentation `site/index.html`.
+- `assets/video/` — courtes vidéos des trois agencements en cours, montrées sur la page de présentation `site/index.html`
+  (et celles des trois propositions de l'étape précédente).
 
 ## Photos
 

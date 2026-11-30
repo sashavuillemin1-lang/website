@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ocean 82 — le nouveau site : une photo, puis la carte</title>
-<meta name="description" content="Maquette du nouveau site d’Ocean 82, restaurant français à Grand Case, Saint-Martin : une photo principale, puis la carte tout de suite, en trois propositions.">
+<title>Ocean 82 — le nouveau site : des menus, plus de longue page</title>
+<meta name="description" content="Maquette du nouveau site d’Ocean 82, restaurant français à Grand Case, Saint-Martin : la photo d’ouverture, puis une seule rubrique à l’écran à la fois. Trois agencements : menus déroulants, volets, pages qui coulissent.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#faf6ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23483026'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23eecd9b'%3E82%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jost.woff2" crossorigin>
-<style>@font-face{font-family: "Jost";src: url(../assets/fonts/jost.woff2) format("woff2");font-weight: 100 900;font-style: normal;font-display: swap}:root{--bg: #faf6ef;--card: #fff;--ink: #33211b;--mute: #6f584d;--line: rgba(72,48,38,.16);--gold: #a9773a;--accent: #483026;--pad: clamp(1.1rem,4vw,3rem)}*,*::before,*::after{box-sizing: border-box}html{-webkit-text-size-adjust: 100%}body{margin: 0;background: var(--bg);color: var(--ink);font: 400 1.02rem/1.6 "Jost",Futura,"Century Gothic",system-ui,sans-serif;-webkit-font-smoothing: antialiased}h1,h2,h3,p,ul,ol{margin: 0}ul,ol{padding: 0;list-style: none}img{display: block;max-width: 100%;height: auto}a{color: inherit}:focus-visible{outline: 2px solid var(--gold);outline-offset: 3px}.hd{max-width: 84rem;margin: 0 auto;padding: 1.6rem var(--pad);display: flex;align-items: center;justify-content: space-between;gap: 1rem;flex-wrap: wrap}.hd img{height: 2.2rem;width: auto}.hd p{font-size: .8rem;letter-spacing: .16em;text-transform: uppercase;color: var(--mute)}.intro{max-width: 58rem;margin: 0 auto;padding: clamp(2rem,6vw,4.5rem) var(--pad) clamp(1.5rem,4vw,3rem);text-align: center}.eyebrow{font-weight: 600;font-size: .78rem;line-height: 1.3;letter-spacing: .24em;text-transform: uppercase;color: var(--gold)}h1{margin-top: .9rem;font-weight: 300;font-size: clamp(1.9rem,4.2vw,3.2rem);line-height: 1.12;letter-spacing: .06em;text-transform: uppercase;text-wrap: balance}h1 b{display: block;font-weight: 700;color: var(--gold)}.lead{margin-top: 1.4rem;color: var(--mute);font-size: 1.08rem;text-wrap: pretty}.lead strong{color: var(--ink);font-weight: 600}.styles{max-width: 84rem;margin: 0 auto;padding: 0 var(--pad);display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: clamp(1rem,2.2vw,2rem);align-items: start}.st{background: var(--card);border: 1px solid var(--line);box-shadow: 0 24px 60px rgba(72,48,38,.07);display: grid}.clip{display: block;background: #1c1512;line-height: 0}.clip video{display: block;width: 100%;height: auto;aspect-ratio: 16 / 9;object-fit: cover}.st-txt{padding: clamp(1.2rem,2vw,1.8rem);display: grid;gap: .9rem}.num{font-weight: 600;font-size: .74rem;line-height: 1.3;letter-spacing: .24em;text-transform: uppercase;color: var(--gold)}.choix{margin-left: .5rem;padding: .2rem .6rem;background: var(--accent);color: #f5dfb9;letter-spacing: .14em}.st h2{margin-top: -.5rem;font-weight: 600;font-size: clamp(1.45rem,2vw,1.8rem);line-height: 1.2;letter-spacing: .01em;text-wrap: balance}.tag{font-size: 1.04rem;line-height: 1.5}.suite{display: grid;gap: .1rem;counter-reset: n;padding-top: .7rem;border-top: 1px solid var(--line)}.suite li{counter-increment: n;display: flex;align-items: baseline;gap: .8rem;padding: .32rem 0;color: var(--mute)}.suite li::before{content: counter(n);flex: none;width: 1.5rem;font-weight: 600;font-size: .86rem;color: var(--gold)}.suite li:first-child{color: var(--ink);font-weight: 500}.compte{font-size: .92rem;letter-spacing: .04em;color: var(--mute)}.compte b{font-weight: 600;font-size: 1.15rem;color: var(--gold)}.btn{justify-self: start;display: inline-flex;align-items: center;gap: .6rem;min-height: 3rem;margin-top: .3rem;padding: 0 1.5rem;background: var(--accent);color: #f5dfb9;font-weight: 500;font-size: .8rem;letter-spacing: .16em;text-transform: uppercase;text-decoration: none;transition: background .25s,transform .25s}.btn:hover{background: #2b1b15;transform: translateY(-2px)}.commun,.manque,.autres{max-width: 84rem;margin: 0 auto;padding: clamp(2.6rem,6vw,5rem) var(--pad) 0}.commun h2,.manque h2,.autres h2{font-weight: 300;font-size: clamp(1.5rem,2.6vw,2rem);letter-spacing: .1em;text-transform: uppercase}.commun ul{margin-top: 1.6rem;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 1px;background: var(--line);border: 1px solid var(--line)}.commun li{background: var(--bg);padding: 1.4rem 1.5rem 1.6rem}.commun h3{font-weight: 600;font-size: .8rem;letter-spacing: .2em;text-transform: uppercase;color: var(--gold)}.commun p{margin-top: .5rem;color: var(--mute);font-size: .98rem}.manque ol{margin-top: 1.4rem;display: grid;gap: .8rem;max-width: 60rem;counter-reset: n}.manque li{counter-increment: n;position: relative;padding-left: 2.6rem;color: var(--mute)}.manque li::before{content: counter(n);position: absolute;left: 0;top: .05rem;width: 1.7rem;height: 1.7rem;display: grid;place-items: center;border: 1px solid var(--gold);border-radius: 50%;color: var(--gold);font-weight: 600;font-size: .85rem}.manque strong{color: var(--ink);font-weight: 600}.autres>p{margin-top: .5rem;color: var(--mute)}.autres ul{margin-top: 1.3rem;display: grid;grid-template-columns: repeat(auto-fill,minmax(19rem,1fr));gap: 1.2rem}.autres a{display: grid;grid-template-columns: 9.5rem minmax(0,1fr);align-items: center;gap: 1rem;padding: .6rem;background: var(--card);border: 1px solid var(--line);text-decoration: none;transition: border-color .25s}.autres a:hover{border-color: var(--gold)}.autres img{width: 100%;aspect-ratio: 16 / 10;object-fit: cover}.autres span{color: var(--mute);font-size: .95rem;line-height: 1.4}.autres b{display: block;color: var(--ink);font-weight: 600}.ft{max-width: 84rem;margin: clamp(2.6rem,6vw,5rem) auto 0;padding: 1.4rem var(--pad) 2.4rem;border-top: 1px solid var(--line);font-size: .84rem;color: var(--mute)}@media (max-width: 1000px){.styles{grid-template-columns: minmax(0,1fr);max-width: 44rem}.commun ul{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (max-width: 560px){.commun ul,.autres ul{grid-template-columns: minmax(0,1fr)}.hd p{font-size: .7rem}}@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition: none !important}}</style>
+<style>@font-face{font-family: "Jost";src: url(../assets/fonts/jost.woff2) format("woff2");font-weight: 100 900;font-style: normal;font-display: swap}:root{--bg: #faf6ef;--card: #fff;--ink: #33211b;--mute: #6f584d;--line: rgba(72,48,38,.16);--gold: #a9773a;--accent: #483026;--pad: clamp(1.1rem,4vw,3rem)}*,*::before,*::after{box-sizing: border-box}html{-webkit-text-size-adjust: 100%}body{margin: 0;background: var(--bg);color: var(--ink);font: 400 1.02rem/1.6 "Jost",Futura,"Century Gothic",system-ui,sans-serif;-webkit-font-smoothing: antialiased}h1,h2,h3,p,ul,ol{margin: 0}ul,ol{padding: 0;list-style: none}img{display: block;max-width: 100%;height: auto}a{color: inherit}:focus-visible{outline: 2px solid var(--gold);outline-offset: 3px}.hd{max-width: 84rem;margin: 0 auto;padding: 1.6rem var(--pad);display: flex;align-items: center;justify-content: space-between;gap: 1rem;flex-wrap: wrap}.hd img{height: 2.2rem;width: auto}.hd p{font-size: .8rem;letter-spacing: .16em;text-transform: uppercase;color: var(--mute)}.intro{max-width: 58rem;margin: 0 auto;padding: clamp(2rem,6vw,4.5rem) var(--pad) clamp(1.5rem,4vw,3rem);text-align: center}.eyebrow{font-weight: 600;font-size: .78rem;line-height: 1.3;letter-spacing: .24em;text-transform: uppercase;color: var(--gold)}h1{margin-top: .9rem;font-weight: 300;font-size: clamp(1.9rem,4.2vw,3.2rem);line-height: 1.12;letter-spacing: .06em;text-transform: uppercase;text-wrap: balance}h1 b{display: block;font-weight: 700;color: var(--gold)}.lead{margin-top: 1.4rem;color: var(--mute);font-size: 1.08rem;text-wrap: pretty}.lead strong{color: var(--ink);font-weight: 600}.styles{max-width: 84rem;margin: 0 auto;padding: 0 var(--pad);display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: clamp(1rem,2.2vw,2rem);align-items: stretch}.st{background: var(--card);border: 1px solid var(--line);box-shadow: 0 24px 60px rgba(72,48,38,.07);display: flex;flex-direction: column}.clip{display: block;background: #1c1512;line-height: 0}.clip video{display: block;width: 100%;height: auto;aspect-ratio: 16 / 9;object-fit: cover}.st-txt{flex: 1;padding: clamp(1.2rem,2vw,1.8rem);display: flex;flex-direction: column;gap: .9rem}.num{font-weight: 600;font-size: .74rem;line-height: 1.3;letter-spacing: .24em;text-transform: uppercase;color: var(--gold)}.choix{margin-left: .5rem;padding: .2rem .6rem;background: var(--accent);color: #f5dfb9;letter-spacing: .14em}.st h2{margin-top: -.5rem;font-weight: 600;font-size: clamp(1.45rem,2vw,1.8rem);line-height: 1.2;letter-spacing: .01em;text-wrap: balance}.tag{font-size: 1.04rem;line-height: 1.5}.suite{display: grid;gap: .1rem;counter-reset: n;padding-top: .7rem;border-top: 1px solid var(--line)}.suite li{counter-increment: n;display: flex;align-items: baseline;gap: .8rem;padding: .32rem 0;color: var(--mute)}.suite li::before{content: counter(n);flex: none;width: 1.5rem;font-weight: 600;font-size: .86rem;color: var(--gold)}.suite li:first-child{color: var(--ink);font-weight: 500}.compte{margin-top: auto;font-size: .92rem;letter-spacing: .04em;color: var(--mute)}.compte b{font-weight: 600;font-size: 1.15rem;color: var(--gold)}.btn{align-self: flex-start;display: inline-flex;align-items: center;gap: .6rem;min-height: 3rem;margin-top: .3rem;padding: 0 1.5rem;background: var(--accent);color: #f5dfb9;font-weight: 500;font-size: .8rem;letter-spacing: .16em;text-transform: uppercase;text-decoration: none;transition: background .25s,transform .25s}.btn:hover{background: #2b1b15;transform: translateY(-2px)}.commun,.manque,.autres{max-width: 84rem;margin: 0 auto;padding: clamp(2.6rem,6vw,5rem) var(--pad) 0}.commun h2,.manque h2,.autres h2{font-weight: 300;font-size: clamp(1.5rem,2.6vw,2rem);letter-spacing: .1em;text-transform: uppercase}.commun ul{margin-top: 1.6rem;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 1px;background: var(--line);border: 1px solid var(--line)}.commun li{background: var(--bg);padding: 1.4rem 1.5rem 1.6rem}.commun h3{font-weight: 600;font-size: .8rem;letter-spacing: .2em;text-transform: uppercase;color: var(--gold)}.commun p{margin-top: .5rem;color: var(--mute);font-size: .98rem}.manque ol{margin-top: 1.4rem;display: grid;gap: .8rem;max-width: 60rem;counter-reset: n}.manque li{counter-increment: n;position: relative;padding-left: 2.6rem;color: var(--mute)}.manque li::before{content: counter(n);position: absolute;left: 0;top: .05rem;width: 1.7rem;height: 1.7rem;display: grid;place-items: center;border: 1px solid var(--gold);border-radius: 50%;color: var(--gold);font-weight: 600;font-size: .85rem}.manque strong{color: var(--ink);font-weight: 600}.autres>p{margin-top: .5rem;color: var(--mute)}.autres ul{margin-top: 1.3rem;display: grid;grid-template-columns: repeat(auto-fill,minmax(19rem,1fr));gap: 1.2rem}.autres a{display: grid;grid-template-columns: 9.5rem minmax(0,1fr);align-items: center;gap: 1rem;padding: .6rem;background: var(--card);border: 1px solid var(--line);text-decoration: none;transition: border-color .25s}.autres a:hover{border-color: var(--gold)}.autres img{width: 100%;aspect-ratio: 16 / 10;object-fit: cover}.autres span{color: var(--mute);font-size: .95rem;line-height: 1.4}.autres b{display: block;color: var(--ink);font-weight: 600}.ft{max-width: 84rem;margin: clamp(2.6rem,6vw,5rem) auto 0;padding: 1.4rem var(--pad) 2.4rem;border-top: 1px solid var(--line);font-size: .84rem;color: var(--mute)}@media (max-width: 1000px){.styles{grid-template-columns: minmax(0,1fr);max-width: 44rem}.commun ul{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (max-width: 560px){.commun ul,.autres ul{grid-template-columns: minmax(0,1fr)}.hd p{font-size: .7rem}}@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition: none !important}}</style>
 </head>
 <body>
 <header class="hd">
@@ -19,84 +19,86 @@
 
 <main>
   <section class="intro">
-    <p class="eyebrow">À partir de l’essai 2 · le coucher du soleil</p>
-    <h1>Une photo, <b>puis la carte</b></h1>
-    <p class="lead">Moins de photos au défilement : <strong>une photo principale</strong> — les verres face au soleil couchant — <strong>puis la carte tout de suite</strong>. Viennent ensuite les vins, la réservation, le restaurant et la galerie. Les trois propositions diffèrent par la façon de passer de la photo à la carte. <strong>La proposition 3 est retenue.</strong></p>
+    <p class="eyebrow">À partir de la proposition 3 · la carte par-dessus</p>
+    <h1>Des menus, <b>plus de longue page</b></h1>
+    <p class="lead">L’ouverture ne change pas : <strong>la table et les verres face au soleil couchant</strong>, dans une meilleure définition. Dessous, on ne fait plus défiler tout le site : <strong>on choisit une rubrique</strong> — les entrées, les poissons, la carte des vins, la réservation… — <strong>et elle seule s’affiche</strong>. Voici trois façons de le faire.</p>
   </section>
 
-  <section class="styles" aria-label="Les trois propositions">
-    <article class="st" id="proposition-1">
-      <a class="clip" href="proposition-1/" aria-label="Ouvrir la proposition 1, tout de suite la carte">
-        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-prop-1.webp"><source src="../assets/video/proposition-1.mp4" type="video/mp4"></video>
+  <section class="styles" aria-label="Les trois agencements">
+    <article class="st" id="agencement-1">
+      <a class="clip" href="agencement-1/" aria-label="Ouvrir l’agencement 1, menus déroulants">
+        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-agenc-1.webp"><source src="../assets/video/agencement-1.mp4" type="video/mp4"></video>
       </a>
       <div class="st-txt">
-        <p class="num">Proposition 1</p>
-        <h2>Tout de suite la carte</h2>
-        <p class="tag">La plus simple. La photo ne prend pas tout l’écran : le haut de la carte se voit dès l’arrivée.</p>
+        <p class="num">Agencement 1</p>
+        <h2>Menus déroulants</h2>
+        <p class="tag">On choisit dans un menu qui se déroule : en haut de l’écran, ou dans la page.</p>
         <ol class="suite">
-          <li>La photo principale</li>
-          <li>La carte</li>
+          <li>En haut : La carte, La cave, Le restaurant</li>
+          <li>Dans la page : un menu qui nomme la rubrique affichée</li>
+          <li>En bas de chaque rubrique : la suivante</li>
         </ol>
-        <p class="compte"><b>1</b> grande photo</p>
-        <a class="btn" href="proposition-1/">Ouvrir la proposition 1 <span aria-hidden="true">→</span></a>
+        <p class="compte">Un clic pour changer de rubrique, d’où que l’on soit</p>
+        <a class="btn" href="agencement-1/">Ouvrir l’agencement 1 <span aria-hidden="true">→</span></a>
       </div>
     </article>
 
-    <article class="st" id="proposition-2">
-      <a class="clip" href="proposition-2/" aria-label="Ouvrir la proposition 2, une photo de plus">
-        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-prop-2.webp"><source src="../assets/video/proposition-2.mp4" type="video/mp4"></video>
+    <article class="st" id="agencement-2">
+      <a class="clip" href="agencement-2/" aria-label="Ouvrir l’agencement 2, volets">
+        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-agenc-2.webp"><source src="../assets/video/agencement-2.mp4" type="video/mp4"></video>
       </a>
       <div class="st-txt">
-        <p class="num">Proposition 2</p>
-        <h2>Une photo de plus</h2>
-        <p class="tag">La photo plein écran se fond dans celle du vivier, puis la carte arrive.</p>
+        <p class="num">Agencement 2</p>
+        <h2>Volets</h2>
+        <p class="tag">Tout le site tient en une liste, sur un seul écran. Chaque ligne se déplie, une seule à la fois.</p>
         <ol class="suite">
-          <li>La photo principale</li>
-          <li>Les langoustes du vivier</li>
-          <li>La carte</li>
+          <li>La liste : dix lignes, en trois groupes</li>
+          <li>Un clic déplie la ligne, un autre la referme</li>
+          <li>La ligne ouverte reste en haut de l’écran</li>
         </ol>
-        <p class="compte"><b>2</b> grandes photos</p>
-        <a class="btn" href="proposition-2/">Ouvrir la proposition 2 <span aria-hidden="true">→</span></a>
+        <p class="compte">Toute la liste tient sur un écran</p>
+        <a class="btn" href="agencement-2/">Ouvrir l’agencement 2 <span aria-hidden="true">→</span></a>
       </div>
     </article>
 
-    <article class="st" id="proposition-3">
-      <a class="clip" href="proposition-3/" aria-label="Ouvrir la proposition 3, la carte par-dessus">
-        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-prop-3.webp"><source src="../assets/video/proposition-3.mp4" type="video/mp4"></video>
+    <article class="st" id="agencement-3">
+      <a class="clip" href="agencement-3/" aria-label="Ouvrir l’agencement 3, pages qui coulissent">
+        <video autoplay muted loop playsinline preload="metadata" width="720" height="406" poster="../assets/img/hub-agenc-3.webp"><source src="../assets/video/agencement-3.mp4" type="video/mp4"></video>
       </a>
       <div class="st-txt">
-        <p class="num">Proposition 3 <span class="choix">retenue</span></p>
-        <h2>La carte par-dessus</h2>
-        <p class="tag">La photo plein écran reste en place et la carte glisse dessus. Plus bas, une photo de la cave annonce les vins.</p>
+        <p class="num">Agencement 3</p>
+        <h2>Pages qui coulissent</h2>
+        <p class="tag">Les rubriques sont des feuilles posées côte à côte : on les fait glisser, comme on tourne les pages de la carte.</p>
         <ol class="suite">
-          <li>La photo principale</li>
-          <li>La carte, qui la recouvre</li>
-          <li>Une photo de la cave, avant les vins</li>
+          <li>Les flèches, ou un glissement du doigt</li>
+          <li>Les onglets : la carte, la cave, réserver…</li>
+          <li>La feuille voisine dépasse sur le côté</li>
         </ol>
-        <p class="compte"><b>1</b> grande photo, <b>1</b> en bandeau</p>
-        <a class="btn" href="proposition-3/">Ouvrir la proposition 3 <span aria-hidden="true">→</span></a>
+        <p class="compte">Sur téléphone, se feuillette du doigt</p>
+        <a class="btn" href="agencement-3/">Ouvrir l’agencement 3 <span aria-hidden="true">→</span></a>
       </div>
     </article>
   </section>
 
   <section class="commun">
-    <h2>Dans les trois propositions</h2>
+    <h2>Dans les trois agencements</h2>
     <ul>
-      <li><h3>La carte d’abord</h3><p>Toute la carte 2027 juste après la photo, rubrique par rubrique, avec les prix et la traduction anglaise. Le vivier est mis en avant.</p></li>
-      <li><h3>Le même ordre ensuite</h3><p>La cave et les vins, la réservation, le restaurant, la galerie, le contact. Le menu du haut suit cet ordre.</p></li>
-      <li><h3>Moins de photos</h3><p>Plus de rangée d’assiettes ni de bandeau : les autres photos sont petites et rangées dans leur rubrique. La galerie en garde huit.</p></li>
+      <li><h3>La même ouverture</h3><p>La photo plein écran reste en place et la suite glisse dessus, comme dans la proposition 3. La photo est servie en plus grand et plus net, surtout sur téléphone.</p></li>
+      <li><h3>Dix rubriques</h3><p>La carte : entrées, pâtes, poissons &amp; vivier, viandes &amp; volailles, fromages &amp; desserts. La cave : carte des vins, digestifs. Le restaurant : réserver, le lieu, la galerie.</p></li>
+      <li><h3>Une rubrique à la fois</h3><p>Plus de longue page : chaque rubrique tient sur un ou deux écrans, et l’on passe de l’une à l’autre sans tout faire défiler.</p></li>
       <li><h3>Réserver</h3><p>Bouton toujours visible, téléphone, WhatsApp et formulaire dont les créneaux suivent vos horaires.</p></li>
-      <li><h3>Français · English</h3><p>Tout le site passe en anglais d’un clic.</p></li>
-      <li><h3>Rapide</h3><p>Environ 0,2 à 0,4 Mo au premier écran et 0,5 à 0,7 Mo pour toute la page, contre 6 Mo pour le site actuel.</p></li>
+      <li><h3>Français · English</h3><p>Tout le site passe en anglais d’un clic, menus compris.</p></li>
+      <li><h3>Rapide</h3><p>Environ 0,3 à 0,4 Mo à l’arrivée ; les photos d’une rubrique ne se chargent que lorsqu’on l’ouvre (0,6 à 0,9 Mo en tout, contre 6 Mo pour le site actuel).</p></li>
     </ul>
   </section>
 
   <section class="manque">
     <h2>Pour finaliser</h2>
     <ol>
-      <li><strong>Les derniers réglages.</strong> La proposition 3 est retenue ; le texte « Nous sommes de retour » a été retiré. Dites-nous ce qu’il reste à ajuster.</li>
-      <li><strong>La carte des vins.</strong> Elle n’est pas publiée sur le site actuel : une photo ou un PDF suffit.</li>
-      <li><strong>La photo principale.</strong> Le fin trait sombre qui traversait le ciel — le bord du garde-corps vitré — a été effacé, car il passait sous le titre. La photo d’origine est conservée.</li>
+      <li><strong>Choisir un agencement.</strong> Ils peuvent aussi se combiner — par exemple les menus déroulants sur ordinateur et les volets sur téléphone.</li>
+      <li><strong>La carte des vins.</strong> Elle n’est pas publiée sur le site actuel : une photo ou un PDF suffit. Elle prendra la place de la note qui se trouve dans la rubrique « La carte des vins ».</li>
+      <li><strong>Des menus à prix fixe ?</strong> La carte 2027 n’en contient pas. Si le restaurant propose un menu dégustation, un menu du jour ou un menu enfant, chacun deviendra une rubrique de plus.</li>
+      <li><strong>La photo d’ouverture.</strong> Le fichier dont nous disposons vient du site actuel : il ne fait que 1 200 pixels de large. Elle a été agrandie et affinée ; avec le fichier d’origine du photographe, elle serait encore plus nette.</li>
     </ol>
   </section>
 
@@ -104,7 +106,10 @@
     <h2>Les étapes précédentes</h2>
     <p>Elles restent consultables.</p>
     <ul>
-      <li><a href="sable-2/"><img src="../assets/img/hub-essai-2.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Essai 2 · cinq photos</b> Le défilé complet dont partent ces propositions</span></a></li>
+      <li><a href="proposition-3/"><img src="../assets/img/hub-prop-3.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Proposition 3 · la carte par-dessus</b> Retenue : la même ouverture, puis tout le site sur une page</span></a></li>
+      <li><a href="proposition-1/"><img src="../assets/img/hub-prop-1.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Proposition 1 · tout de suite la carte</b> La photo ne prend pas tout l’écran</span></a></li>
+      <li><a href="proposition-2/"><img src="../assets/img/hub-prop-2.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Proposition 2 · une photo de plus</b> La photo se fond dans celle du vivier</span></a></li>
+      <li><a href="sable-2/"><img src="../assets/img/hub-essai-2.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Essai 2 · cinq photos</b> Le défilé complet, ouvert sur le coucher du soleil</span></a></li>
       <li><a href="sable/"><img src="../assets/img/hub-essai-1.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Essai 1 · la cave d’abord</b> Ouverture sur les bouteilles</span></a></li>
       <li><a href="sable-3/"><img src="../assets/img/hub-essai-3.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"><span><b>Essai 3 · le lagon d’abord</b> Ouverture de jour, six photos</span></a></li>
       <li><a href="ecume/"><img src="../assets/img/hub-style-ecume-d.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><span><b>Style 2 · Écume</b> Les photos défilent de côté</span></a></li>

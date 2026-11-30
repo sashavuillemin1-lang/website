@@ -5,7 +5,8 @@
     python3 build.py sable      # … ou une seule page
     python3 build.py --prune    # … et supprime de assets/img les déclinaisons qu'aucune page n'utilise
     python3 build.py --solo DIR [pages…]   # version « un seul fichier » (images, polices, scripts intégrés) : s'ouvre
-                                           #   d'un double-clic, sans serveur. Par défaut : les essais et styles actuels.
+                                           #   d'un double-clic, sans serveur. Par défaut : agencements, propositions,
+                                           #   essais et styles actuels.
 
 Macros disponibles dans page.html, style.css et app.js :
     [[pic: clé | sizes | alt fr | alt en | options]]   <picture> AVIF + WebP, dimensions et chargement différé

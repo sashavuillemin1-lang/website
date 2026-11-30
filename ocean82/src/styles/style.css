@@ -1,4 +1,4 @@
-/* Page de présentation : les trois propositions en cours, côte à côte. Volontairement neutre, pour laisser parler les vidéos. */
+/* Page de présentation : les trois agencements en cours, côte à côte. Volontairement neutre, pour laisser parler les vidéos. */
 @font-face { font-family: "Jost"; src: url([[root]]assets/fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 :root { --bg: #faf6ef; --card: #fff; --ink: #33211b; --mute: #6f584d; --line: rgba(72, 48, 38, .16); --gold: #a9773a; --accent: #483026; --pad: clamp(1.1rem, 4vw, 3rem); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -21,23 +21,23 @@ h1 b { display: block; font-weight: 700; color: var(--gold); }
 .lead { margin-top: 1.4rem; color: var(--mute); font-size: 1.08rem; text-wrap: pretty; }
 .lead strong { color: var(--ink); font-weight: 600; }
 
-.styles { max-width: 84rem; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 2rem); align-items: start; }
-.st { background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(72, 48, 38, .07); display: grid; }
+.styles { max-width: 84rem; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 2rem); align-items: stretch; }
+.st { background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(72, 48, 38, .07); display: flex; flex-direction: column; }
 .clip { display: block; background: #1c1512; line-height: 0; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.st-txt { padding: clamp(1.2rem, 2vw, 1.8rem); display: grid; gap: .9rem; }
+.st-txt { flex: 1; padding: clamp(1.2rem, 2vw, 1.8rem); display: flex; flex-direction: column; gap: .9rem; }      /* les trois cartes ont la même hauteur : le bouton reste en bas */
 .num { font-weight: 600; font-size: .74rem; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
 .choix { margin-left: .5rem; padding: .2rem .6rem; background: var(--accent); color: #f5dfb9; letter-spacing: .14em; }
 .st h2 { margin-top: -.5rem; font-weight: 600; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; letter-spacing: .01em; text-wrap: balance; }
 .tag { font-size: 1.04rem; line-height: 1.5; }
-/* la suite des photos du défilé, numérotée */
+/* ce qui distingue l'agencement, en trois points numérotés */
 .suite { display: grid; gap: .1rem; counter-reset: n; padding-top: .7rem; border-top: 1px solid var(--line); }
 .suite li { counter-increment: n; display: flex; align-items: baseline; gap: .8rem; padding: .32rem 0; color: var(--mute); }
 .suite li::before { content: counter(n); flex: none; width: 1.5rem; font-weight: 600; font-size: .86rem; color: var(--gold); }
 .suite li:first-child { color: var(--ink); font-weight: 500; }
-.compte { font-size: .92rem; letter-spacing: .04em; color: var(--mute); }
+.compte { margin-top: auto; font-size: .92rem; letter-spacing: .04em; color: var(--mute); }
 .compte b { font-weight: 600; font-size: 1.15rem; color: var(--gold); }
-.btn { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .3rem; padding: 0 1.5rem; background: var(--accent); color: #f5dfb9; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
+.btn { align-self: flex-start; display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; margin-top: .3rem; padding: 0 1.5rem; background: var(--accent); color: #f5dfb9; font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .25s, transform .25s; }
 .btn:hover { background: #2b1b15; transform: translateY(-2px); }
 
 .commun, .manque, .autres { max-width: 84rem; margin: 0 auto; padding: clamp(2.6rem, 6vw, 5rem) var(--pad) 0; }
