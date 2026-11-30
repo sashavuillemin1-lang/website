@@ -66,18 +66,6 @@
 @keyframes bob { 50% { transform: translateY(6px); } }
 /* un seul libellé visible : celui de la scène en cours (les autres repères restent des points, lisibles par les lecteurs d'écran) */
 .steps button:not([aria-current="true"]) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@media (max-width: 860px) {
-  .cap { padding-bottom: 5.4rem; }
-  .cap .cta .btn { flex: 1 1 100%; }
-  .defile-on .steps { bottom: 1.35rem; right: .7rem; gap: .2rem; }
-  .steps button { padding: .5rem .45rem; }
-  .steps button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .steps i { width: 8px; height: 8px; }
-  .cap .lead .sep { display: none; }
-  .cap .lead .tarif { display: block; }
-  .defile-on .cue { bottom: .9rem; width: 2.4rem; height: 2.4rem; margin-left: -1.2rem; }
-}
 /* écrans larges mais très bas (téléphone tenu à l'horizontale) : texte resserré */
 @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
   .cap, .scene[data-pos="milieu"] .cap { padding-bottom: 3.6rem; }

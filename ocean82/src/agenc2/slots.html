@@ -1,0 +1,146 @@
+<!--slot: nav-->
+<a href="#carte" data-en="The menu">La carte</a>
+    <a href="#vins" data-en="The cellar">La cave</a>
+    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+    <a href="#galerie" data-en="Gallery">Galerie</a>
+    <a href="#contact">Contact</a>
+<!--slot: contenu-->
+    <!-- Agencement 2 « Volets » : tout le site tient en une liste ; chaque ligne se déplie, une seule à la fois -->
+    <section class="band rubriques volets" aria-label="La carte, la cave et le restaurant" data-en-aria-label="The menu, the cellar and the restaurant">
+      <div class="wrap">
+
+        <div class="groupe">
+          <header class="groupe-nom">
+            <p class="eyebrow" data-en="Menu 2027">Carte 2027</p>
+            <h2 class="title"><span data-en="The">La</span> <b data-en="menu">carte</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet" id="carte" data-groupe="carte" data-nom="Les entrées" data-nom-en="Starters">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-carte" aria-expanded="false" aria-controls="p-carte">
+                <span class="volet-nom" data-en="Starters">Les entrées</span>
+                <span class="volet-note" data-en="cold and hot appetizers, soups">hors‑d’œuvre froids, chauds et potages</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-carte" role="region" aria-labelledby="b-carte"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-carte-entrees.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="pates" data-groupe="carte" data-nom="Les pâtes" data-nom-en="Pasta">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-pates" aria-expanded="false" aria-controls="p-pates">
+                <span class="volet-nom" data-en="Pasta">Les pâtes</span>
+                <span class="volet-note" data-en="lobster tagliatelle, linguine alle vongole…">tagliatelle à la langouste, linguine alle vongole…</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-pates" role="region" aria-labelledby="b-pates"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-carte-pates.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="poissons" data-groupe="carte" data-nom="Poissons &amp; vivier" data-nom-en="Fish &amp; lobster tank">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-poissons" aria-expanded="false" aria-controls="p-poissons">
+                <span class="volet-nom" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</span>
+                <span class="volet-note" data-en="lobster from the tank, 41 € per pound">langouste du vivier, 41 € la livre</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-poissons" role="region" aria-labelledby="b-poissons"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-carte-poissons.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="viandes" data-groupe="carte" data-nom="Viandes &amp; volailles" data-nom-en="Meat &amp; poultry">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-viandes" aria-expanded="false" aria-controls="p-viandes">
+                <span class="volet-nom" data-en="Meat &amp; poultry">Viandes &amp; volailles</span>
+                <span class="volet-note" data-en="beef fillet, duck breast, lamb shank…">filet de bœuf, magret de canard, souris d’agneau…</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-viandes" role="region" aria-labelledby="b-viandes"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-carte-viandes.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="desserts" data-groupe="carte" data-nom="Fromages &amp; desserts" data-nom-en="Cheese &amp; desserts">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-desserts" aria-expanded="false" aria-controls="p-desserts">
+                <span class="volet-nom" data-en="Cheese &amp; desserts">Fromages &amp; desserts</span>
+                <span class="volet-note" data-en="profiterole, Grand Marnier soufflé, crème brûlée…">profiterole, soufflé au Grand Marnier, crème brûlée…</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-desserts" role="region" aria-labelledby="b-desserts"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-carte-desserts.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="groupe">
+          <header class="groupe-nom">
+            <p class="eyebrow" data-en="Wines &amp; spirits">Vins &amp; digestifs</p>
+            <h2 class="title"><span data-en="The">La</span> <b data-en="cellar">cave</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet" id="vins" data-groupe="cave" data-nom="La carte des vins" data-nom-en="Wine list">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-vins" aria-expanded="false" aria-controls="p-vins">
+                <span class="volet-nom" data-en="Wine list">La carte des vins</span>
+                <span class="volet-note" data-en="a range of incredible wines, unique on Saint Martin">une gamme de grands crus, unique à Saint‑Martin</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-vins" role="region" aria-labelledby="b-vins"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-vins.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="digestifs" data-groupe="cave" data-nom="Les digestifs" data-nom-en="Digestifs">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-digestifs" aria-expanded="false" aria-controls="p-digestifs">
+                <span class="volet-nom" data-en="Digestifs">Les digestifs</span>
+                <span class="volet-note" data-en="cognacs, armagnacs, calvados, aged rums…">cognacs, armagnacs, calvados, rhums vieux…</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-digestifs" role="region" aria-labelledby="b-digestifs"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-digestifs.html]]
+                [[inc: nav-taxe.html]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="groupe">
+          <header class="groupe-nom">
+            <p class="eyebrow">Grand Case, Saint‑Martin</p>
+            <h2 class="title"><span data-en="The">Le</span> <b>restaurant</b></h2>
+          </header>
+          <div class="groupe-volets">
+            <article class="volet" id="reserver" data-groupe="maison" data-nom="Réserver une table" data-nom-en="Book a table">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-reserver" aria-expanded="false" aria-controls="p-reserver">
+                <span class="volet-nom" data-en="Book a table">Réserver une table</span>
+                <span class="volet-note" data-en="open every day · phone, WhatsApp or form">ouvert tous les jours · téléphone, WhatsApp ou formulaire</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-reserver" role="region" aria-labelledby="b-reserver"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-reserver.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="restaurant" data-groupe="maison" data-nom="Le lieu &amp; la cuisine" data-nom-en="The place &amp; the cuisine">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-restaurant" aria-expanded="false" aria-controls="p-restaurant">
+                <span class="volet-nom" data-en="The place &amp; the cuisine">Le lieu &amp; la cuisine</span>
+                <span class="volet-note" data-en="the terrace, the dining room, the wine cellar">la terrasse, la salle, la cave à vins</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-restaurant" role="region" aria-labelledby="b-restaurant"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-lieu.html]]
+              </div></div></div>
+            </article>
+            <article class="volet" id="galerie" data-groupe="maison" data-nom="La galerie" data-nom-en="Gallery">
+              <h3 class="volet-tete"><button type="button" class="volet-btn" id="b-galerie" aria-expanded="false" aria-controls="p-galerie">
+                <span class="volet-nom" data-en="Gallery">La galerie</span>
+                <span class="volet-note" data-en="eight photos">huit photos</span>
+                <i class="plus" aria-hidden="true"></i>
+              </button></h3>
+              <div class="volet-corps" id="p-galerie" role="region" aria-labelledby="b-galerie"><div class="volet-in"><div class="volet-pad">
+                [[inc: nav-galerie.html]]
+              </div></div></div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>

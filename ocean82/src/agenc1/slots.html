@@ -1,0 +1,65 @@
+<!--slot: nav-->
+<div class="menu" data-groupe="carte">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="sm-carte"><span data-en="The menu">La carte</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="sous" id="sm-carte">
+        <a href="#carte" data-en="Starters">Les entrées</a>
+        <a href="#pates" data-en="Pasta">Les pâtes</a>
+        <a href="#poissons" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</a>
+        <a href="#viandes" data-en="Meat &amp; poultry">Viandes &amp; volailles</a>
+        <a href="#desserts" data-en="Cheese &amp; desserts">Fromages &amp; desserts</a>
+      </div>
+    </div>
+    <div class="menu" data-groupe="cave">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="sm-cave"><span data-en="The cellar">La cave</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="sous" id="sm-cave">
+        <a href="#vins" data-en="Wine list">La carte des vins</a>
+        <a href="#digestifs" data-en="Digestifs">Les digestifs</a>
+      </div>
+    </div>
+    <div class="menu" data-groupe="maison">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="sm-maison"><span data-en="The restaurant">Le restaurant</span><i class="chev" aria-hidden="true"></i></button>
+      <div class="sous" id="sm-maison">
+        <a class="sous-resa" href="#reserver" data-en="Book a table">Réserver une table</a>
+        <a href="#restaurant" data-en="The place &amp; the cuisine">Le lieu &amp; la cuisine</a>
+        <a href="#galerie" data-en="Gallery">La galerie</a>
+        <a href="#contact" data-en="Contact &amp; opening hours">Contact &amp; horaires</a>
+      </div>
+    </div>
+<!--slot: contenu-->
+    <!-- Agencement 1 « Menus déroulants » : on choisit la rubrique dans un menu qui se déroule — en haut de l'écran, ou dans la page -->
+    <section class="band band-alt rubriques" aria-label="La carte, la cave et le restaurant" data-en-aria-label="The menu, the cellar and the restaurant">
+      <div class="wrap">
+        <p class="eyebrow choix-sur" id="choix-sur">Carte 2027</p>
+        <div class="choix" id="choix">
+          <button type="button" class="choix-btn" id="choix-btn" aria-expanded="false" aria-controls="choix-liste">
+            <span class="sr" data-en="Section shown — choose another: ">Rubrique affichée — en choisir une autre : </span><span class="choix-nom" id="choix-nom">Les entrées</span>
+            <span class="choix-fl"><i class="chev" aria-hidden="true"></i></span>
+          </button>
+          <div class="choix-liste" id="choix-liste">
+            <div class="choix-col">
+              <p class="choix-grp" data-en="The menu">La carte</p>
+              <a href="#carte" data-en="Starters">Les entrées</a>
+              <a href="#pates" data-en="Pasta">Les pâtes</a>
+              <a href="#poissons" data-en="Fish &amp; lobster tank">Poissons &amp; vivier</a>
+              <a href="#viandes" data-en="Meat &amp; poultry">Viandes &amp; volailles</a>
+              <a href="#desserts" data-en="Cheese &amp; desserts">Fromages &amp; desserts</a>
+            </div>
+            <div class="choix-col">
+              <p class="choix-grp" data-en="The cellar">La cave</p>
+              <a href="#vins" data-en="Wine list">La carte des vins</a>
+              <a href="#digestifs" data-en="Digestifs">Les digestifs</a>
+            </div>
+            <div class="choix-col">
+              <p class="choix-grp" data-en="The restaurant">Le restaurant</p>
+              <a href="#reserver" data-en="Book a table">Réserver une table</a>
+              <a href="#restaurant" data-en="The place &amp; the cuisine">Le lieu &amp; la cuisine</a>
+              <a href="#galerie" data-en="Gallery">La galerie</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet vues" id="vues">
+[[inc: nav-vues.html]]
+        </div>
+      </div>
+    </section>

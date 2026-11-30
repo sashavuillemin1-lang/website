@@ -75,6 +75,12 @@ UPSCALED = {'coucher-soleil': 'Tastevin-8.x4.png', 'terrasse-nuit': 'Tastevin-25
             'diner-sunset': 'Screenshot_1.x4.png', 'magret': 'o3.x4.png', 'sphere-chocolat': 'galerie1.x4.png',
             'grenouilles': 'galerie2.x4.png', 'cave-allee-plein': 'cave-allee.x4.png', 'cave-vitrine-plein': 'cave-vitrine.x4.png'}
 
+# photo d'ouverture du site : affichée en plein écran, elle a droit à des déclinaisons plus larges (écrans haute définition,
+# téléphones à 3 pixels par point), à une accentuation légère et à un encodage plus fin. Largeurs par cadrage.
+OUVERTURE = {'coucher-soleil': {'16x9': [640, 960, 1600, 2400, 3200], '4x5': [640, 960, 1280, 1600, 2000]}}
+OUVERTURE_Q = (70, 86)              # qualité AVIF, WebP (56 et 76 pour les autres photos)
+OUVERTURE_NET = (1.4, 55, 2)        # masque flou : rayon à la plus grande largeur, pourcentage, seuil
+
 # retouches : un trait fin à effacer, décrit dans le repère de la photo d'origine (pente, ordonnée à l'origine, hauteur effacée au-dessus
 # et au-dessous). Sur la photo du coucher de soleil, le bord du garde-corps vitré dessine un trait sombre en travers du ciel, à l'endroit du titre.
 RETOUCH = {'coucher-soleil': (-0.01518, 325.03, 2.4, 1.7)}
@@ -172,16 +178,20 @@ def widths_for(src_w, max_w):
     return sorted(ws)
 
 
-def export(im, base, widths):
-    """Write AVIF + WebP at each width. Returns [(w, h)]."""
+def export(im, base, widths, q=None, sharp=None):
+    """Write AVIF + WebP at each width. Returns [(w, h)].
+    q = (AVIF, WebP) qualities ; sharp = (radius at the largest width, percent, threshold) for an extra unsharp mask."""
     out = []
+    qa, qw = q or (AVIF_Q, WEBP_Q)
     for w in widths:
         h = int(round(im.height * w / im.width))
         r = im if w == im.width else im.resize((w, h), Image.LANCZOS)
-        if w < im.width * 0.7:
+        if sharp:           # accentuation proportionnelle à la taille : même rendu à toutes les largeurs
+            r = r.filter(ImageFilter.UnsharpMask(radius=max(0.6, sharp[0] * w / max(widths)), percent=sharp[1], threshold=sharp[2]))
+        elif w < im.width * 0.7:
             r = r.filter(ImageFilter.UnsharpMask(radius=0.6, percent=45, threshold=2))
-        r.save('%s-%d.avif' % (base, w), 'AVIF', quality=AVIF_Q, speed=4)
-        r.save('%s-%d.webp' % (base, w), 'WEBP', quality=WEBP_Q, method=6)
+        r.save('%s-%d.avif' % (base, w), 'AVIF', quality=qa, speed=4)
+        r.save('%s-%d.webp' % (base, w), 'WEBP', quality=qw, method=6)
         out.append((w, h))
     return out
 
@@ -234,13 +244,18 @@ def main():
         for name, spec in variants.items():
             aw, ah = spec[0], spec[1]; zoom = spec[2] if len(spec) > 2 else 1.0
             box = cover_box(im.width, im.height, aw, ah, focal[0], focal[1], zoom)
+            larges = OUVERTURE.get(slug, {}).get(name)
             if hi is not None:
                 k = hi.width / im.width
                 crop = hi.crop(tuple(int(round(b * k)) for b in box))
-                crop = crop.resize((min(crop.width, max_w), int(round(min(crop.width, max_w) * crop.height / crop.width))), Image.LANCZOS)
+                if not larges:
+                    crop = crop.resize((min(crop.width, max_w), int(round(min(crop.width, max_w) * crop.height / crop.width))), Image.LANCZOS)
             else:
                 crop = im.crop(tuple(box))
-            sizes = export(crop, os.path.join(OUT_IMG, '%s-%s' % (slug, name)), widths_for(crop.width, max_w))
+            if larges:          # photo d'ouverture : on part de l'image agrandie entière, sans la réduire d'abord
+                sizes = export(crop, os.path.join(OUT_IMG, '%s-%s' % (slug, name)), [w for w in larges if w <= crop.width], q=OUVERTURE_Q, sharp=OUVERTURE_NET)
+            else:
+                sizes = export(crop, os.path.join(OUT_IMG, '%s-%s' % (slug, name)), widths_for(crop.width, max_w))
             entry['variants'][name] = {'crop': box, 'sizes': sizes}
         manifest[slug] = entry
         print('photo', slug, {k: [s[0] for s in v['sizes']] for k, v in entry['variants'].items()}, flush=True)

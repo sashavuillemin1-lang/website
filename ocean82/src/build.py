@@ -15,6 +15,7 @@ Macros disponibles dans page.html, style.css et app.js :
     [[inc: fichier]]                                    inclusion depuis src/partials/
     [[slot: nom]]                                       emplacement propre à la page (src/<page>/slots.html)
     [[css]]  [[menu]]  [[digestifs]]  [[info.xxx]]      styles en ligne, carte, digestifs, coordonnées
+    [[menu: section | froids chauds]]                   seulement quelques rubriques de la carte
     [[clé]]                                             valeur lue dans src/<page>/vars.json (chiffres mesurés, textes)
     [[#web]]…[[/web]]  [[#solo]]…[[/solo]]              bloc réservé à la version en ligne / à la version « un seul fichier »
 """
@@ -34,8 +35,13 @@ PAGES = {'hub': ('index.html', ''), 'immersion': ('immersion/index.html', '../')
          # à partir de l'essai 2 : une photo principale, puis la carte tout de suite — trois propositions
          'prop1': ('site/proposition-1/index.html', '../../'), 'prop2': ('site/proposition-2/index.html', '../../'),
          'prop3': ('site/proposition-3/index.html', '../../'),
+         # proposition 3 retenue : la suite du site sans longue page à faire défiler — trois agencements à menus déroulants
+         'agenc1': ('site/agencement-1/index.html', '../../'), 'agenc2': ('site/agencement-2/index.html', '../../'),
+         'agenc3': ('site/agencement-3/index.html', '../../'),
          'ecume': ('site/ecume/index.html', '../../'), 'classique': ('site/classique/index.html', '../../')}
-SOLO_NAMES = {'prop1': 'ocean82-proposition-1-tout-de-suite-la-carte', 'prop2': 'ocean82-proposition-2-une-photo-de-plus',
+SOLO_NAMES = {'agenc1': 'ocean82-agencement-1-menus-deroulants', 'agenc2': 'ocean82-agencement-2-volets',
+              'agenc3': 'ocean82-agencement-3-pages-qui-coulissent',
+              'prop1': 'ocean82-proposition-1-tout-de-suite-la-carte', 'prop2': 'ocean82-proposition-2-une-photo-de-plus',
               'prop3': 'ocean82-proposition-3-la-carte-par-dessus',
               'sable': 'ocean82-essai-1-la-cave', 'sable2': 'ocean82-essai-2-le-coucher-de-soleil', 'sable3': 'ocean82-essai-3-le-lagon',
               'ecume': 'ocean82-style-2-ecume', 'classique': 'ocean82-style-3-classique'}
@@ -97,13 +103,14 @@ def pic(prefix, key, sizes='100vw', alt_fr='', alt_en='', options=''):
 def hero(prefix, wide, tall, alt_fr='', alt_en='', options=''):
     """Image plein écran : un cadrage large pour les écrans horizontaux, un cadrage haut pour les téléphones."""
     ws, ts = sizes_of(wide), sizes_of(tall)
-    ts = [x for x in ts if x[0] <= 1280] or ts[:1]         # écrans en hauteur (téléphones) : 1 280 px de large suffisent
+    ts = [x for x in ts if x[0] <= 2000] or ts[:1]         # écrans en hauteur : un téléphone à 3 px par point demande ~2 000 px
     W, H = ws[-1]
     en = ' data-en-alt="%s"' % esc(alt_en) if alt_en else ''
     if SOLO:
         best = lambda key, sz, cap: max([x for x, _ in sz if x <= cap and os.path.exists(img_file(key, x))] or [sz[0][0]])
+        ct, cw = (1600, 2400) if 'eager' in options.split() else (800, 1280)      # la photo d'ouverture est intégrée en plus haute définition
         return ('<picture><source media="(max-aspect-ratio: 4/5)" srcset="%s"><img src="%s" width="%d" height="%d" alt="%s"%s decoding="async"></picture>'
-                % (data_uri(img_file(tall, best(tall, ts, 800))), data_uri(img_file(wide, best(wide, ws, 1280))), W, H, esc(alt_fr), en))
+                % (data_uri(img_file(tall, best(tall, ts, ct))), data_uri(img_file(wide, best(wide, ws, cw))), W, H, esc(alt_fr), en))
     ss = lambda key, sz, ext: ', '.join('%s %dw' % (img_url(key, w, ext, prefix), w) for w, _ in sz)
     load = 'loading="eager" fetchpriority="high"' if 'eager' in options.split() else 'loading="lazy"'
     cover = '(min-aspect-ratio: %d/%d) 100vw, %dvh' % (W, H, round(100 * W / H))        # l'image couvre l'écran
@@ -119,10 +126,12 @@ def price(p):
     return p if ('/' in p or '€' in p) else p + ' €'
 
 
-def render_menu(wrap='section'):
-    """Carte complète, balisage sémantique commun ; chaque maquette l'habille avec son propre CSS."""
+def render_menu(wrap='section', only=None):
+    """Carte complète (ou seulement les rubriques « only »), balisage sémantique commun ; chaque maquette l'habille avec son propre CSS."""
     out = []
     for sec in MENU:
+        if only and sec['id'] not in only:
+            continue
         rows = []
         for it in sec['items']:
             fr, en, pr = it[0], it[1], it[2]
@@ -198,8 +207,8 @@ def expand(text, page, prefix):
             return expand(open(os.path.join(HERE, 'partials', args[0]), encoding='utf-8').read(), page, prefix)
         if name == 'css':
             return '<style>%s</style>' % minify_css(expand(open(os.path.join(src, 'style.css'), encoding='utf-8').read(), page, prefix))
-        if name == 'menu':
-            return render_menu(args[0] if args else 'section')
+        if name == 'menu':         # [[menu]] · [[menu: details]] · [[menu: section | froids chauds potages]] (quelques rubriques seulement)
+            return render_menu(args[0] if args and args[0] else 'section', args[1].split() if len(args) > 1 else None)
         if name == 'digestifs':
             return render_digestifs()
         if name.startswith('info.'):

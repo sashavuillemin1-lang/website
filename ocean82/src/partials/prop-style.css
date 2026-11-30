@@ -17,6 +17,12 @@
 .defile-on .couvre + .suite { margin-top: -100vh; box-shadow: 0 -30px 70px rgba(20, 12, 8, .34); }
 .defile-on .couvre .scene.is-on .cap { opacity: calc(1 - var(--p, 0) * 1.7); transform: translate3d(0, calc(var(--p, 0) * -36px), 0); transition: none; }
 .defile-on .couvre .cue { opacity: calc(1 - var(--p, 0) * 4); }
+/* la photo d'ouverture : voile plus léger (elle est seule à l'écran), et aucun zoom au repos pour la garder parfaitement nette */
+.couvre .scene[data-pos="haut"]::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .52), rgba(0, 0, 0, .3) 32%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, .22)); }
+.defile-on .couvre .scene picture { transform: scale(calc(1 + var(--p, 0) * .04)); }
+@media (max-aspect-ratio: 4/5) {
+  .couvre .scene[data-pos="haut"]::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .58), rgba(0, 0, 0, .44) 40%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, .22)); }
+}
 
 /* une photo « en fenêtre » entre deux sections : elle bouge un peu moins vite que la page */
 .fenetre { position: relative; height: min(72vh, 42rem); display: grid; place-items: center; overflow: hidden; isolation: isolate; color: #fff; text-align: center; }

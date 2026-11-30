@@ -1,0 +1,47 @@
+[[inc: nav-style.css]]
+
+/* ---------- agencement 3 « Pages qui coulissent » : le site se feuillette de côté, une feuille à la fois */
+:root { --feuille: min(68rem, 100vw - 11rem); --ecart: clamp(1.2rem, 2.4vw, 2.2rem); }
+.suite > .feuillets { padding-block: 0 clamp(1.5rem, 4vw, 3rem); }
+
+/* le rail, accroché sous la barre : les grandes rubriques, entre les deux flèches */
+.rail { position: sticky; top: var(--bar-h); z-index: 20; margin-bottom: clamp(1.3rem, 2.8vw, 2.2rem); background: var(--alt); box-shadow: 0 1px 0 var(--line); }
+.rail-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; width: min(var(--feuille), 100% - 2 * var(--pad)); min-height: 3.7rem; margin-inline: auto; }
+.onglets { display: flex; justify-content: center; gap: clamp(1.1rem, 2.6vw, 2.6rem); }
+.onglets a { position: relative; padding: 1.35rem 0; font: 500 .8rem/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--mute); transition: color .2s; }
+.onglets a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .35s var(--ease); }
+.onglets a:hover, .onglets a.is-cur { color: var(--ink); }
+.onglets a.is-cur::after { transform: scaleX(1); }
+.fl { display: none; place-items: center; width: 2.6rem; height: 2.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 50%; font-size: 1rem; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.js .fl { display: grid; }
+.fl .chev { transform: translateX(.12em) rotate(135deg); }
+.fl-suiv .chev { transform: translateX(-.12em) rotate(-45deg); }
+@media (hover: hover) { .fl:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } }
+.fl:disabled { opacity: .3; cursor: default; }
+
+/* les feuilles : chacune ressemble à la carte posée sur la table ; ses voisines dépassent de chaque côté */
+.piste .vue { position: relative; padding: clamp(1.1rem, 3.4vw, 3.2rem); background: var(--card); box-shadow: 0 30px 70px rgba(72, 48, 38, .09); }
+html:not(.js) .piste { width: min(68rem, 100% - 2 * var(--pad)); margin-inline: auto; }
+html:not(.js) .piste .vue + .vue { margin-top: 2rem; padding-top: clamp(1.1rem, 3.4vw, 3.2rem); border-top: 0; }
+.js .piste { position: relative; display: flex; align-items: flex-start; gap: var(--ecart); height: var(--h, auto); padding: 0 calc((100% - var(--feuille)) / 2) 3.6rem; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.js .piste::-webkit-scrollbar { display: none; }
+.js .piste .vue { flex: 0 0 var(--feuille); min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; transition: opacity .4s; }
+.js .piste .vue:not(.is-cur) { opacity: .5; }
+.js .piste.is-saut .vue.is-cur { animation: vue-in .45s var(--ease) both; }
+@keyframes vue-in { from { opacity: .25; transform: translateY(10px); } }
+.folio { position: absolute; top: clamp(.9rem, 2vw, 1.5rem); right: clamp(1.1rem, 2.4vw, 1.9rem); font: 500 .72rem/1 var(--font-text); letter-spacing: .18em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.folio b { font-weight: 600; color: var(--ink); }
+.piste .chips { margin: calc(-1 * clamp(.4rem, 1.4vw, 1rem)) 0 clamp(1.4rem, 3vw, 2.4rem); }
+
+@media (max-width: 860px) {
+  :root { --feuille: calc(100vw - 2.6rem); --ecart: .65rem; }
+  .rail-in { width: 100%; gap: 0; min-height: 3.3rem; }
+  .onglets { justify-content: flex-start; gap: 1.5rem; padding-inline: .9rem; overflow-x: auto; scrollbar-width: none; }
+  .onglets::-webkit-scrollbar { display: none; }
+  .onglets a { padding: 1.15rem 0; }
+  .fl { width: 2.9rem; height: 3.3rem; background: none; border: 0; border-radius: 0; }
+  .fl-prec { box-shadow: 1px 0 0 var(--line); }
+  .fl-suiv { box-shadow: -1px 0 0 var(--line); }
+  .piste .chips { margin-inline: calc(-1 * clamp(1.1rem, 3.4vw, 3.2rem)); }
+  .folio { top: .8rem; right: 1rem; }
+}

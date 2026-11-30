@@ -1,0 +1,14 @@
+[[inc: site-head.html]]
+<!-- Agencements « sans longue page » (à partir de la proposition 3) : l'ouverture ne change pas ; dessous, le site tient dans une
+     feuille qui ne montre qu'une rubrique à la fois. Chaque agencement fournit sa façon de passer d'une rubrique à l'autre
+     (src/<agencement>/slots.html) ; les contenus sont communs (partials/nav-*.html). -->
+
+<main>
+[[inc: nav-ouverture.html]]
+
+  <div class="suite" id="suite">
+[[slot: contenu]]
+  </div>
+</main>
+
+[[inc: site-foot.html]]

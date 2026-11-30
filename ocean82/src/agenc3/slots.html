@@ -1,0 +1,26 @@
+<!--slot: nav-->
+<a href="#carte" data-en="The menu">La carte</a>
+    <a href="#vins" data-en="The cellar">La cave</a>
+    <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+    <a href="#galerie" data-en="Gallery">Galerie</a>
+    <a href="#contact">Contact</a>
+<!--slot: contenu-->
+    <!-- Agencement 3 « Pages qui coulissent » : le site se feuillette de côté, une feuille à la fois, comme la carte posée sur la table -->
+    <section class="band band-alt rubriques feuillets" aria-label="La carte, la cave et le restaurant" data-en-aria-label="The menu, the cellar and the restaurant">
+      <div class="rail" id="rail">
+        <div class="rail-in">
+          <button type="button" class="fl fl-prec" id="fl-prec" aria-label="Page précédente" data-en-aria-label="Previous page"><i class="chev" aria-hidden="true"></i></button>
+          <nav class="onglets" id="onglets" aria-label="Rubriques" data-en-aria-label="Sections">
+            <a href="#carte" data-en="The menu">La carte</a>
+            <a href="#vins" data-en="The cellar">La cave</a>
+            <a href="#reserver" data-en="Book">Réserver</a>
+            <a href="#restaurant" data-en="The restaurant">Le restaurant</a>
+            <a href="#galerie" data-en="Gallery">La galerie</a>
+          </nav>
+          <button type="button" class="fl fl-suiv" id="fl-suiv" aria-label="Page suivante" data-en-aria-label="Next page"><i class="chev" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="piste" id="piste" role="region" aria-label="Page 1 sur 10 : Les entrées">
+[[inc: nav-vues.html]]
+      </div>
+    </section>

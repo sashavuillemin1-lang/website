@@ -1,0 +1,8 @@
+{
+ "theme-color": "#ffffff",
+ "bar-class": "",
+ "preloads": "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"../../assets/fonts/jost.woff2\" crossorigin>",
+ "nav-links": "[[slot: nav]]",
+ "skip": "#suite",
+ "foot-note": "© 2026 Ocean 82 · <span data-en=\"Design mockup — layout 3: “Sliding pages”\">Maquette — agencement 3 « Pages qui coulissent »</span>[[#web]] · <span data-en=\"Other layouts:\">Les autres agencements :</span> <a href=\"../agencement-1/\">1</a> · <a href=\"../agencement-2/\">2</a> · <a href=\"../agencement-3/\">3</a> · <a href=\"../index.html\" data-en=\"compare\">comparer</a>[[/web]]"
+}
