@@ -7,6 +7,11 @@
 .defile-on .couvre + .suite { min-height: 100vh; }        /* la suite couvre toujours l'écran, même quand la rubrique affichée est courte… */
 .foot { position: relative; z-index: 2; }                 /* … et le pied de page passe devant la photo d'ouverture */
 
+/* l'ouverture ne porte plus aucun texte : la photo n'est presque plus voilée — un peu d'ombre en haut, sous la barre, et en bas,
+   sous la flèche. La flèche reste le repère pour descendre, même sans script ni animation. */
+.couvre .scene::after { background: linear-gradient(to bottom, rgba(0, 0, 0, .24), rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, .22)); }
+.couvre .cue { position: absolute; z-index: 3; left: 50%; bottom: 1.4rem; width: 2.8rem; height: 2.8rem; margin-left: -1.4rem; display: grid; place-items: center; color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); border-radius: 50%; }
+
 /* le soulignement du menu suit la rubrique affichée (classe is-cur), non la position dans la page ; rien n'est souligné sur la photo d'ouverture */
 .nav a.is-on:not(.is-cur):not(:hover)::after { right: 100%; }
 .nav a.is-cur::after { right: 0; }

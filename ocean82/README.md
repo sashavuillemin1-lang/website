@@ -30,6 +30,12 @@ même ouverture, puis **une seule rubrique à l'écran à la fois**.
 | `site/agencement-2/` | 2 · **Volets** | tout le site tient en une liste de dix lignes, en trois groupes ; chaque ligne se déplie, une seule à la fois, et la ligne ouverte reste en haut de l'écran |
 | `site/agencement-3/` | 3 · **Pages qui coulissent** | les rubriques sont des feuilles côte à côte : flèches, onglets, glissement du doigt ou clavier ; la feuille voisine dépasse sur le côté |
 
+**L'agencement 2 (les volets) est retenu.** À la demande du restaurant, tout le texte qui était posé sur la photo
+d'ouverture est retiré (le bandeau « Bienvenue chez Ocean 82 », le titre, la phrase et les deux boutons) : la photo
+s'affiche seule, avec la barre du haut et une flèche pour descendre. Son voile sombre, qui servait à lire ce texte, est
+presque supprimé. Le titre de la page reste dans le code, sans s'afficher, pour les lecteurs d'écran et les moteurs de
+recherche (`src/partials/nav-ouverture.html`, commun aux trois agencements).
+
 Les dix rubriques sont les mêmes partout : les entrées, les pâtes, poissons & vivier, viandes & volailles, fromages &
 desserts (la carte) ; la carte des vins, les digestifs (la cave) ; réserver, le restaurant, la galerie. La carte 2027 ne
 contient pas de menu à prix fixe : s'il en existe (dégustation, enfant…), chacun deviendra une rubrique de plus. La carte

@@ -1,17 +1,11 @@
-  <!-- L'ouverture : une seule photo plein écran, qui reste en place pendant que la suite du site glisse par-dessus -->
+  <!-- L'ouverture : une seule photo plein écran, sans aucun texte posé dessus, qui reste en place pendant que la suite du site
+       glisse par-dessus. Le titre de la page reste dans le code (lecteurs d'écran, moteurs de recherche) sans s'afficher ;
+       on réserve par le bouton de la barre, on descend par la flèche. -->
   <section class="defile couvre" id="accueil" style="--n: 1; --pas: 100vh" aria-label="Ocean 82, face à la baie de Grand Case" data-en-aria-label="Ocean 82, facing the bay of Grand Case">
     <div class="stage">
-      <article class="scene is-on is-near" data-pos="haut">
+      <article class="scene is-on is-near">
         [[hero: coucher-soleil-16x9 | coucher-soleil-4x5 | Verres sur une table dressée, au coucher du soleil sur la baie de Grand Case | Glasses on a set table, at sunset over the bay of Grand Case | eager]]
-        <div class="cap">
-          <p class="kicker"><span data-en="Welcome to Ocean 82">Bienvenue chez Ocean 82</span></p>
-          <h1 data-en="French restaurant<br>in Grand Case, Saint&nbsp;Martin">Restaurant français<br>à Grand Case, Saint‑Martin</h1>
-          <p class="lead" data-en="Tastes of the sea, right on the bay. Open every day.">Les saveurs de la mer, directement sur la baie. Ouvert tous les jours.</p>
-          <p class="cta">
-            <a class="btn btn-solid" href="#reserver" data-en="Book a table">Réserver une table</a>
-            <a class="btn btn-line" href="#carte" data-en="See the menu">Voir la carte</a>
-          </p>
-        </div>
+        <h1 class="sr" data-en="Ocean 82 — French restaurant in Grand Case, Saint&nbsp;Martin">Ocean 82 — restaurant français à Grand Case, Saint‑Martin</h1>
       </article>
       <a class="cue" href="#suite" aria-label="Voir la suite" data-en-aria-label="Continue"><svg width="22" height="22" aria-hidden="true"><use href="#i-down"/></svg></a>
     </div>
